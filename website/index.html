@@ -62,6 +62,14 @@ h1{font-size:clamp(40px,3.7vw,54px);letter-spacing:-.035em;line-height:1.05}
 .film .sc.show{opacity:1;visibility:visible}
 .film .name{position:absolute;z-index:3;left:3cqw;top:2cqw;display:flex;align-items:center;gap:1.3cqw;font-size:max(2.15cqw,11px);font-weight:500}.film .name img{width:3.6cqw}
 .film .card{position:absolute;border-radius:2.2cqw}
+.led{display:none;position:absolute;inset:0;container-type:size;pointer-events:none;--w:1280;--h:800;--at:matrix3d(0.803862,-0.051949,0,0.000158337,0.0754386,0.797592,0,0.00011536,0,0,1,0,296.96,360,0,1)}
+.desk .led{--w:1504;--h:848;--at:matrix3d(0.680053,-0.00431734,0,2.71471e-05,0.0366123,0.666904,0,4.50877e-05,0,0,1,0,416.608,373.968,0,1)}
+@supports (transform:scale(tan(atan2(1cqw,1px)))){.led{display:block}}
+.led>i{--s:max(tan(atan2(100cqw,1px*var(--w))),tan(atan2(100cqh,1px*var(--h))));position:absolute;left:50%;top:50%;width:calc(1px*var(--w));height:calc(1px*var(--h));transform:translate(-50%,-50%) scale(var(--s))}
+.led b{position:absolute;left:0;top:0;width:1024px;height:256px;overflow:hidden;transform-origin:0 0;transform:var(--at)}
+.led b::before{content:"";position:absolute;left:0;top:0;width:4912px;height:256px;background:url(img/ticker.webp) 0 0/100% 100%;animation:tick 21s steps(486) infinite}
+@keyframes tick{to{transform:translateX(-3888px)}}
+.shot{aspect-ratio:8/5}.shot img{display:block;width:100%;height:100%}
 .film .pic{position:absolute}
 .chat{right:3cqw;top:3cqw;bottom:3cqw;width:35cqw;padding:2.6cqw;display:flex;flex-direction:column;gap:1.8cqw}
 .me{align-self:flex-end;max-width:92%;padding:1.3cqw 1.8cqw;border-radius:1.7cqw 1.7cqw .4cqw 1.7cqw;background:#eceef0}
@@ -95,7 +103,7 @@ section{padding-top:clamp(64px,6vw,86px)}
 .media{position:relative;aspect-ratio:752/424;border-radius:14px;background:var(--stage);overflow:hidden}
 .media>.card{position:absolute;padding:18px 20px}
 .obj{position:absolute;max-width:none}
-.say .obj{width:84%;left:-9%;top:4%}.say .card{right:22px;top:50%;transform:translateY(-50%);width:42%}
+.say .obj{width:82%;left:-12%;top:5%}.say .card{right:22px;top:50%;transform:translateY(-50%);width:41%}
 .say q{display:block;quotes:none;padding:11px 15px;border-radius:13px 13px 4px 13px;background:#eceef0;line-height:1.42}
 .say .row{display:flex;align-items:center;justify-content:space-between;margin-top:16px;font-weight:500}.say .row small{font-size:15px;font-weight:400;color:var(--soft)}
 .sw{display:flex;gap:2px;margin:6px -7px -6px}
@@ -155,7 +163,7 @@ footer nav{gap:4px 24px;font-size:15px;font-weight:400;color:var(--body);flex-wr
  .film{aspect-ratio:1/.82;border-radius:18px}.chat{width:44cqw}.sc .do1{width:60cqw}.sc .card{padding:3.4cqw}
  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
  .media{aspect-ratio:auto;display:flex;flex-direction:column}.media>.card{position:static!important;transform:none!important;width:auto!important;margin:0 12px 12px}
- .obj{position:static!important;width:100%!important}.say .obj{width:112%!important;margin:-4% -6%}.apart .obj{width:118%!important;margin:-8% -9% -6%}
+ .obj{position:relative!important;left:0!important;right:0!important;top:0!important;width:100%!important}.say .obj{width:112%!important;margin:-4% -6%}.apart .obj{width:118%!important;margin:-8% -9% -6%}
  .parts{padding:12px}.parts ul{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}
  .code{padding:12px 0 0}.code .card{padding:18px;align-self:stretch}.code pre{font-size:12.5px}
  .wire .pics{aspect-ratio:1.5;position:relative}.wire .obj{position:absolute!important;width:130%!important;left:-10%;top:-10%}
@@ -163,7 +171,8 @@ footer nav{gap:4px 24px;font-size:15px;font-weight:400;color:var(--body);flex-wr
  .desk{aspect-ratio:4/3}
  .three,.plan,.qs{grid-template-columns:minmax(0,1fr)}.qs>div{border:0;padding-top:12px}.qs h2{padding-top:26px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+.still .led b::before{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.led b::before{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -185,15 +194,15 @@ footer nav{gap:4px 24px;font-size:15px;font-weight:400;color:var(--body);flex-wr
  </div>
  <div class="film" id="film" role="tabpanel" aria-label="A mockup of the app">
   <div class="name"><img src="img/symbol.svg" alt=""><span>Desk scoreboard</span><button class="pause" id="pause" type="button" aria-label="Pause"><svg viewBox="0 0 14 14"><path d="M2.5 1h3v12h-3zM8.5 1h3v12h-3z"/></svg></button></div>
-  <div class="sc"><img class="pic" src="img/a_0.webp" alt="The scoreboard in 3D" style="width:78%;left:-5%;top:11%"><div class="card chat"><span class="me">A desk scoreboard that shows live football scores</span><span>Here’s a first version. The knob on top sets the brightness.</span><span class="box">Ask for a change</span></div></div>
+  <div class="sc"><div class="pic shot" style="width:78%;left:-5%;top:11%"><img src="img/a_0.webp" alt="The scoreboard in 3D"><span class="led" aria-hidden="true"><i><b></b></i></span></div><div class="card chat"><span class="me">A desk scoreboard that shows live football scores</span><span>Here’s a first version. The knob on top sets the brightness.</span><span class="box">Ask for a change</span></div></div>
   <div class="sc"><ul class="mini" id="mini"></ul></div>
-  <div class="sc"><div class="card co"><pre><i># Show the game, then check again</i>
+  <div class="sc"><div class="card co"><pre><i># Slide every game past, then check again</i>
 while True:
-    game = <em>find_game</em>("KC")
-    panel.<em>show</em>(game.score, game.clock)
-    panel.brightness = knob.value
+    games = <em>find_games</em>("football")
+    ticker.<em>scroll</em>(games)
+    ticker.brightness = knob.value
     <em>sleep</em>(20)</pre><span class="ok" style="margin-top:2cqw"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Loaded onto your scoreboard</span></div></div>
-  <div class="sc"><img class="pic" src="img/w_3.webp" alt="The screen, controller and power wired together" style="width:88%;left:17%;top:-5%"><div class="card do1"><b>Connect the data wires</b>There are eight. Match the colours to the picture.</div></div>
+  <div class="sc"><img class="pic" src="img/w_3.webp" alt="The two screens, controller and power wired together" style="width:88%;left:17%;top:-5%"><div class="card do1"><b>Connect the data wires</b>There are eight. Match the colours to the picture.</div></div>
  </div>
 </div>
 
@@ -202,23 +211,23 @@ while True:
 <section class="in" id="how">
  <h2>How it will work</h2>
  <ol class="steps">
-  <li class="step"><div class="media say"><img class="obj" id="case" src="img/a_0.webp" alt="The scoreboard in 3D" width="1280" height="800"><div class="card"><q>A desk scoreboard that shows live football scores</q><div class="row">Colour<small id="cname"></small></div><div class="sw" id="sw"></div></div></div>
+  <li class="step"><div class="media say"><div class="obj shot"><img id="case" src="img/a_0.webp" alt="The scoreboard in 3D" width="1280" height="800"><span class="led" aria-hidden="true"><i><b></b></i></span></div><div class="card"><q>A desk scoreboard that shows live football scores</q><div class="row">Colour<small id="cname"></small></div><div class="sw" id="sw"></div></div></div>
    <div class="txt"><h3>Describe it</h3><p>Type what you want to build. OpenOhm makes a 3D model of it, and you ask for changes until it looks right.</p></div></li>
-  <li class="step"><div class="media apart"><img class="obj" id="ap" src="img/a_8.webp" alt="The scoreboard taken apart: case, LED panel, controller board and back" width="1280" height="800"><div class="card"><div class="row"><label for="slide">Exploded view</label><output id="out" for="slide"></output></div><input type="range" id="slide" min="0" max="8" value="8"></div></div>
+  <li class="step"><div class="media apart"><img class="obj" id="ap" src="img/a_8.webp" alt="The scoreboard taken apart: case, LED panels, controller board and back" width="1280" height="800"><div class="card"><div class="row"><label for="slide">Exploded view</label><output id="out" for="slide"></output></div><input type="range" id="slide" min="0" max="8" value="8"></div></div>
    <div class="txt"><h3>See inside</h3><p>Drag the slider to see each part and how it fits in the case. You can check all of this before you buy anything.</p></div></li>
   <li class="step"><div class="media parts"><ul id="parts"></ul><p id="count" aria-live="polite"></p></div>
    <div class="txt"><h3>Order the parts</h3><p>OpenOhm lists every part you need. Tick the ones you already have, and it helps you order the rest.</p></div></li>
-  <li class="step"><div class="media code"><div class="card"><pre tabindex="0" aria-label="Sample code"><i># Show the game, then check again</i>
+  <li class="step"><div class="media code"><div class="card"><pre tabindex="0" aria-label="Sample code"><i># Slide every game past, then check again</i>
 while True:
-    game = <em>find_game</em>("KC")
-    panel.<em>show</em>(game.score, game.clock)
-    panel.brightness = knob.value
+    games = <em>find_games</em>("football")
+    ticker.<em>scroll</em>(games)
+    ticker.brightness = knob.value
     <em>sleep</em>(20)</pre><span class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Loaded onto your scoreboard</span></div></div>
    <div class="txt"><h3>Load the code</h3><p>OpenOhm writes the code and loads it onto the controller. You can open it and read it, but you don’t need to know how to program.</p></div></li>
   <li class="step"><div class="media wire"><div class="pics" id="pics"></div><div class="card"><div aria-live="polite"><b id="wt"></b><p id="wp"></p></div><div class="nav"><button class="btn back" type="button" id="back">Back</button><button class="btn" type="button" id="next">Next</button></div></div></div>
    <div class="txt"><h3>Wire it up</h3><p>The instructions cover one connection at a time, with a picture. If something doesn’t work, send a photo and OpenOhm helps you find the problem.</p></div></li>
-  <li class="step"><div class="media desk"><img src="img/desk.webp" alt="The finished scoreboard on a desk with a plant pot, a keypad and a cloud lamp" loading="lazy"></div>
-   <div class="txt"><h3>Plug it in</h3><p>Close the case and connect the power. The scoreboard starts showing live scores.</p></div></li>
+  <li class="step"><div class="media desk"><img src="img/desk.webp" alt="The finished scoreboard on a desk with a plant pot, a keypad and a cloud lamp" loading="lazy"><span class="led" aria-hidden="true"><i><b></b></i></span></div>
+   <div class="txt"><h3>Plug it in</h3><p>Close the case and connect the power. Live scores start sliding past, each with its team logos.</p></div></li>
  </ol>
 </section>
 
@@ -261,7 +270,7 @@ $('tiles').innerHTML=[['score','Desk scoreboard','var(--stage)',100,2.6],['plant
  .map(([k,n,c,w,b])=>`<li><div style="background:${c}"><span><img src="img/t_${k}.webp" alt="" style="--w:${w}%;--b:${b}%"></span></div>${n}</li>`).join('');
 
 // parts
-const parts=[['panel','LED panel'],['esp','Controller board'],['psu','Power supply'],['wires','Jumper wires'],['knob','Knob'],['case','3D printed case']],own=new Set(['wires']);
+const parts=[['panel','LED panels'],['esp','Controller board'],['psu','Power supply'],['wires','Jumper wires'],['knob','Knob'],['case','3D printed case']],own=new Set(['wires']);
 $('mini').innerHTML=parts.map(([k,n])=>`<li><img src="img/p_${k}.webp" alt="">${n}</li>`).join('');
 $('parts').innerHTML=parts.map(([k,n])=>`<li><button type="button" data-k="${k}"><img src="img/p_${k}.webp" alt="">${n}${tick}</button></li>`).join('');
 const count=()=>{document.querySelectorAll('#parts button').forEach(b=>b.setAttribute('aria-pressed',own.has(b.dataset.k)));const n=parts.length-own.size;$('count').textContent=n?`${n} to order, ${own.size} you have`:'You have everything'};
@@ -274,7 +283,7 @@ const scenes=[...document.querySelectorAll('.sc')],btns=[...$('tabs').children];
 const show=i=>{now=i;scenes.forEach((s,j)=>s.classList.toggle('show',j===i));btns.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});$('line').textContent=tabs[i][2]};
 const play=on=>{clearInterval(timer);timer=on?setInterval(()=>show((now+1)%4),4200):null;$('pause').setAttribute('aria-label',on?'Pause':'Play');$('pause').innerHTML=`<svg viewBox="0 0 14 14"><path d="${on?'M2.5 1h3v12h-3zM8.5 1h3v12h-3z':'M3 1l9 6-9 6z'}"/></svg>`};
 btns.forEach((b,i)=>{b.onclick=()=>{play(false);show(i)};b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:3}[e.key];if(d){play(false);show((i+d)%4);btns[now].focus()}}});
-$('pause').onclick=()=>play(!timer);show(0);play(!calm);
+$('pause').onclick=()=>{play(!timer);document.body.classList.toggle('still',!timer)};show(0);play(!calm);
 
 // colours
 const cols=[['a_0','#fff','White'],['c_2A2B2E','#2a2b2e','Black'],['c_14C355','#14c355','Green'],['c_FF6B2C','#ff6b2c','Orange'],['c_6C97D8','#6c97d8','Blue']];
@@ -288,7 +297,7 @@ addEventListener('load',warm);
 const slide=()=>{const v=+$('slide').value;$('ap').src=`img/a_${v}.webp`;$('out').textContent=Math.round(v*12.5)+'%'};$('slide').oninput=slide;slide();
 
 // wiring
-const steps=[['Lay out the parts','Put the screen face down, with the controller and power block in front of it.'],['Power the screen','Red wire to +, black wire to −.'],['Power the controller','Connect the two thin wires the same way.'],['Connect the data wires','There are eight. Match the colours to the picture.']];
+const steps=[['Lay out the parts','Put the two screens face down, side by side, with the controller and power block in front.'],['Power the screens','Red wires to +, black wires to −.'],['Power the controller','Connect the two thin wires the same way.'],['Connect the data wires','There are eight. Match the colours to the picture. A short cable joins the two screens.']];
 $('pics').innerHTML=steps.map((s,i)=>`<img class="obj" src="img/w_${i}.webp" alt="${s[0]}" width="1280" height="800">`).join('');
 let at=1;const wire=()=>{[...$('pics').children].forEach((e,i)=>e.classList.toggle('show',i===at));$('wt').textContent=steps[at][0];$('wp').textContent=steps[at][1];$('back').disabled=at===0;$('next').textContent=at===3?'Start again':'Next'};
 $('next').onclick=()=>{at=(at+1)%4;wire()};$('back').onclick=()=>{at=Math.max(0,at-1);wire()};wire();
