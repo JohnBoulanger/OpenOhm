@@ -70,6 +70,190 @@
           "says": "Measured in the 3D model: lowest point z -1.10, STEMMA QT socket z 1.57 to 4.53"
         }
       }
+    },
+    "loosePins": {
+      "5V": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": 16.51,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-ESP32-S3-PCB/blob/333b35f9c77338d69816e542e7c6aa4db271d432/Adafruit%20QT%20Py%20ESP32-S3.brd",
+          "says": "element name=\"JP3\" x=\"5.6515\" y=\"9.5885\" rot=\"R90\", pad name=\"7\" x=\"7.62\"; the board's left edge is at x=\"-10.8585\""
+        },
+        "fromFront": {
+          "value": 17.9705,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-ESP32-S3-PCB/blob/333b35f9c77338d69816e542e7c6aa4db271d432/Adafruit%20QT%20Py%20ESP32-S3.brd",
+          "says": "element name=\"JP3\" x=\"5.6515\" y=\"9.5885\" rot=\"R90\", pad name=\"7\" x=\"7.62\"; the board's front edge is at y=\"-0.762\""
+        }
+      },
+      "GND": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": 16.51,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-ESP32-S3-PCB/blob/333b35f9c77338d69816e542e7c6aa4db271d432/Adafruit%20QT%20Py%20ESP32-S3.brd",
+          "says": "element name=\"JP3\" x=\"5.6515\" y=\"9.5885\" rot=\"R90\", pad name=\"6\" x=\"5.08\"; the board's left edge is at x=\"-10.8585\""
+        },
+        "fromFront": {
+          "value": 15.4305,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-ESP32-S3-PCB/blob/333b35f9c77338d69816e542e7c6aa4db271d432/Adafruit%20QT%20Py%20ESP32-S3.brd",
+          "says": "element name=\"JP3\" x=\"5.6515\" y=\"9.5885\" rot=\"R90\", pad name=\"6\" x=\"5.08\"; the board's front edge is at y=\"-0.762\""
+        }
+      },
+      "3V": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": 16.51,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-ESP32-S3-PCB/blob/333b35f9c77338d69816e542e7c6aa4db271d432/Adafruit%20QT%20Py%20ESP32-S3.brd",
+          "says": "element name=\"JP3\" x=\"5.6515\" y=\"9.5885\" rot=\"R90\", pad name=\"5\" x=\"2.54\"; the board's left edge is at x=\"-10.8585\""
+        },
+        "fromFront": {
+          "value": 12.8905,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-ESP32-S3-PCB/blob/333b35f9c77338d69816e542e7c6aa4db271d432/Adafruit%20QT%20Py%20ESP32-S3.brd",
+          "says": "element name=\"JP3\" x=\"5.6515\" y=\"9.5885\" rot=\"R90\", pad name=\"5\" x=\"2.54\"; the board's front edge is at y=\"-0.762\""
+        }
+      },
+      "A0": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": 1.27,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-ESP32-S3-PCB/blob/333b35f9c77338d69816e542e7c6aa4db271d432/Adafruit%20QT%20Py%20ESP32-S3.brd",
+          "says": "element name=\"JP1\" x=\"-9.5885\" y=\"9.5885\" rot=\"R270\", pad name=\"1\" x=\"-7.62\"; the board's left edge is at x=\"-10.8585\""
+        },
+        "fromFront": {
+          "value": 17.9705,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-ESP32-S3-PCB/blob/333b35f9c77338d69816e542e7c6aa4db271d432/Adafruit%20QT%20Py%20ESP32-S3.brd",
+          "says": "element name=\"JP1\" x=\"-9.5885\" y=\"9.5885\" rot=\"R270\", pad name=\"1\" x=\"-7.62\"; the board's front edge is at y=\"-0.762\""
+        }
+      },
+      "A1": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": 1.27,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-ESP32-S3-PCB/blob/333b35f9c77338d69816e542e7c6aa4db271d432/Adafruit%20QT%20Py%20ESP32-S3.brd",
+          "says": "element name=\"JP1\" x=\"-9.5885\" y=\"9.5885\" rot=\"R270\", pad name=\"2\" x=\"-5.08\"; the board's left edge is at x=\"-10.8585\""
+        },
+        "fromFront": {
+          "value": 15.4305,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-ESP32-S3-PCB/blob/333b35f9c77338d69816e542e7c6aa4db271d432/Adafruit%20QT%20Py%20ESP32-S3.brd",
+          "says": "element name=\"JP1\" x=\"-9.5885\" y=\"9.5885\" rot=\"R270\", pad name=\"2\" x=\"-5.08\"; the board's front edge is at y=\"-0.762\""
+        }
+      },
+      "A2": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": 1.27,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-ESP32-S3-PCB/blob/333b35f9c77338d69816e542e7c6aa4db271d432/Adafruit%20QT%20Py%20ESP32-S3.brd",
+          "says": "element name=\"JP1\" x=\"-9.5885\" y=\"9.5885\" rot=\"R270\", pad name=\"3\" x=\"-2.54\"; the board's left edge is at x=\"-10.8585\""
+        },
+        "fromFront": {
+          "value": 12.8905,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-ESP32-S3-PCB/blob/333b35f9c77338d69816e542e7c6aa4db271d432/Adafruit%20QT%20Py%20ESP32-S3.brd",
+          "says": "element name=\"JP1\" x=\"-9.5885\" y=\"9.5885\" rot=\"R270\", pad name=\"3\" x=\"-2.54\"; the board's front edge is at y=\"-0.762\""
+        }
+      },
+      "A3": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": 1.27,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-ESP32-S3-PCB/blob/333b35f9c77338d69816e542e7c6aa4db271d432/Adafruit%20QT%20Py%20ESP32-S3.brd",
+          "says": "element name=\"JP1\" x=\"-9.5885\" y=\"9.5885\" rot=\"R270\", pad name=\"4\" x=\"0.0\"; the board's left edge is at x=\"-10.8585\""
+        },
+        "fromFront": {
+          "value": 10.3505,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-ESP32-S3-PCB/blob/333b35f9c77338d69816e542e7c6aa4db271d432/Adafruit%20QT%20Py%20ESP32-S3.brd",
+          "says": "element name=\"JP1\" x=\"-9.5885\" y=\"9.5885\" rot=\"R270\", pad name=\"4\" x=\"0.0\"; the board's front edge is at y=\"-0.762\""
+        }
+      },
+      "SDA": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": 1.27,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-ESP32-S3-PCB/blob/333b35f9c77338d69816e542e7c6aa4db271d432/Adafruit%20QT%20Py%20ESP32-S3.brd",
+          "says": "element name=\"JP1\" x=\"-9.5885\" y=\"9.5885\" rot=\"R270\", pad name=\"5\" x=\"2.54\"; the board's left edge is at x=\"-10.8585\""
+        },
+        "fromFront": {
+          "value": 7.8105,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-ESP32-S3-PCB/blob/333b35f9c77338d69816e542e7c6aa4db271d432/Adafruit%20QT%20Py%20ESP32-S3.brd",
+          "says": "element name=\"JP1\" x=\"-9.5885\" y=\"9.5885\" rot=\"R270\", pad name=\"5\" x=\"2.54\"; the board's front edge is at y=\"-0.762\""
+        }
+      },
+      "SCL": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": 1.27,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-ESP32-S3-PCB/blob/333b35f9c77338d69816e542e7c6aa4db271d432/Adafruit%20QT%20Py%20ESP32-S3.brd",
+          "says": "element name=\"JP1\" x=\"-9.5885\" y=\"9.5885\" rot=\"R270\", pad name=\"6\" x=\"5.08\"; the board's left edge is at x=\"-10.8585\""
+        },
+        "fromFront": {
+          "value": 5.2705,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-ESP32-S3-PCB/blob/333b35f9c77338d69816e542e7c6aa4db271d432/Adafruit%20QT%20Py%20ESP32-S3.brd",
+          "says": "element name=\"JP1\" x=\"-9.5885\" y=\"9.5885\" rot=\"R270\", pad name=\"6\" x=\"5.08\"; the board's front edge is at y=\"-0.762\""
+        }
+      },
+      "TX": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": 1.27,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-ESP32-S3-PCB/blob/333b35f9c77338d69816e542e7c6aa4db271d432/Adafruit%20QT%20Py%20ESP32-S3.brd",
+          "says": "element name=\"JP1\" x=\"-9.5885\" y=\"9.5885\" rot=\"R270\", pad name=\"7\" x=\"7.62\"; the board's left edge is at x=\"-10.8585\""
+        },
+        "fromFront": {
+          "value": 2.7305,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-ESP32-S3-PCB/blob/333b35f9c77338d69816e542e7c6aa4db271d432/Adafruit%20QT%20Py%20ESP32-S3.brd",
+          "says": "element name=\"JP1\" x=\"-9.5885\" y=\"9.5885\" rot=\"R270\", pad name=\"7\" x=\"7.62\"; the board's front edge is at y=\"-0.762\""
+        }
+      },
+      "RX": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": 16.51,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-ESP32-S3-PCB/blob/333b35f9c77338d69816e542e7c6aa4db271d432/Adafruit%20QT%20Py%20ESP32-S3.brd",
+          "says": "element name=\"JP3\" x=\"5.6515\" y=\"9.5885\" rot=\"R90\", pad name=\"1\" x=\"-7.62\"; the board's left edge is at x=\"-10.8585\""
+        },
+        "fromFront": {
+          "value": 2.7305,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-ESP32-S3-PCB/blob/333b35f9c77338d69816e542e7c6aa4db271d432/Adafruit%20QT%20Py%20ESP32-S3.brd",
+          "says": "element name=\"JP3\" x=\"5.6515\" y=\"9.5885\" rot=\"R90\", pad name=\"1\" x=\"-7.62\"; the board's front edge is at y=\"-0.762\""
+        }
+      },
+      "SCK": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": 16.51,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-ESP32-S3-PCB/blob/333b35f9c77338d69816e542e7c6aa4db271d432/Adafruit%20QT%20Py%20ESP32-S3.brd",
+          "says": "element name=\"JP3\" x=\"5.6515\" y=\"9.5885\" rot=\"R90\", pad name=\"2\" x=\"-5.08\"; the board's left edge is at x=\"-10.8585\""
+        },
+        "fromFront": {
+          "value": 5.2705,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-ESP32-S3-PCB/blob/333b35f9c77338d69816e542e7c6aa4db271d432/Adafruit%20QT%20Py%20ESP32-S3.brd",
+          "says": "element name=\"JP3\" x=\"5.6515\" y=\"9.5885\" rot=\"R90\", pad name=\"2\" x=\"-5.08\"; the board's front edge is at y=\"-0.762\""
+        }
+      },
+      "MI": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": 16.51,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-ESP32-S3-PCB/blob/333b35f9c77338d69816e542e7c6aa4db271d432/Adafruit%20QT%20Py%20ESP32-S3.brd",
+          "says": "element name=\"JP3\" x=\"5.6515\" y=\"9.5885\" rot=\"R90\", pad name=\"3\" x=\"-2.54\"; the board's left edge is at x=\"-10.8585\""
+        },
+        "fromFront": {
+          "value": 7.8105,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-ESP32-S3-PCB/blob/333b35f9c77338d69816e542e7c6aa4db271d432/Adafruit%20QT%20Py%20ESP32-S3.brd",
+          "says": "element name=\"JP3\" x=\"5.6515\" y=\"9.5885\" rot=\"R90\", pad name=\"3\" x=\"-2.54\"; the board's front edge is at y=\"-0.762\""
+        }
+      },
+      "MO": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": 16.51,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-ESP32-S3-PCB/blob/333b35f9c77338d69816e542e7c6aa4db271d432/Adafruit%20QT%20Py%20ESP32-S3.brd",
+          "says": "element name=\"JP3\" x=\"5.6515\" y=\"9.5885\" rot=\"R90\", pad name=\"4\" x=\"0.0\"; the board's left edge is at x=\"-10.8585\""
+        },
+        "fromFront": {
+          "value": 10.3505,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-ESP32-S3-PCB/blob/333b35f9c77338d69816e542e7c6aa4db271d432/Adafruit%20QT%20Py%20ESP32-S3.brd",
+          "says": "element name=\"JP3\" x=\"5.6515\" y=\"9.5885\" rot=\"R90\", pad name=\"4\" x=\"0.0\"; the board's front edge is at y=\"-0.762\""
+        }
+      }
     }
   },
   "pins": [

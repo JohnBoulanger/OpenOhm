@@ -67,7 +67,7 @@ export const test = base.extend<Fixtures>({
         ...Object.fromEntries(
           Object.entries(process.env).filter(([name]) => name.toUpperCase() !== "PATH"),
         ),
-        PATH: "",
+        PATH: process.platform === "win32" ? "" : "/usr/bin:/bin",
         HOME: computer.folder,
         USERPROFILE: computer.folder,
         APPDATA: computer.folder,
