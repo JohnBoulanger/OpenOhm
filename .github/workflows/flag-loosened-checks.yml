@@ -1,7 +1,9 @@
 name: Flag loosened checks
 
 on:
-  pull_request_target:
+  workflow_run:
+    workflows: [Check]
+    types: [requested]
 
 permissions:
   contents: read
