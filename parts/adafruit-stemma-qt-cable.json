@@ -1,0 +1,49 @@
+{
+  "name": "STEMMA QT cable, 100 mm",
+  "maker": "Adafruit",
+  "makerNumber": "4210",
+  "does": "Joins two boards with a small plug at each end. It only fits one way.",
+  "picture": {
+    "missing": "Nobody has drawn this part yet."
+  },
+  "shops": {
+    "Adafruit": "https://www.adafruit.com/product/4210",
+    "DigiKey": "https://www.digikey.ca/en/products/detail/adafruit-industries-llc/4210/10230021"
+  },
+  "millimetres": {
+    "width": {
+      "value": null,
+      "missing": "Adafruit's page gives the length, \"a little over 100mm / 4\\\" long\", but not the size of the plugs or how thick the cable is."
+    },
+    "depth": {
+      "value": null,
+      "missing": "Adafruit's page gives the length, \"a little over 100mm / 4\\\" long\", but not the size of the plugs or how thick the cable is."
+    },
+    "height": {
+      "value": null,
+      "missing": "Adafruit's page gives the length, \"a little over 100mm / 4\\\" long\", but not the size of the plugs or how thick the cable is."
+    }
+  },
+  "inCase": "loose",
+  "pins": [
+    {
+      "names": ["ground wire", "power wire", "data wire", "clock wire"],
+      "does": "carries",
+      "maxAmps": {
+        "value": null,
+        "missing": "Adafruit's page doesn't say how much current the wires can carry."
+      }
+    }
+  ],
+  "loosePins": [],
+  "plugs": {
+    "one end": {
+      "fits": "JST SH 4-pin",
+      "pins": ["ground wire", "power wire", "data wire", "clock wire"]
+    },
+    "other end": {
+      "fits": "JST SH 4-pin",
+      "pins": ["ground wire", "power wire", "data wire", "clock wire"]
+    }
+  }
+}
