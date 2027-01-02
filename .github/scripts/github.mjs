@@ -1,7 +1,14 @@
 import { readFileSync } from "node:fs";
 
-export const pull = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, "utf8")).pull_request;
+const event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, "utf8"));
 export const repo = process.env.GITHUB_REPOSITORY;
+export const pull = event.pull_request ?? (await pullOfRun(event.workflow_run));
+
+async function pullOfRun({ head_repository, head_branch, head_sha }) {
+  const head = encodeURIComponent(`${head_repository.owner.login}:${head_branch}`);
+  const pulls = await api("GET", `pulls?state=open&head=${head}`);
+  return pulls.find((candidate) => candidate.head.sha === head_sha);
+}
 
 export async function api(method, path, body) {
   const response = await fetch(`https://api.github.com/repos/${repo}/${path}`, {

@@ -1,5 +1,7 @@
 import { api, listAll, pull, setComment } from "./github.mjs";
 
+if (!pull) process.exit();
+
 const label = "changes checks";
 
 const settings =
