@@ -10,5 +10,22 @@
       "datasheet": "https://www.usb.org/sites/default/files/USB%20Type-C_Compliance%20Document_Rev_2_1b_June_2021.pdf#page=50",
       "says": "14. Plug overmold/insulator height 6.5 max"
     }
+  },
+  "JST SH 4-pin": {
+    "width": {
+      "value": 7,
+      "datasheet": "https://www.mouser.com/datasheet/2/564/eSH-3480477.pdf",
+      "says": "Housing table, dimension B with protrusions: 5.0, 6.0, 7.0 for 2, 3 and 4 circuits (SHR-04V-S-B)"
+    },
+    "height": {
+      "value": 2.8,
+      "datasheet": "https://www.mouser.com/datasheet/2/564/eSH-3480477.pdf",
+      "says": "2.8 (housing drawing, page 2)"
+    },
+    "length": {
+      "value": 5,
+      "datasheet": "https://www.mouser.com/datasheet/2/564/eSH-3480477.pdf",
+      "says": "5 (housing drawing, page 2)"
+    }
   }
 }
