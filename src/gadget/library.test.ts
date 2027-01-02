@@ -4,47 +4,12 @@ import lampFile from "./examples/weather-lamp/gadget.json";
 import { openGadget } from "./gadget";
 import { checkParts } from "./library";
 import { partSchema, type Part } from "./part";
-
-const known = (value: number) => ({ value, datasheet: "https://example.com", says: "a test" });
+import { testLibrary as library } from "./testLibrary";
 
 const brain = partSchema.parse(board);
 
-const ring: Part = {
-  ...brain,
-  name: "Test ring",
-  pins: [
-    { does: "power in", names: ["5V"], volts: { min: known(4), max: known(6) }, maxAmps: known(1) },
-    { does: "ground", names: ["GND"] },
-    { does: "signal", names: ["DIN"], reads: { onFrom: known(2), max: known(6) } },
-  ],
-  loosePins: ["5V", "GND", "DIN"],
-  plugs: {},
-};
-
-const wires: Part = {
-  ...brain,
-  name: "Test wires",
-  pins: [{ does: "carries", names: ["wire"], maxAmps: known(1) }],
-  loosePins: ["wire"],
-  plugs: {},
-};
-
-const fullBrain: Part = {
-  ...brain,
-  pins: brain.pins.map((group) =>
-    group.does === "power in"
-      ? { ...group, volts: { min: known(4), max: known(6) }, maxAmps: known(1) }
-      : group.does === "power out"
-        ? { ...group, maxAmps: known(1) }
-        : group,
-  ),
-};
-
-const library = {
-  "adafruit-qt-py-esp32-s3": fullBrain,
-  "adafruit-neopixel-ring-16": ring,
-  "jumper-wires": wires,
-};
+const ring = library["adafruit-neopixel-ring-16"];
+const wires = library["jumper-wires"];
 
 const opened = openGadget({ "gadget.json": JSON.stringify(lampFile) });
 if ("problems" in opened) throw new Error(opened.problems.join("\n"));
@@ -56,10 +21,9 @@ test("passes when every number the gadget needs is known", () => {
 
 test("fails on the real board's missing numbers", () => {
   expect(checkParts(lamp, { ...library, "adafruit-qt-py-esp32-s3": brain })).toEqual([
-    expect.stringMatching(/^parts\.brain: "VBUS"\.volts\.min is missing\. Adafruit's/),
-    expect.stringMatching(/^parts\.brain: "VBUS"\.volts\.max is missing\. Adafruit's/),
     expect.stringMatching(/^parts\.brain: "VBUS"\.maxAmps is missing\. Adafruit's/),
     expect.stringMatching(/^parts\.brain: "5V"\.maxAmps is missing\. Adafruit's/),
+    expect.stringMatching(/^parts\.brain: "5V"\.partUses is missing\. Adafruit's/),
   ]);
 });
 

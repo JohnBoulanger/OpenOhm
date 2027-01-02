@@ -11,6 +11,7 @@ const known = z.strictObject({
   value: z.number(),
   datasheet,
   says: z.string().trim().min(1, "Copy the words from the datasheet that give this number."),
+  insteadOf: words.optional(),
 });
 
 const unknown = z.strictObject({
@@ -69,7 +70,16 @@ const pins = z.discriminatedUnion("does", [
     volts: z.strictObject({ min: fact, max: fact }),
     maxAmps: fact,
   }),
-  z.strictObject({ does: z.literal("power out"), names, volts: fact, maxAmps: fact }),
+  z.strictObject({
+    does: z.literal("power out"),
+    names,
+    volts: fact,
+    maxAmps: fact,
+    partUses: z.union([z.literal("nothing"), fact], {
+      error: () =>
+        'Say how much of this the part uses itself, written like the other numbers. Write "nothing" if it only powers other parts.',
+    }),
+  }),
   z.strictObject({ does: z.literal("ground"), names }),
   z.strictObject({ does: z.literal("carries"), names, maxAmps: fact }),
   z
@@ -112,7 +122,10 @@ export const partSchema = z
     pins: z.array(pins),
     loosePins: z.array(words),
     wireEnds: words.optional(),
-    plugs: z.record(words, z.strictObject({ fits: words, pins: names })),
+    plugs: z.record(
+      words,
+      z.strictObject({ fits: words, is: z.enum(["plug", "socket"]), pins: names }),
+    ),
   })
   .superRefine((part, context) => {
     const described = part.pins.flatMap((group) => group.names);

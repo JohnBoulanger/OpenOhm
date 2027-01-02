@@ -433,7 +433,8 @@
         "max": {
           "value": 5.5,
           "datasheet": "https://cdn-shop.adafruit.com/product-files/3094/Datasheet.pdf",
-          "says": "Power supply voltage VDD +3.7～+5.5 V"
+          "says": "Power supply voltage VDD +3.7～+5.5 V",
+          "insteadOf": "Adafruit's page says 4-7V works, but its datasheet for the lights it fits now stops at 5.5 V."
         }
       },
       "maxAmps": {
@@ -453,12 +454,14 @@
         "onFrom": {
           "value": 3.85,
           "datasheet": "https://cdn-shop.adafruit.com/product-files/3094/Datasheet.pdf",
-          "says": "VIH 0.7*VDD, at the highest VDD of 5.5 V"
+          "says": "VIH 0.7*VDD, at the highest VDD of 5.5 V",
+          "insteadOf": "Adafruit's pages don't give signal levels for the ring. This is from the datasheet for its lights."
         },
         "max": {
           "value": 4.5,
           "datasheet": "https://cdn-shop.adafruit.com/product-files/3094/Datasheet.pdf",
-          "says": "Logic input voltage VIN -0.5～VDD+0.5 V, at the lowest VDD of 4 V"
+          "says": "Logic input voltage VIN -0.5～VDD+0.5 V, at the lowest VDD of 4 V",
+          "insteadOf": "Adafruit's pages don't give signal levels for the ring. This is from the datasheet for its lights."
         }
       }
     },
