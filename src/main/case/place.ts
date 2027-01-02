@@ -22,8 +22,8 @@ export const facing: Record<Side, { right: Vec; up: Vec; out: Vec; opposite: Sid
 };
 
 export const dot = (a: Vec, b: Vec) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-const scale = (a: Vec, by: number): Vec => [a[0] * by, a[1] * by, a[2] * by];
-const add = (a: Vec, b: Vec): Vec => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+export const scale = (a: Vec, by: number): Vec => [a[0] * by, a[1] * by, a[2] * by];
+export const add = (a: Vec, b: Vec): Vec => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 export const axisOf = (direction: Vec) => direction.findIndex((n) => Math.abs(n) > 0.5);
 
 export const mm = (fact: Fact) => {

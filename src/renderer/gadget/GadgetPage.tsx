@@ -1,8 +1,9 @@
 import { useState, type ReactNode } from "react";
 import type { OpenedGadget } from "../../preload";
 import { Parts } from "../parts/Parts";
+import { Stage } from "./Stage";
 import { Steps, type Step } from "./Steps";
-import { Bar, PartsList, Workbench } from "./Workbench";
+import { Bar, Workbench } from "./Workbench";
 
 export type Talk = { request: string; says: string[] };
 
@@ -68,7 +69,7 @@ export function GadgetPage({ lead, opened, talk, onChange }: Props) {
         )
       }
     >
-      <PartsList gadget={gadget} />
+      <Stage gadget={gadget} pictures={opened.pictures} />
     </Workbench>
   );
 }

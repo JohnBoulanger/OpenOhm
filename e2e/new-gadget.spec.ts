@@ -49,7 +49,10 @@ test("A sentence becomes a gadget, one stage at a time", async ({ page, claude, 
 
   await page.reload();
   await page.getByRole("button", { name: "Focus cube" }).click();
-  await expect(page.getByRole("list", { name: "Parts" })).toContainText("M2.5 screw, 8 mm");
+  const stage = page.getByRole("img", { name: "Focus cube in 3D" });
+  await expect(stage).toHaveAttribute("aria-busy", "false", { timeout: 20_000 });
+  await page.getByRole("button", { name: "Take apart" }).click();
+  await expect(page.getByText("Also needed:")).toContainText("M2.5 screw, 8 mm");
 });
 
 test("Stop ends it straight away and keeps the sentence", async ({ page, claude }) => {

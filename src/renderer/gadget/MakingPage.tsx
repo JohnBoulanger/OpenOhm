@@ -115,8 +115,10 @@ export function MakingPage({ lead, making, onStop, onMake, onLeave }: Props) {
         </>
       }
     >
-      {gadget ? <PartsList gadget={gadget} /> : <Bulb lit={!end} height={214} />}
-      {!end && <Steps stage={stage.stage} onStop={onStop} />}
+      <div className="making-stage">
+        {gadget ? <PartsList gadget={gadget} /> : <Bulb lit={!end} height={214} />}
+        {!end && <Steps stage={stage.stage} onStop={onStop} />}
+      </div>
     </Workbench>
   );
 }

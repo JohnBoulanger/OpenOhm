@@ -19,7 +19,10 @@ Each part is one file, named after its `library` id in `gadget.json`. Every numb
 
 - `from` and `to` are opposite corners of a shape: from the left, from the front, from the bottom.
 - `round` makes it a rod that runs along `"x"`, `"y"` or `"z"`. `hole` is how wide a hole runs through it.
+- `narrows` makes the top of a box smaller, by that much on each side.
 - If nobody gives the part's size, write why in `missing`.
+
+`goesOn` is for a loose part that sits on another one, like a knob on a dial. It names the other part, and says how far the loose part's underside is above the other part's lowest point. One goes in the middle of each of the other part's openings. This is only for drawing, so it may be worked out from the two models.
 
 ## Where things sit
 
@@ -51,5 +54,7 @@ A screw has `screw`: how wide its thread is, how long it is below the head, and 
 ## Where a gadget puts a part
 
 In `gadget.json`, `right` and `up` go from the middle of the wall to the middle of the part, seen from outside the case. `turn` is clockwise. On the top and bottom, `up` is towards the back.
+
+`shows` is a picture of what a part lights up, straight on. A screen shows the whole picture. A part with several lights, like a key board, gets one dot for each light, in the order of its `openings`.
 
 `count` is how many to get of a loose thing, like a screw or a key switch. A part that is wired up or sits on a wall has its own entry instead.
