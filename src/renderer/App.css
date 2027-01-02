@@ -42,10 +42,22 @@ body {
   padding: 0 14px;
 }
 .sidebar-bench {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
   margin: 26px 0 0;
-  padding: 0 14px;
   color: var(--soft-ground);
   font-size: 15px;
+}
+.sidebar-bench :is(h2, p) {
+  padding: 0 14px;
+}
+.sidebar-bench ul {
+  margin-top: 6px;
+  overflow-y: auto;
+}
+.sidebar-bench button {
+  color: var(--ink);
 }
 .sidebar-bench p {
   margin-top: 12px;

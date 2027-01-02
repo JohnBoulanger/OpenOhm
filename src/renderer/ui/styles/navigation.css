@@ -57,6 +57,7 @@
   display: flex;
   align-items: center;
   gap: 13px;
+  width: 100%;
   min-height: var(--control-nav);
   padding: 0 14px;
   border-radius: var(--radius-small);
@@ -71,11 +72,16 @@
   display: flex;
   align-items: center;
   gap: 13px;
+  width: 100%;
   min-height: 64px;
   padding: 0 10px;
   border-radius: var(--radius-small);
   line-height: 1.32;
+  text-align: left;
   white-space: nowrap;
+}
+.oo .oo-bench[aria-current] {
+  background: var(--pressed);
 }
 .oo .oo-bench img {
   width: 54px;
@@ -85,6 +91,8 @@
 }
 .oo .oo-bench b {
   display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-weight: 500;
   font-size: 16px;
 }

@@ -1,12 +1,28 @@
 import { spawn } from "node:child_process";
-import { cpSync, existsSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  rmSync,
+  utimesSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { build } from "vite";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import type { Gadget } from "../../gadget/gadget";
 import { readFiles, type Files } from "./files";
-import { bringBack, clearOld, createGadget, deletedGadgets, deleteGadget } from "./library";
+import {
+  bringBack,
+  clearOld,
+  createGadget,
+  deletedGadgets,
+  deleteGadget,
+  savedGadgets,
+} from "./library";
 import { goToVersion, openSaved, redo, save, undo } from "./versions";
 
 const power = vi.hoisted(() => ({ stepsLeft: Infinity, busyFor: 0 }));
@@ -90,6 +106,24 @@ test.each([
 ])("a gadget called %s goes in the folder %s", (name, expected) => {
   const files = changed((gadget) => (gadget.name = name));
   expect(createGadget(library, files)).toBe(join(library, expected));
+});
+
+test("saved gadgets are listed, newest first, without the deleted ones or other folders", () => {
+  const lamp = createGadget(
+    library,
+    changed((gadget) => (gadget.name = "Lamp: big")),
+  );
+  deleteGadget(library, createGadget(library, example));
+  mkdirSync(join(library, "Holiday photos"));
+  utimesSync(join(folder, "gadget.json"), 1, 1);
+  expect(savedGadgets(library)).toEqual([
+    { id: "Lamp big", name: "Lamp: big" },
+    { id: "Thirsty plant pot", name: "Thirsty plant pot" },
+  ]);
+
+  writeFileSync(join(lamp, "gadget.json"), "{");
+  expect(savedGadgets(library)[0]).toEqual({ id: "Lamp big", name: "Lamp big" });
+  expect(savedGadgets(join(library, "missing"))).toEqual([]);
 });
 
 test("undo and redo go through every change", () => {

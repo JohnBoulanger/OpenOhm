@@ -1,19 +1,11 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync } from "node:fs";
 import { expect, test } from "vitest";
 import { checkGadget } from "../../gadget/check";
 import { openGadget } from "../../gadget/gadget";
-import { partSchema, plugSizesSchema } from "../../gadget/part";
+import { library, plugSizes } from "../../gadget/parts";
 import { makeCase } from "../case/case";
 import { checkCase } from "../case/check";
 import { readFiles } from "./files";
-
-const read = (file: string): unknown => JSON.parse(readFileSync(`parts/${file}`, "utf8"));
-const library = Object.fromEntries(
-  readdirSync("parts")
-    .filter((file) => file.endsWith(".json"))
-    .map((file) => [file.replace(".json", ""), partSchema.parse(read(file))]),
-);
-const plugs = plugSizesSchema.parse(read("plugs/sizes.json"));
 
 async function everyCheck(folder: string) {
   const files = Object.entries(readFiles(`samples/${folder}`));
@@ -23,9 +15,9 @@ async function everyCheck(folder: string) {
   if ("problems" in opened) return opened.problems;
   const { gadget } = opened;
   const problems = checkGadget(gadget, library);
-  const drawn = await makeCase(gadget, library, plugs);
+  const drawn = await makeCase(gadget, library, plugSizes);
   if ("problems" in drawn) return [...problems, ...drawn.problems];
-  const fit = await checkCase(gadget, library, plugs, drawn.made);
+  const fit = await checkCase(gadget, library, plugSizes, drawn.made);
   return [...problems, ...fit.problems, ...fit.unmeasured];
 }
 

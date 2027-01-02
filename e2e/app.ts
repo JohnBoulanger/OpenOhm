@@ -1,4 +1,4 @@
-import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import {
@@ -12,6 +12,7 @@ import {
 type Fixtures = {
   saved: "claude" | "none" | undefined;
   claudeCode: "missing" | "signed out" | "signed in";
+  gadgets: string[];
   computer: { installClaudeCode: () => void; signIn: () => void; folder: string };
   app: ElectronApplication;
   page: Page;
@@ -31,7 +32,8 @@ export async function setSize(page: Page, width: number, height: number) {
 export const test = base.extend<Fixtures>({
   saved: [undefined, { option: true }],
   claudeCode: ["missing", { option: true }],
-  computer: async ({ saved, claudeCode }, use) => {
+  gadgets: [[], { option: true }],
+  computer: async ({ saved, claudeCode, gadgets }, use) => {
     const folder = mkdtempSync(join(tmpdir(), "openohm-"));
     const programs = join(folder, ".local", "bin");
     const computer = {
@@ -49,6 +51,8 @@ export const test = base.extend<Fixtures>({
     };
     mkdirSync(join(folder, "openohm"));
     if (saved) writeFileSync(join(folder, "openohm", "ai.json"), JSON.stringify({ ai: saved }));
+    for (const sample of gadgets)
+      cpSync(join("samples", sample), join(folder, "gadgets", sample), { recursive: true });
     if (claudeCode !== "missing") computer.installClaudeCode();
     if (claudeCode === "signed in") computer.signIn();
     await use(computer);
@@ -72,6 +76,7 @@ export const test = base.extend<Fixtures>({
         USERPROFILE: computer.folder,
         APPDATA: computer.folder,
         LOCALAPPDATA: computer.folder,
+        OPENOHM_GADGETS: join(computer.folder, "gadgets"),
       },
       recordVideo: process.env.CI
         ? {
