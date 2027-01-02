@@ -1,0 +1,17 @@
+name: Website
+
+on:
+  pull_request:
+    paths: [website/**, vercel.json, .github/workflows/website.yml, .github/scripts/check-website.mjs]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm install --no-save --ignore-scripts playwright-core@1.63.0
+      - run: node .github/scripts/check-website.mjs
