@@ -29,6 +29,9 @@
 .parts-grid .oo-picture {
   height: 148px;
 }
+.parts-grid .oo-picture img {
+  height: 100%;
+}
 .parts-choices {
   display: flex;
   flex-wrap: wrap;

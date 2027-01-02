@@ -23,6 +23,9 @@ test("Parts in the drawer come off the total, and a part can be swapped", async 
   await expect(basket).toContainText("10 parts to buy, about$52");
   await expect(cable.getByRole("button", { name: "Swap" })).toBeVisible({ timeout: 20_000 });
   await expect(page.getByRole("button", { name: "Swap" })).toHaveCount(1);
+  await expect(
+    page.getByRole("list", { name: "Parts" }).locator(".oo-picture img, .oo-picture svg"),
+  ).toHaveCount(11);
   await photo("1-parts");
 
   await keys.getByRole("button", { name: "I have this" }).click();
@@ -58,4 +61,6 @@ test("Parts with the lights off, in the smallest window", async ({ page, photo }
   await page.getByRole("button", { name: "Hide the sidebar" }).click();
   await setSize(page, 1100, 760);
   await photo("5-parts-smallest-window");
+  await page.getByRole("heading", { name: "Printed case" }).scrollIntoViewIfNeeded();
+  await photo("6-the-case");
 });

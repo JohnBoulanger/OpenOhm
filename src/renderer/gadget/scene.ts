@@ -63,7 +63,7 @@ const raised = 0.045;
 const ease = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2);
 const vector = (v: Vec) => new Vector3(...v);
 
-const colourOf = (name: string) =>
+export const colourOf = (name: string) =>
   new Color(getComputedStyle(document.documentElement).getPropertyValue(name).trim());
 
 function softPicture(strength: (across: number, up: number) => number) {
@@ -99,7 +99,7 @@ async function readPicture(bytes: Uint8Array) {
   return { canvas, dots, mean: total.multiplyScalar(1 / dots.length) };
 }
 
-function pieceObject({ points, triangles }: Piece, colour: Color) {
+export function pieceObject({ points, triangles }: Piece, colour: Color) {
   const shape = new BufferGeometry();
   shape.setAttribute("position", new BufferAttribute(points, 3));
   shape.setIndex(new BufferAttribute(triangles, 1));

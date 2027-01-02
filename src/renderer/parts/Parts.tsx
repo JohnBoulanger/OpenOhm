@@ -5,6 +5,7 @@ import { basket, shoppingList, type Item } from "../../gadget/shoppingList";
 import { useDrawer } from "../hooks/useDrawer";
 import { useSwaps } from "../hooks/useSwaps";
 import { Icon } from "../ui/Icon";
+import { CasePicture } from "./CasePicture";
 import { PartPicture } from "./PartPicture";
 import "./Parts.css";
 
@@ -132,7 +133,9 @@ export function Parts({ id, gadget, onChange }: Props) {
             );
           })}
           <li className="oo-part">
-            <div className="oo-picture" />
+            <div className="oo-picture">
+              <CasePicture gadget={gadget} />
+            </div>
             <div className="words">
               <div className="top">
                 <h3>Printed case</h3>
