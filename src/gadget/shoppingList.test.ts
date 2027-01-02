@@ -53,8 +53,11 @@ test("parts in the drawer come off the total, and only as many as there are", ()
 
 test("a part with no price is named instead of counted as free", () => {
   const gadget = sample("shortcut-pad");
-  expect(basket(shoppingList(gadget, library, {})).unpriced).toEqual(["Keycaps"]);
-  expect(basket(shoppingList(gadget, library, { "pimoroni-dsa-keycaps": 1 })).unpriced).toEqual([]);
+  const keycaps = "adafruit-clear-keycaps";
+  const unpriced = { ...library[keycaps]!, price: { missing: "No shop sells it." } };
+  const parts = { ...library, [keycaps]: unpriced };
+  expect(basket(shoppingList(gadget, parts, {})).unpriced).toEqual(["Keycaps"]);
+  expect(basket(shoppingList(gadget, parts, { [keycaps]: 1 })).unpriced).toEqual([]);
 });
 
 test("parts used once say what they do in this gadget", () => {
