@@ -16,9 +16,9 @@
       "place": { "wall": "top", "right": 0, "up": 0, "turn": 0 }
     },
     "wires": {
-      "library": "jumper-wires",
-      "name": "Jumper wires",
-      "does": "They push on."
+      "library": "adafruit-silicone-wire-26awg",
+      "name": "Soft wire",
+      "does": "Cut it into three pieces and solder them on."
     },
     "power": {
       "library": "raspberry-pi-15w-usb-c-supply",
@@ -27,9 +27,9 @@
     }
   },
   "connections": {
-    "ring-power": { "from": "brain.5V", "to": "ring.5V", "cable": "wires", "colour": "red" },
-    "ring-ground": { "from": "brain.GND", "to": "ring.GND", "cable": "wires", "colour": "black" },
-    "ring-data": { "from": "brain.A3", "to": "ring.DIN", "cable": "wires", "colour": "green" },
+    "ring-power": { "from": "brain.5V", "to": "ring.V+", "cable": "wires", "colour": "red" },
+    "ring-ground": { "from": "brain.GND", "to": "ring.G", "cable": "wires", "colour": "black" },
+    "ring-data": { "from": "brain.A3", "to": "ring.IN", "cable": "wires", "colour": "green" },
     "power-to-brain": { "from": "power.USB-C", "to": "brain.USB-C" }
   },
   "case": {

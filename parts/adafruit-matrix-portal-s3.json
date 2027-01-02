@@ -1,0 +1,522 @@
+{
+  "name": "Matrix Portal S3",
+  "maker": "Adafruit",
+  "makerNumber": "5778",
+  "does": "Plugs onto the back of an LED panel, runs your code and joins your Wi-Fi.",
+  "picture": {
+    "missing": "Nobody has drawn this part yet."
+  },
+  "shops": {
+    "Adafruit": "https://www.adafruit.com/product/5778",
+    "Pimoroni": "https://shop.pimoroni.com/en-us/products/adafruit-matrix-portal-s3-circuitpython-powered-internet-display"
+  },
+  "millimetres": {
+    "width": {
+      "value": 64.57,
+      "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5778%20Matrix%20Portal%20S3/5778%20Matrix%20Portal%20S3.stl",
+      "says": "Measured in the 3D model: x -1.07 to 63.50"
+    },
+    "depth": {
+      "value": 44.45,
+      "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5778%20Matrix%20Portal%20S3/5778%20Matrix%20Portal%20S3.stl",
+      "says": "Measured in the 3D model: y 0.00 to 44.45"
+    },
+    "height": {
+      "value": 17.76,
+      "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5778%20Matrix%20Portal%20S3/5778%20Matrix%20Portal%20S3.stl",
+      "says": "Measured in the 3D model: z -5.55 to 12.21",
+      "insteadOf": "Adafruit's page says 20.0 mm. This is from its 3D model, which every position here is measured in."
+    }
+  },
+  "model": [
+    {
+      "from": [1.07, 0.0, 5.55],
+      "to": [64.57, 44.45, 7.12],
+      "colour": "#1d2530"
+    },
+    {
+      "from": [53.47, 8.26, 7.12],
+      "to": [62.97, 36.19, 17.76],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [23.27, 19.51, 7.92],
+      "to": [39.07, 37.11, 10.52],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [56.08, 9.52, 0.0],
+      "to": [60.37, 34.92, 4.63],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [45.02, 0.18, 7.12],
+      "to": [54.92, 8.78, 11.92],
+      "colour": "#f1ead9"
+    },
+    {
+      "from": [22.17, 18.51, 7.12],
+      "to": [40.17, 44.01, 7.95],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [1.1, 3.79, 6.12],
+      "to": [9.0, 12.73, 10.32],
+      "colour": "#c5c9ce"
+    },
+    {
+      "from": [8.95, 17.16, 7.12],
+      "to": [16.3, 23.73, 12.76],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [0.0, 14.92, 6.12],
+      "to": [4.4, 22.17, 10.62],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [0.64, 34.47, 6.12],
+      "to": [5.04, 41.72, 10.62],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [0.13, 24.7, 6.12],
+      "to": [4.53, 31.95, 10.62],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [56.65, 1.7, 5.58],
+      "to": [62.14, 7.19, 10.12],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [56.65, 37.38, 5.58],
+      "to": [62.14, 42.88, 10.12],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [9.5, 0.57, 7.12],
+      "to": [15.5, 5.52, 10.08],
+      "colour": "#f1ead9"
+    },
+    {
+      "from": [45.87, 18.97, 7.17],
+      "to": [50.37, 25.57, 8.22],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [46.5, 26.15, 7.17],
+      "to": [51.0, 32.75, 8.22],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [13.75, 27.12, 7.12],
+      "to": [17.55, 29.92, 8.52],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [11.51, 39.27, 7.12],
+      "to": [15.01, 42.77, 8.32],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [8.84, 24.79, 7.12],
+      "to": [11.84, 27.79, 8.52],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [12.02, 7.94, 7.12],
+      "to": [13.62, 10.99, 7.62],
+      "colour": "#2c2e33"
+    }
+  ],
+  "inCase": {
+    "outward": "left",
+    "board": {
+      "bottom": {
+        "value": 5.55,
+        "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5778%20Matrix%20Portal%20S3/5778%20Matrix%20Portal%20S3.stl",
+        "says": "Measured in the 3D model: lowest point z -5.55, underside of the board z 0.00"
+      },
+      "top": {
+        "value": 7.12,
+        "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5778%20Matrix%20Portal%20S3/5778%20Matrix%20Portal%20S3.stl",
+        "says": "Measured in the 3D model: lowest point z -5.55, top of the board z 1.57"
+      }
+    },
+    "screwHoles": [
+      {
+        "fromLeft": {
+          "value": 8.692,
+          "datasheet": "https://github.com/adafruit/Adafruit-MatrixPortal-S3-PCB/blob/1ff841b511d7dc153ae8d4c0b148d33cb3b2ba85/Adafruit%20MatrixPortal%20S3.brd",
+          "says": "element name=\"U$14\" x=\"7.62\"; the buttons reach x -1.07, past the board"
+        },
+        "fromFront": {
+          "value": 15.875,
+          "datasheet": "https://github.com/adafruit/Adafruit-MatrixPortal-S3-PCB/blob/1ff841b511d7dc153ae8d4c0b148d33cb3b2ba85/Adafruit%20MatrixPortal%20S3.brd",
+          "says": "element name=\"U$14\" x=\"7.62\" y=\"15.875\"; the board's front edge is at y=\"0\""
+        },
+        "across": {
+          "value": 2.5,
+          "datasheet": "https://github.com/adafruit/Adafruit-MatrixPortal-S3-PCB/blob/1ff841b511d7dc153ae8d4c0b148d33cb3b2ba85/Adafruit%20MatrixPortal%20S3.brd",
+          "says": "package name=\"MOUNTINGHOLE_2.5_PLATED\": pad drill=\"2.5\""
+        }
+      },
+      {
+        "fromLeft": {
+          "value": 8.692,
+          "datasheet": "https://github.com/adafruit/Adafruit-MatrixPortal-S3-PCB/blob/1ff841b511d7dc153ae8d4c0b148d33cb3b2ba85/Adafruit%20MatrixPortal%20S3.brd",
+          "says": "element name=\"U$19\" x=\"7.62\"; the buttons reach x -1.07, past the board"
+        },
+        "fromFront": {
+          "value": 35.56,
+          "datasheet": "https://github.com/adafruit/Adafruit-MatrixPortal-S3-PCB/blob/1ff841b511d7dc153ae8d4c0b148d33cb3b2ba85/Adafruit%20MatrixPortal%20S3.brd",
+          "says": "element name=\"U$19\" x=\"7.62\" y=\"35.56\"; the board's front edge is at y=\"0\""
+        },
+        "across": {
+          "value": 2.5,
+          "datasheet": "https://github.com/adafruit/Adafruit-MatrixPortal-S3-PCB/blob/1ff841b511d7dc153ae8d4c0b148d33cb3b2ba85/Adafruit%20MatrixPortal%20S3.brd",
+          "says": "package name=\"MOUNTINGHOLE_2.5_PLATED\": pad drill=\"2.5\""
+        }
+      },
+      {
+        "fromLeft": {
+          "value": 49.332,
+          "datasheet": "https://github.com/adafruit/Adafruit-MatrixPortal-S3-PCB/blob/1ff841b511d7dc153ae8d4c0b148d33cb3b2ba85/Adafruit%20MatrixPortal%20S3.brd",
+          "says": "element name=\"U$22\" x=\"48.26\"; the buttons reach x -1.07, past the board"
+        },
+        "fromFront": {
+          "value": 35.56,
+          "datasheet": "https://github.com/adafruit/Adafruit-MatrixPortal-S3-PCB/blob/1ff841b511d7dc153ae8d4c0b148d33cb3b2ba85/Adafruit%20MatrixPortal%20S3.brd",
+          "says": "element name=\"U$22\" x=\"48.26\" y=\"35.56\"; the board's front edge is at y=\"0\""
+        },
+        "across": {
+          "value": 2.5,
+          "datasheet": "https://github.com/adafruit/Adafruit-MatrixPortal-S3-PCB/blob/1ff841b511d7dc153ae8d4c0b148d33cb3b2ba85/Adafruit%20MatrixPortal%20S3.brd",
+          "says": "package name=\"MOUNTINGHOLE_2.5_PLATED\": pad drill=\"2.5\""
+        }
+      },
+      {
+        "fromLeft": {
+          "value": 49.332,
+          "datasheet": "https://github.com/adafruit/Adafruit-MatrixPortal-S3-PCB/blob/1ff841b511d7dc153ae8d4c0b148d33cb3b2ba85/Adafruit%20MatrixPortal%20S3.brd",
+          "says": "element name=\"U$24\" x=\"48.26\"; the buttons reach x -1.07, past the board"
+        },
+        "fromFront": {
+          "value": 15.875,
+          "datasheet": "https://github.com/adafruit/Adafruit-MatrixPortal-S3-PCB/blob/1ff841b511d7dc153ae8d4c0b148d33cb3b2ba85/Adafruit%20MatrixPortal%20S3.brd",
+          "says": "element name=\"U$24\" x=\"48.26\" y=\"15.875\"; the board's front edge is at y=\"0\""
+        },
+        "across": {
+          "value": 2.5,
+          "datasheet": "https://github.com/adafruit/Adafruit-MatrixPortal-S3-PCB/blob/1ff841b511d7dc153ae8d4c0b148d33cb3b2ba85/Adafruit%20MatrixPortal%20S3.brd",
+          "says": "package name=\"MOUNTINGHOLE_2.5_PLATED\": pad drill=\"2.5\""
+        }
+      }
+    ],
+    "openings": [
+      {
+        "at": {
+          "side": "left",
+          "fromFront": {
+            "value": 28.321,
+            "datasheet": "https://github.com/adafruit/Adafruit-MatrixPortal-S3-PCB/blob/1ff841b511d7dc153ae8d4c0b148d33cb3b2ba85/Adafruit%20MatrixPortal%20S3.brd",
+            "says": "element name=\"UP\" y=\"28.321\"; the board's front edge is at y=\"0\""
+          },
+          "fromBottom": {
+            "value": 8.87,
+            "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5778%20Matrix%20Portal%20S3/5778%20Matrix%20Portal%20S3.stl",
+            "says": "Measured in the 3D model: lowest point z -5.55, part you press z 2.57 to 4.07"
+          }
+        },
+        "width": {
+          "value": 2.95,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5778%20Matrix%20Portal%20S3/5778%20Matrix%20Portal%20S3.stl",
+          "says": "Measured in the 3D model: UP button, part you press y 26.85 to 29.80"
+        },
+        "height": {
+          "value": 1.5,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5778%20Matrix%20Portal%20S3/5778%20Matrix%20Portal%20S3.stl",
+          "says": "Measured in the 3D model: part you press z 2.57 to 4.07"
+        }
+      },
+      {
+        "at": {
+          "side": "left",
+          "fromFront": {
+            "value": 18.542,
+            "datasheet": "https://github.com/adafruit/Adafruit-MatrixPortal-S3-PCB/blob/1ff841b511d7dc153ae8d4c0b148d33cb3b2ba85/Adafruit%20MatrixPortal%20S3.brd",
+            "says": "element name=\"DOWN\" y=\"18.542\"; the board's front edge is at y=\"0\""
+          },
+          "fromBottom": {
+            "value": 8.87,
+            "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5778%20Matrix%20Portal%20S3/5778%20Matrix%20Portal%20S3.stl",
+            "says": "Measured in the 3D model: lowest point z -5.55, part you press z 2.57 to 4.07"
+          }
+        },
+        "width": {
+          "value": 2.95,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5778%20Matrix%20Portal%20S3/5778%20Matrix%20Portal%20S3.stl",
+          "says": "Measured in the 3D model: DOWN button, part you press y 17.07 to 20.02"
+        },
+        "height": {
+          "value": 1.5,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5778%20Matrix%20Portal%20S3/5778%20Matrix%20Portal%20S3.stl",
+          "says": "Measured in the 3D model: part you press z 2.57 to 4.07"
+        }
+      },
+      {
+        "at": {
+          "side": "left",
+          "fromFront": {
+            "value": 38.1,
+            "datasheet": "https://github.com/adafruit/Adafruit-MatrixPortal-S3-PCB/blob/1ff841b511d7dc153ae8d4c0b148d33cb3b2ba85/Adafruit%20MatrixPortal%20S3.brd",
+            "says": "element name=\"RST\" y=\"38.1\"; the board's front edge is at y=\"0\""
+          },
+          "fromBottom": {
+            "value": 8.87,
+            "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5778%20Matrix%20Portal%20S3/5778%20Matrix%20Portal%20S3.stl",
+            "says": "Measured in the 3D model: lowest point z -5.55, part you press z 2.57 to 4.07"
+          }
+        },
+        "width": {
+          "value": 2.95,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5778%20Matrix%20Portal%20S3/5778%20Matrix%20Portal%20S3.stl",
+          "says": "Measured in the 3D model: RST button, part you press y 36.62 to 39.58"
+        },
+        "height": {
+          "value": 1.5,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5778%20Matrix%20Portal%20S3/5778%20Matrix%20Portal%20S3.stl",
+          "says": "Measured in the 3D model: part you press z 2.57 to 4.07"
+        }
+      }
+    ],
+    "sockets": {
+      "USB-C": {
+        "side": "left",
+        "fromFront": {
+          "value": 8.255,
+          "datasheet": "https://github.com/adafruit/Adafruit-MatrixPortal-S3-PCB/blob/1ff841b511d7dc153ae8d4c0b148d33cb3b2ba85/Adafruit%20MatrixPortal%20S3.brd",
+          "says": "element name=\"X5\" y=\"8.255\"; the board's front edge is at y=\"0\""
+        },
+        "fromBottom": {
+          "value": 8.72,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5778%20Matrix%20Portal%20S3/5778%20Matrix%20Portal%20S3.stl",
+          "says": "Measured in the 3D model: lowest point z -5.55, mouth of the USB-C socket z 1.56 to 4.77"
+        }
+      },
+      "STEMMA QT": {
+        "side": "front",
+        "fromLeft": {
+          "value": 12.502,
+          "datasheet": "https://github.com/adafruit/Adafruit-MatrixPortal-S3-PCB/blob/1ff841b511d7dc153ae8d4c0b148d33cb3b2ba85/Adafruit%20MatrixPortal%20S3.brd",
+          "says": "element name=\"CONN1\" x=\"11.43\"; the buttons reach x -1.07, past the board"
+        },
+        "fromBottom": {
+          "value": 8.6,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5778%20Matrix%20Portal%20S3/5778%20Matrix%20Portal%20S3.stl",
+          "says": "Measured in the 3D model: lowest point z -5.55, STEMMA QT socket z 1.57 to 4.53"
+        }
+      },
+      "STEMMA": {
+        "side": "front",
+        "fromLeft": {
+          "value": 49.967,
+          "datasheet": "https://github.com/adafruit/Adafruit-MatrixPortal-S3-PCB/blob/1ff841b511d7dc153ae8d4c0b148d33cb3b2ba85/Adafruit%20MatrixPortal%20S3.brd",
+          "says": "element name=\"SENSE\" x=\"48.895\"; the buttons reach x -1.07, past the board"
+        },
+        "fromBottom": {
+          "value": 9.52,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5778%20Matrix%20Portal%20S3/5778%20Matrix%20Portal%20S3.stl",
+          "says": "Measured in the 3D model: lowest point z -5.55, STEMMA socket z 1.57 to 6.37"
+        }
+      },
+      "HUB75": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": 58.222,
+          "datasheet": "https://github.com/adafruit/Adafruit-MatrixPortal-S3-PCB/blob/1ff841b511d7dc153ae8d4c0b148d33cb3b2ba85/Adafruit%20MatrixPortal%20S3.brd",
+          "says": "element name=\"JP3\" x=\"57.15\"; the buttons reach x -1.07, past the board"
+        },
+        "fromFront": {
+          "value": 22.225,
+          "datasheet": "https://github.com/adafruit/Adafruit-MatrixPortal-S3-PCB/blob/1ff841b511d7dc153ae8d4c0b148d33cb3b2ba85/Adafruit%20MatrixPortal%20S3.brd",
+          "says": "element name=\"JP3\" y=\"22.225\"; the board's front edge is at y=\"0\""
+        }
+      }
+    },
+    "loosePins": {
+      "5V": {
+        "side": "top",
+        "fromLeft": {
+          "value": 59.492,
+          "datasheet": "https://github.com/adafruit/Adafruit-MatrixPortal-S3-PCB/blob/1ff841b511d7dc153ae8d4c0b148d33cb3b2ba85/Adafruit%20MatrixPortal%20S3.brd",
+          "says": "element name=\"TP1\" x=\"58.42\"; the buttons reach x -1.07, past the board"
+        },
+        "fromFront": {
+          "value": 4.445,
+          "datasheet": "https://github.com/adafruit/Adafruit-MatrixPortal-S3-PCB/blob/1ff841b511d7dc153ae8d4c0b148d33cb3b2ba85/Adafruit%20MatrixPortal%20S3.brd",
+          "says": "element name=\"TP1\" y=\"4.445\"; the board's front edge is at y=\"0\""
+        }
+      },
+      "GND": {
+        "side": "top",
+        "fromLeft": {
+          "value": 59.492,
+          "datasheet": "https://github.com/adafruit/Adafruit-MatrixPortal-S3-PCB/blob/1ff841b511d7dc153ae8d4c0b148d33cb3b2ba85/Adafruit%20MatrixPortal%20S3.brd",
+          "says": "element name=\"TP2\" x=\"58.42\"; the buttons reach x -1.07, past the board"
+        },
+        "fromFront": {
+          "value": 40.132,
+          "datasheet": "https://github.com/adafruit/Adafruit-MatrixPortal-S3-PCB/blob/1ff841b511d7dc153ae8d4c0b148d33cb3b2ba85/Adafruit%20MatrixPortal%20S3.brd",
+          "says": "element name=\"TP2\" y=\"40.132\"; the board's front edge is at y=\"0\""
+        }
+      }
+    }
+  },
+  "pins": [
+    {
+      "names": ["VBUS"],
+      "does": "power in",
+      "volts": {
+        "min": {
+          "value": 4.75,
+          "datasheet": "https://xdevs.com/doc/Standards/USB%203.1/usb_31_030215/ECNs/USB%203.1%20ECN%20VBUS%20Max%20Limit.pdf",
+          "says": "The nominal 5 V - 5% +10% source (host or hub) is 4.75 V to 5.50 V.",
+          "insteadOf": "Adafruit's pages don't give the USB voltages the board accepts. These are the lowest and highest the USB standard lets a 5 V source give."
+        },
+        "max": {
+          "value": 5.5,
+          "datasheet": "https://xdevs.com/doc/Standards/USB%203.1/usb_31_030215/ECNs/USB%203.1%20ECN%20VBUS%20Max%20Limit.pdf",
+          "says": "The nominal 5 V - 5% +10% source (host or hub) is 4.75 V to 5.50 V.",
+          "insteadOf": "Adafruit's pages don't give the USB voltages the board accepts. These are the lowest and highest the USB standard lets a 5 V source give."
+        }
+      },
+      "maxAmps": {
+        "value": 0.6,
+        "datasheet": "https://www.diodes.com/part/view/AP2112?BackID=9304",
+        "says": "the regulator delivers a guaranteed 600mA (min.) continuous load current",
+        "insteadOf": "Adafruit's pages don't give the most the board draws. Its circuit file shows that everything but the LED panel and two small signal chips runs from this regulator."
+      }
+    },
+    {
+      "names": ["5V"],
+      "does": "power out",
+      "volts": {
+        "value": 5,
+        "datasheet": "https://learn.adafruit.com/adafruit-matrixportal-s3/pinouts",
+        "says": "There are +5V and Ground M3-threaded screw terminals on either side of the HUB75 connector."
+      },
+      "maxAmps": {
+        "value": null,
+        "missing": "Adafruit's page doesn't say how much current the screw terminals can give a panel. For bigger projects it says to power the panel directly."
+      },
+      "partUses": "nothing"
+    },
+    {
+      "names": ["3V"],
+      "does": "power out",
+      "volts": {
+        "value": 3.3,
+        "datasheet": "https://learn.adafruit.com/adafruit-matrixportal-s3/pinouts",
+        "says": "The main processor chip is the Espressif ESP32-S3 with 3.3v logic/power."
+      },
+      "maxAmps": {
+        "value": 0.5,
+        "datasheet": "https://learn.adafruit.com/adafruit-matrixportal-s3/pinouts",
+        "says": "3V is the output from the 3.3V regulator, it can supply 500mA peak."
+      },
+      "partUses": {
+        "value": 0.5,
+        "datasheet": "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html",
+        "says": "the output current is no less than 500 mA",
+        "insteadOf": "Adafruit's pages don't say how much of this the board uses. This is what the chip's maker says to set aside for the chip, so nothing is left for other parts."
+      }
+    },
+    {
+      "names": ["GND"],
+      "does": "ground"
+    },
+    {
+      "names": ["SDA", "SCL", "A0"],
+      "does": "signal",
+      "sends": {
+        "min": {
+          "value": 2.64,
+          "datasheet": "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf#page=65",
+          "says": "High-level output voltage 0.8 × VDD"
+        },
+        "max": {
+          "value": 3.3,
+          "datasheet": "https://learn.adafruit.com/adafruit-matrixportal-s3/pinouts",
+          "says": "The I2C has pullups to 3.3V power"
+        }
+      },
+      "reads": {
+        "onFrom": {
+          "value": 2.475,
+          "datasheet": "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf#page=65",
+          "says": "High-level input voltage 0.75 × VDD"
+        },
+        "max": {
+          "value": 3.6,
+          "datasheet": "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf#page=65",
+          "says": "High-level input voltage 0.75 × VDD — VDD + 0.3 V"
+        }
+      }
+    },
+    {
+      "names": ["R1", "G1", "B1", "R2", "G2", "B2", "E", "A", "B", "C", "D", "CLK", "LAT", "OE"],
+      "does": "signal",
+      "sends": {
+        "min": {
+          "value": null,
+          "missing": "Adafruit's pages don't give the voltage of the signals to the panel."
+        },
+        "max": {
+          "value": null,
+          "missing": "Adafruit's pages don't give the voltage of the signals to the panel."
+        }
+      }
+    }
+  ],
+  "loosePins": ["5V", "GND"],
+  "plugs": {
+    "USB-C": {
+      "fits": "USB-C",
+      "is": "socket",
+      "pins": ["VBUS", "GND"]
+    },
+    "STEMMA QT": {
+      "fits": "JST SH 4-pin",
+      "is": "socket",
+      "pins": ["GND", "3V", "SDA", "SCL"]
+    },
+    "STEMMA": {
+      "fits": "JST PH 3-pin",
+      "is": "socket",
+      "pins": ["GND", "5V", "A0"]
+    },
+    "HUB75": {
+      "fits": "HUB75 16-pin",
+      "is": "socket",
+      "pins": [
+        "R1",
+        "G1",
+        "B1",
+        "GND",
+        "R2",
+        "G2",
+        "B2",
+        "E",
+        "A",
+        "B",
+        "C",
+        "D",
+        "CLK",
+        "LAT",
+        "OE"
+      ]
+    }
+  }
+}

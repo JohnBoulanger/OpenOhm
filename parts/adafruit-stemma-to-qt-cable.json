@@ -1,0 +1,66 @@
+{
+  "name": "STEMMA to STEMMA QT cable, 200 mm",
+  "maker": "Adafruit",
+  "makerNumber": "4424",
+  "does": "Joins a part with the bigger plug to a board with the small one. Each end fits only one of them.",
+  "picture": {
+    "missing": "Nobody has drawn this part yet."
+  },
+  "shops": {
+    "Adafruit": "https://www.adafruit.com/product/4424",
+    "The Pi Hut": "https://thepihut.com/products/4-pin-jst-ph-to-jst-sh-cable-stemma-to-qt-qwiic"
+  },
+  "millimetres": {
+    "width": {
+      "value": 195,
+      "datasheet": "https://cdn-shop.adafruit.com/product-files/4424/4424-ds.pdf",
+      "says": "L=200mm±5mm"
+    },
+    "depth": {
+      "value": 0.8,
+      "datasheet": "https://cdn-shop.adafruit.com/product-files/4210/4210_Kaweei_CBH-100-04-100_cross_part_for_C13334-001.pdf",
+      "says": "UL1571 28AWG(7/0.127TS) WIRE OD:0.8mm",
+      "insteadOf": "This cable's drawing says \"1571#28\" and gives no thickness. This is the same kind of wire in Adafruit's shorter cable."
+    },
+    "height": {
+      "value": 0.8,
+      "datasheet": "https://cdn-shop.adafruit.com/product-files/4210/4210_Kaweei_CBH-100-04-100_cross_part_for_C13334-001.pdf",
+      "says": "UL1571 28AWG(7/0.127TS) WIRE OD:0.8mm",
+      "insteadOf": "This cable's drawing says \"1571#28\" and gives no thickness. This is the same kind of wire in Adafruit's shorter cable."
+    }
+  },
+  "model": [
+    {
+      "from": [0, 0, 0],
+      "to": [195, 0.8, 0.8],
+      "colour": "#2c2e33",
+      "round": "x"
+    }
+  ],
+  "inCase": "loose",
+  "pins": [
+    {
+      "names": ["ground wire", "power wire", "data wire", "clock wire"],
+      "does": "carries",
+      "maxAmps": {
+        "value": 1,
+        "datasheet": "https://www.mouser.com/datasheet/2/564/eSH-3480477.pdf",
+        "says": "Current rating: 1.0 A AC/DC (AWG #28)",
+        "insteadOf": "Adafruit's page doesn't say how much current the wires can carry. This is what the maker of the small plug allows with this thickness of wire."
+      }
+    }
+  ],
+  "loosePins": [],
+  "plugs": {
+    "small end": {
+      "fits": "JST SH 4-pin",
+      "is": "plug",
+      "pins": ["ground wire", "power wire", "data wire", "clock wire"]
+    },
+    "big end": {
+      "fits": "JST PH 4-pin",
+      "is": "plug",
+      "pins": ["ground wire", "power wire", "data wire", "clock wire"]
+    }
+  }
+}

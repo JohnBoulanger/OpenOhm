@@ -1,0 +1,466 @@
+{
+  "name": "QT Py RP2040",
+  "maker": "Adafruit",
+  "makerNumber": "4900",
+  "does": "A tiny board that runs your code. It has no Wi-Fi, so it leaves more power for other parts.",
+  "picture": {
+    "missing": "Nobody has drawn this part yet."
+  },
+  "shops": {
+    "Adafruit": "https://www.adafruit.com/product/4900",
+    "DigiKey": "https://www.digikey.com/en/products/detail/adafruit-industries-llc/4900/16680568"
+  },
+  "millimetres": {
+    "width": {
+      "value": 17.8,
+      "datasheet": "https://www.adafruit.com/product/4900",
+      "says": "Product Dimensions: 21.8mm x 17.8mm x 5.8mm"
+    },
+    "depth": {
+      "value": 21.8,
+      "datasheet": "https://www.adafruit.com/product/4900",
+      "says": "Product Dimensions: 21.8mm x 17.8mm x 5.8mm"
+    },
+    "height": {
+      "value": 5.87,
+      "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/4900%20QTPy%20RP2040/4900%20QTPY-RP2040.stl",
+      "says": "Measured in the 3D model: lowest point z -1.10, highest point z 4.77"
+    }
+  },
+  "model": [
+    {
+      "from": [0.0, 0.09, 1.1],
+      "to": [17.8, 20.79, 2.67],
+      "colour": "#1d2530"
+    },
+    {
+      "from": [4.42, 13.86, 1.67],
+      "to": [13.36, 21.8, 5.87],
+      "colour": "#c5c9ce"
+    },
+    {
+      "from": [4.01, 0.0, 2.67],
+      "to": [10.01, 4.95, 5.63],
+      "colour": "#f1ead9"
+    },
+    {
+      "from": [5.64, 3.58, 0.1],
+      "to": [12.64, 10.59, 1.1],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [3.76, 7.19, 2.67],
+      "to": [6.56, 11.78, 4.61],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [11.11, 0.58, 2.67],
+      "to": [13.91, 5.18, 4.61],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [6.57, 14.02, 0.3],
+      "to": [10.57, 18.03, 1.1],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [7.34, 8.26, 2.67],
+      "to": [10.34, 11.26, 4.07],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [11.05, 10.62, 2.67],
+      "to": [12.4, 13.32, 3.77],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [5.91, 18.64, 0.0],
+      "to": [8.61, 19.99, 1.1],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [9.25, 0.7, 0.4],
+      "to": [11.75, 2.7, 1.1],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [7.71, 6.51, 2.67],
+      "to": [9.71, 7.76, 3.67],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [12.66, 11.04, 2.67],
+      "to": [13.91, 13.04, 3.67],
+      "colour": "#2c2e33"
+    }
+  ],
+  "inCase": {
+    "outward": "back",
+    "board": {
+      "bottom": {
+        "value": 1.1,
+        "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/4900%20QTPy%20RP2040/4900%20QTPY-RP2040.stl",
+        "says": "Measured in the 3D model: lowest point z -1.10, underside of the board z 0.00"
+      },
+      "top": {
+        "value": 2.67,
+        "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/4900%20QTPy%20RP2040/4900%20QTPY-RP2040.stl",
+        "says": "Measured in the 3D model: lowest point z -1.10, top of the board z 1.57"
+      }
+    },
+    "screwHoles": [],
+    "openings": [],
+    "sockets": {
+      "USB-C": {
+        "side": "back",
+        "fromLeft": {
+          "value": 8.89,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-RP2040-PCB/blob/5b6ebd1661fd5250b4f60bdba14d5c475259b7f4/Adafruit%20QT%20Py%20RP2040.brd",
+          "says": "element name=\"X2\" x=\"8.89\"; the board's left edge is at x=\"0\""
+        },
+        "fromBottom": {
+          "value": 4.27,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/4900%20QTPy%20RP2040/4900%20QTPY-RP2040.stl",
+          "says": "Measured in the 3D model: lowest point z -1.10, mouth of the USB socket z 1.56 to 4.77"
+        }
+      },
+      "STEMMA QT": {
+        "side": "front",
+        "fromLeft": {
+          "value": 7.0104,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-RP2040-PCB/blob/5b6ebd1661fd5250b4f60bdba14d5c475259b7f4/Adafruit%20QT%20Py%20RP2040.brd",
+          "says": "element name=\"CONN1\" x=\"7.0104\"; the board's left edge is at x=\"0\""
+        },
+        "fromBottom": {
+          "value": 4.15,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/4900%20QTPy%20RP2040/4900%20QTPY-RP2040.stl",
+          "says": "Measured in the 3D model: lowest point z -1.10, STEMMA QT socket z 1.57 to 4.53"
+        }
+      }
+    },
+    "loosePins": {
+      "5V": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": 16.51,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-RP2040-PCB/blob/5b6ebd1661fd5250b4f60bdba14d5c475259b7f4/Adafruit%20QT%20Py%20RP2040.brd",
+          "says": "element name=\"JP3\" x=\"16.51\" y=\"10.3505\" rot=\"R90\", pad name=\"7\" x=\"7.62\"; the board's left edge is at x=\"0\""
+        },
+        "fromFront": {
+          "value": 18.0571,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-RP2040-PCB/blob/5b6ebd1661fd5250b4f60bdba14d5c475259b7f4/Adafruit%20QT%20Py%20RP2040.brd",
+          "says": "element name=\"JP3\" x=\"16.51\" y=\"10.3505\" rot=\"R90\", pad name=\"7\" x=\"7.62\"; the USB and STEMMA QT sockets reach past the board, to y -0.087 in the 3D model"
+        }
+      },
+      "GND": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": 16.51,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-RP2040-PCB/blob/5b6ebd1661fd5250b4f60bdba14d5c475259b7f4/Adafruit%20QT%20Py%20RP2040.brd",
+          "says": "element name=\"JP3\" x=\"16.51\" y=\"10.3505\" rot=\"R90\", pad name=\"6\" x=\"5.08\"; the board's left edge is at x=\"0\""
+        },
+        "fromFront": {
+          "value": 15.5171,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-RP2040-PCB/blob/5b6ebd1661fd5250b4f60bdba14d5c475259b7f4/Adafruit%20QT%20Py%20RP2040.brd",
+          "says": "element name=\"JP3\" x=\"16.51\" y=\"10.3505\" rot=\"R90\", pad name=\"6\" x=\"5.08\"; the USB and STEMMA QT sockets reach past the board, to y -0.087 in the 3D model"
+        }
+      },
+      "3V": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": 16.51,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-RP2040-PCB/blob/5b6ebd1661fd5250b4f60bdba14d5c475259b7f4/Adafruit%20QT%20Py%20RP2040.brd",
+          "says": "element name=\"JP3\" x=\"16.51\" y=\"10.3505\" rot=\"R90\", pad name=\"5\" x=\"2.54\"; the board's left edge is at x=\"0\""
+        },
+        "fromFront": {
+          "value": 12.9771,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-RP2040-PCB/blob/5b6ebd1661fd5250b4f60bdba14d5c475259b7f4/Adafruit%20QT%20Py%20RP2040.brd",
+          "says": "element name=\"JP3\" x=\"16.51\" y=\"10.3505\" rot=\"R90\", pad name=\"5\" x=\"2.54\"; the USB and STEMMA QT sockets reach past the board, to y -0.087 in the 3D model"
+        }
+      },
+      "A0": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": 1.27,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-RP2040-PCB/blob/5b6ebd1661fd5250b4f60bdba14d5c475259b7f4/Adafruit%20QT%20Py%20RP2040.brd",
+          "says": "element name=\"JP1\" x=\"1.27\" y=\"10.3505\" rot=\"R270\", pad name=\"1\" x=\"-7.62\"; the board's left edge is at x=\"0\""
+        },
+        "fromFront": {
+          "value": 18.0571,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-RP2040-PCB/blob/5b6ebd1661fd5250b4f60bdba14d5c475259b7f4/Adafruit%20QT%20Py%20RP2040.brd",
+          "says": "element name=\"JP1\" x=\"1.27\" y=\"10.3505\" rot=\"R270\", pad name=\"1\" x=\"-7.62\"; the USB and STEMMA QT sockets reach past the board, to y -0.087 in the 3D model"
+        }
+      },
+      "A1": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": 1.27,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-RP2040-PCB/blob/5b6ebd1661fd5250b4f60bdba14d5c475259b7f4/Adafruit%20QT%20Py%20RP2040.brd",
+          "says": "element name=\"JP1\" x=\"1.27\" y=\"10.3505\" rot=\"R270\", pad name=\"2\" x=\"-5.08\"; the board's left edge is at x=\"0\""
+        },
+        "fromFront": {
+          "value": 15.5171,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-RP2040-PCB/blob/5b6ebd1661fd5250b4f60bdba14d5c475259b7f4/Adafruit%20QT%20Py%20RP2040.brd",
+          "says": "element name=\"JP1\" x=\"1.27\" y=\"10.3505\" rot=\"R270\", pad name=\"2\" x=\"-5.08\"; the USB and STEMMA QT sockets reach past the board, to y -0.087 in the 3D model"
+        }
+      },
+      "A2": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": 1.27,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-RP2040-PCB/blob/5b6ebd1661fd5250b4f60bdba14d5c475259b7f4/Adafruit%20QT%20Py%20RP2040.brd",
+          "says": "element name=\"JP1\" x=\"1.27\" y=\"10.3505\" rot=\"R270\", pad name=\"3\" x=\"-2.54\"; the board's left edge is at x=\"0\""
+        },
+        "fromFront": {
+          "value": 12.9771,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-RP2040-PCB/blob/5b6ebd1661fd5250b4f60bdba14d5c475259b7f4/Adafruit%20QT%20Py%20RP2040.brd",
+          "says": "element name=\"JP1\" x=\"1.27\" y=\"10.3505\" rot=\"R270\", pad name=\"3\" x=\"-2.54\"; the USB and STEMMA QT sockets reach past the board, to y -0.087 in the 3D model"
+        }
+      },
+      "A3": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": 1.27,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-RP2040-PCB/blob/5b6ebd1661fd5250b4f60bdba14d5c475259b7f4/Adafruit%20QT%20Py%20RP2040.brd",
+          "says": "element name=\"JP1\" x=\"1.27\" y=\"10.3505\" rot=\"R270\", pad name=\"4\" x=\"0.00\"; the board's left edge is at x=\"0\""
+        },
+        "fromFront": {
+          "value": 10.4371,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-RP2040-PCB/blob/5b6ebd1661fd5250b4f60bdba14d5c475259b7f4/Adafruit%20QT%20Py%20RP2040.brd",
+          "says": "element name=\"JP1\" x=\"1.27\" y=\"10.3505\" rot=\"R270\", pad name=\"4\" x=\"0.00\"; the USB and STEMMA QT sockets reach past the board, to y -0.087 in the 3D model"
+        }
+      },
+      "SDA": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": 1.27,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-RP2040-PCB/blob/5b6ebd1661fd5250b4f60bdba14d5c475259b7f4/Adafruit%20QT%20Py%20RP2040.brd",
+          "says": "element name=\"JP1\" x=\"1.27\" y=\"10.3505\" rot=\"R270\", pad name=\"5\" x=\"2.54\"; the board's left edge is at x=\"0\""
+        },
+        "fromFront": {
+          "value": 7.8971,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-RP2040-PCB/blob/5b6ebd1661fd5250b4f60bdba14d5c475259b7f4/Adafruit%20QT%20Py%20RP2040.brd",
+          "says": "element name=\"JP1\" x=\"1.27\" y=\"10.3505\" rot=\"R270\", pad name=\"5\" x=\"2.54\"; the USB and STEMMA QT sockets reach past the board, to y -0.087 in the 3D model"
+        }
+      },
+      "SCL": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": 1.27,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-RP2040-PCB/blob/5b6ebd1661fd5250b4f60bdba14d5c475259b7f4/Adafruit%20QT%20Py%20RP2040.brd",
+          "says": "element name=\"JP1\" x=\"1.27\" y=\"10.3505\" rot=\"R270\", pad name=\"6\" x=\"5.08\"; the board's left edge is at x=\"0\""
+        },
+        "fromFront": {
+          "value": 5.3571,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-RP2040-PCB/blob/5b6ebd1661fd5250b4f60bdba14d5c475259b7f4/Adafruit%20QT%20Py%20RP2040.brd",
+          "says": "element name=\"JP1\" x=\"1.27\" y=\"10.3505\" rot=\"R270\", pad name=\"6\" x=\"5.08\"; the USB and STEMMA QT sockets reach past the board, to y -0.087 in the 3D model"
+        }
+      },
+      "TX": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": 1.27,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-RP2040-PCB/blob/5b6ebd1661fd5250b4f60bdba14d5c475259b7f4/Adafruit%20QT%20Py%20RP2040.brd",
+          "says": "element name=\"JP1\" x=\"1.27\" y=\"10.3505\" rot=\"R270\", pad name=\"7\" x=\"7.62\"; the board's left edge is at x=\"0\""
+        },
+        "fromFront": {
+          "value": 2.8171,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-RP2040-PCB/blob/5b6ebd1661fd5250b4f60bdba14d5c475259b7f4/Adafruit%20QT%20Py%20RP2040.brd",
+          "says": "element name=\"JP1\" x=\"1.27\" y=\"10.3505\" rot=\"R270\", pad name=\"7\" x=\"7.62\"; the USB and STEMMA QT sockets reach past the board, to y -0.087 in the 3D model"
+        }
+      },
+      "RX": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": 16.51,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-RP2040-PCB/blob/5b6ebd1661fd5250b4f60bdba14d5c475259b7f4/Adafruit%20QT%20Py%20RP2040.brd",
+          "says": "element name=\"JP3\" x=\"16.51\" y=\"10.3505\" rot=\"R90\", pad name=\"1\" x=\"-7.62\"; the board's left edge is at x=\"0\""
+        },
+        "fromFront": {
+          "value": 2.8171,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-RP2040-PCB/blob/5b6ebd1661fd5250b4f60bdba14d5c475259b7f4/Adafruit%20QT%20Py%20RP2040.brd",
+          "says": "element name=\"JP3\" x=\"16.51\" y=\"10.3505\" rot=\"R90\", pad name=\"1\" x=\"-7.62\"; the USB and STEMMA QT sockets reach past the board, to y -0.087 in the 3D model"
+        }
+      },
+      "SCK": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": 16.51,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-RP2040-PCB/blob/5b6ebd1661fd5250b4f60bdba14d5c475259b7f4/Adafruit%20QT%20Py%20RP2040.brd",
+          "says": "element name=\"JP3\" x=\"16.51\" y=\"10.3505\" rot=\"R90\", pad name=\"2\" x=\"-5.08\"; the board's left edge is at x=\"0\""
+        },
+        "fromFront": {
+          "value": 5.3571,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-RP2040-PCB/blob/5b6ebd1661fd5250b4f60bdba14d5c475259b7f4/Adafruit%20QT%20Py%20RP2040.brd",
+          "says": "element name=\"JP3\" x=\"16.51\" y=\"10.3505\" rot=\"R90\", pad name=\"2\" x=\"-5.08\"; the USB and STEMMA QT sockets reach past the board, to y -0.087 in the 3D model"
+        }
+      },
+      "MI": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": 16.51,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-RP2040-PCB/blob/5b6ebd1661fd5250b4f60bdba14d5c475259b7f4/Adafruit%20QT%20Py%20RP2040.brd",
+          "says": "element name=\"JP3\" x=\"16.51\" y=\"10.3505\" rot=\"R90\", pad name=\"3\" x=\"-2.54\"; the board's left edge is at x=\"0\""
+        },
+        "fromFront": {
+          "value": 7.8971,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-RP2040-PCB/blob/5b6ebd1661fd5250b4f60bdba14d5c475259b7f4/Adafruit%20QT%20Py%20RP2040.brd",
+          "says": "element name=\"JP3\" x=\"16.51\" y=\"10.3505\" rot=\"R90\", pad name=\"3\" x=\"-2.54\"; the USB and STEMMA QT sockets reach past the board, to y -0.087 in the 3D model"
+        }
+      },
+      "MO": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": 16.51,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-RP2040-PCB/blob/5b6ebd1661fd5250b4f60bdba14d5c475259b7f4/Adafruit%20QT%20Py%20RP2040.brd",
+          "says": "element name=\"JP3\" x=\"16.51\" y=\"10.3505\" rot=\"R90\", pad name=\"4\" x=\"0.00\"; the board's left edge is at x=\"0\""
+        },
+        "fromFront": {
+          "value": 10.4371,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-RP2040-PCB/blob/5b6ebd1661fd5250b4f60bdba14d5c475259b7f4/Adafruit%20QT%20Py%20RP2040.brd",
+          "says": "element name=\"JP3\" x=\"16.51\" y=\"10.3505\" rot=\"R90\", pad name=\"4\" x=\"0.00\"; the USB and STEMMA QT sockets reach past the board, to y -0.087 in the 3D model"
+        }
+      }
+    }
+  },
+  "pins": [
+    {
+      "names": ["VBUS"],
+      "does": "power in",
+      "volts": {
+        "min": {
+          "value": 4.75,
+          "datasheet": "https://xdevs.com/doc/Standards/USB%203.1/usb_31_030215/ECNs/USB%203.1%20ECN%20VBUS%20Max%20Limit.pdf",
+          "says": "The nominal 5 V - 5% +10% source (host or hub) is 4.75 V to 5.50 V.",
+          "insteadOf": "Adafruit's pages don't give the USB voltages the board accepts. These are the lowest and highest the USB standard lets a 5 V source give."
+        },
+        "max": {
+          "value": 5.5,
+          "datasheet": "https://xdevs.com/doc/Standards/USB%203.1/usb_31_030215/ECNs/USB%203.1%20ECN%20VBUS%20Max%20Limit.pdf",
+          "says": "The nominal 5 V - 5% +10% source (host or hub) is 4.75 V to 5.50 V.",
+          "insteadOf": "Adafruit's pages don't give the USB voltages the board accepts. These are the lowest and highest the USB standard lets a 5 V source give."
+        }
+      },
+      "maxAmps": {
+        "value": 0.1,
+        "datasheet": "https://pip-assets.raspberrypi.com/categories/814-rp2040/documents/RP-008371-DS-3-rp2040-datasheet.pdf#page=619",
+        "says": "Maximum Total IOVDD current IIOVDD_MAX 50 mA (PDF page 619); Popcorn, Max. Average DVDD current 16.6 mA (PDF page 623)",
+        "insteadOf": "This is an estimate. Adafruit's pages don't give the most the board draws, and its circuit file shows that everything on it runs from the 3.3 V regulator. The chip's maker allows 50 mA for all the chip's pins, which also feed the light. It measured at most 16.6 mA for the core while playing video at 48 MHz. The other 33 mA covers a faster clock and the memory chip."
+      }
+    },
+    {
+      "names": ["5V"],
+      "does": "power out",
+      "volts": {
+        "value": 5,
+        "datasheet": "https://learn.adafruit.com/adafruit-qt-py-2040/pinouts",
+        "says": "This is 5v out from the USB port."
+      },
+      "maxAmps": {
+        "value": 0.5,
+        "datasheet": "https://learn.adafruit.com/adafruit-qt-py-2040/pinouts",
+        "says": "You can draw 1A peak through the diode, but we recommend keeping it lower than that, about 500mA"
+      },
+      "partUses": {
+        "value": 0.1,
+        "datasheet": "https://pip-assets.raspberrypi.com/categories/814-rp2040/documents/RP-008371-DS-3-rp2040-datasheet.pdf#page=619",
+        "says": "Maximum Total IOVDD current IIOVDD_MAX 50 mA (PDF page 619); Popcorn, Max. Average DVDD current 16.6 mA (PDF page 623)",
+        "insteadOf": "This is an estimate. Adafruit's pages don't give the most the board draws, and its circuit file shows that everything on it runs from the 3.3 V regulator. The chip's maker allows 50 mA for all the chip's pins, which also feed the light. It measured at most 16.6 mA for the core while playing video at 48 MHz. The other 33 mA covers a faster clock and the memory chip."
+      }
+    },
+    {
+      "names": ["3V"],
+      "does": "power out",
+      "volts": {
+        "value": 3.3,
+        "datasheet": "https://www.adafruit.com/product/4900",
+        "says": "3.3V logic and power"
+      },
+      "maxAmps": {
+        "value": 0.5,
+        "datasheet": "https://learn.adafruit.com/adafruit-qt-py-2040/pinouts",
+        "says": "this is the regulated output from the onboard regulator. You can draw 500mA"
+      },
+      "partUses": {
+        "value": 0.1,
+        "datasheet": "https://pip-assets.raspberrypi.com/categories/814-rp2040/documents/RP-008371-DS-3-rp2040-datasheet.pdf#page=619",
+        "says": "Maximum Total IOVDD current IIOVDD_MAX 50 mA (PDF page 619); Popcorn, Max. Average DVDD current 16.6 mA (PDF page 623)",
+        "insteadOf": "This is an estimate. Adafruit's pages don't give the most the board draws, and its circuit file shows that everything on it runs from the 3.3 V regulator. The chip's maker allows 50 mA for all the chip's pins, which also feed the light. It measured at most 16.6 mA for the core while playing video at 48 MHz. The other 33 mA covers a faster clock and the memory chip."
+      }
+    },
+    {
+      "names": ["GND"],
+      "does": "ground"
+    },
+    {
+      "names": [
+        "A0",
+        "A1",
+        "A2",
+        "A3",
+        "SDA",
+        "SCL",
+        "TX",
+        "RX",
+        "SCK",
+        "MI",
+        "MO",
+        "SDA1",
+        "SCL1"
+      ],
+      "does": "signal",
+      "sends": {
+        "min": {
+          "value": 2.62,
+          "datasheet": "https://pip-assets.raspberrypi.com/categories/814-rp2040/documents/RP-008371-DS-3-rp2040-datasheet.pdf#page=619",
+          "says": "Output Voltage High @ IOVDD=3.3V, VOH 2.62 to IOVDD"
+        },
+        "max": {
+          "value": 3.3,
+          "datasheet": "https://www.adafruit.com/product/4900",
+          "says": "3.3V logic and power"
+        }
+      },
+      "reads": {
+        "onFrom": {
+          "value": 2,
+          "datasheet": "https://pip-assets.raspberrypi.com/categories/814-rp2040/documents/RP-008371-DS-3-rp2040-datasheet.pdf#page=618",
+          "says": "Input Voltage High @ IOVDD=3.3V, VIH 2 to IOVDD + 0.3"
+        },
+        "max": {
+          "value": 3.6,
+          "datasheet": "https://pip-assets.raspberrypi.com/categories/814-rp2040/documents/RP-008371-DS-3-rp2040-datasheet.pdf#page=618",
+          "says": "Input Voltage High @ IOVDD=3.3V, VIH 2 to IOVDD + 0.3"
+        }
+      }
+    }
+  ],
+  "loosePins": [
+    "5V",
+    "GND",
+    "3V",
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "SDA",
+    "SCL",
+    "TX",
+    "RX",
+    "SCK",
+    "MI",
+    "MO"
+  ],
+  "plugs": {
+    "USB-C": {
+      "fits": "USB-C",
+      "is": "socket",
+      "pins": ["VBUS", "GND"]
+    },
+    "STEMMA QT": {
+      "fits": "JST SH 4-pin",
+      "is": "socket",
+      "pins": ["GND", "3V", "SDA1", "SCL1"]
+    }
+  }
+}

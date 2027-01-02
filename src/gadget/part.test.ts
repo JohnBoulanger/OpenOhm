@@ -123,6 +123,30 @@ test.each<[string, (part: Part) => void, string]>([
     'Name what is on the wire\'s ends, from plugs/sizes.json. Write "bare" for a wire you solder.',
   ],
   [
+    "a model that is too small",
+    (part) => (part.model = [{ from: [0, 0, 0], to: [17.8, 20, 5.87], colour: "#1d2530" }]),
+    "The model's depth goes from 0 to 20 mm. It has to go from 0 to 21.7.",
+  ],
+  [
+    "a model with a shape inside out",
+    (part) =>
+      (part.model = [
+        { from: [0, 0, 0], to: [17.8, 21.7, 5.87], colour: "#1d2530" },
+        { from: [5, 5, 4], to: [9, 9, 2], colour: "#1d2530" },
+      ]),
+    'Every number in "to" has to be bigger than the one in "from".',
+  ],
+  [
+    "a part with no model",
+    (part) => Reflect.deleteProperty(part, "model"),
+    'List the shapes this part is made of, as parts/README.md explains. If its size isn\'t known, write {"missing": "why"}.',
+  ],
+  [
+    "a shaft that sticks out of a part lying down",
+    (part) => (held(part).sticksOut = part.millimetres.height),
+    "Only a part whose top faces out can stick out through the wall.",
+  ],
+  [
     "an opening on a side that faces in",
     (part) =>
       held(part).openings.push({

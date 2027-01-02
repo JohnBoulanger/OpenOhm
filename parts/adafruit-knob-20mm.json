@@ -1,0 +1,42 @@
+{
+  "name": "Metal knob, 20 mm",
+  "maker": "Adafruit",
+  "makerNumber": "5527",
+  "does": "Slides onto the encoder's shaft. A tiny screw holds it, and you need a 2 mm hex key to tighten it.",
+  "picture": {
+    "missing": "Nobody has drawn this part yet."
+  },
+  "shops": {
+    "Adafruit": "https://www.adafruit.com/product/5527",
+    "Core Electronics": "https://core-electronics.com.au/anodized-aluminum-machined-knob-black-20mm-diameter.html"
+  },
+  "millimetres": {
+    "width": {
+      "value": 20,
+      "datasheet": "https://www.adafruit.com/product/5527",
+      "says": "Overall diameter 20mm, inner diameter 15mm, height 12.5mm"
+    },
+    "depth": {
+      "value": 20,
+      "datasheet": "https://www.adafruit.com/product/5527",
+      "says": "Overall diameter 20mm, inner diameter 15mm, height 12.5mm"
+    },
+    "height": {
+      "value": 12.5,
+      "datasheet": "https://www.adafruit.com/product/5527",
+      "says": "Overall diameter 20mm, inner diameter 15mm, height 12.5mm"
+    }
+  },
+  "model": [
+    {
+      "from": [0, 0, 0],
+      "to": [20, 20, 12.5],
+      "colour": "#2c2e33",
+      "round": "z"
+    }
+  ],
+  "inCase": "loose",
+  "pins": [],
+  "loosePins": [],
+  "plugs": {}
+}

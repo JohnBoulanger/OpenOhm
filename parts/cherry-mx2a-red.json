@@ -1,0 +1,52 @@
+{
+  "name": "Cherry MX2A Red key switch",
+  "maker": "Cherry",
+  "makerNumber": "MX2A-L1NW",
+  "does": "The part of a key that moves. One clicks into each place on the key board.",
+  "picture": {
+    "missing": "Nobody has drawn this part yet."
+  },
+  "shops": {
+    "SparkFun": "https://www.sparkfun.com/cherry-mx2a-keyswitch-red.html",
+    "RobotShop": "https://www.robotshop.com/products/cherry-mx2a-red-keyswitch"
+  },
+  "millimetres": {
+    "width": {
+      "value": 15.63,
+      "datasheet": "https://cdn.sparkfun.com/assets/a/9/b/6/2/MX2A_RED-Datasheet-EN_US.pdf",
+      "says": "Width 15.63 mm"
+    },
+    "depth": {
+      "value": 15.63,
+      "datasheet": "https://cdn.sparkfun.com/assets/a/9/b/6/2/MX2A_RED-Datasheet-EN_US.pdf",
+      "says": "Depth 15.63 mm"
+    },
+    "height": {
+      "value": 18.5,
+      "datasheet": "https://cdn.sparkfun.com/assets/a/9/b/6/2/MX2A_RED-Datasheet-EN_US.pdf",
+      "says": "Total Height 18.5 mm"
+    }
+  },
+  "model": [
+    {
+      "from": [0, 0, 3.3],
+      "to": [15.63, 15.63, 14.9],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [5.82, 5.82, 0],
+      "to": [9.82, 9.82, 3.3],
+      "colour": "#2c2e33",
+      "round": "z"
+    },
+    {
+      "from": [5.72, 5.72, 14.9],
+      "to": [9.92, 9.92, 18.5],
+      "colour": "#b3322e"
+    }
+  ],
+  "inCase": "loose",
+  "pins": [],
+  "loosePins": [],
+  "plugs": {}
+}

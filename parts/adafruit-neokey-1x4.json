@@ -27,6 +27,138 @@
       "says": "Measured in the 3D model: z 0.00 to 4.53"
     }
   },
+  "model": [
+    {
+      "from": [0.0, 0.0, 2.96],
+      "to": [76.2, 21.59, 4.53],
+      "colour": "#1d2530"
+    },
+    {
+      "from": [41.52, 11.65, 1.13],
+      "to": [52.42, 17.55, 4.13],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [22.47, 11.65, 1.13],
+      "to": [33.37, 17.55, 4.13],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [3.42, 11.65, 1.13],
+      "to": [14.32, 17.55, 4.13],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [60.57, 11.65, 1.13],
+      "to": [71.47, 17.55, 4.13],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [0.06, 4.62, 0.0],
+      "to": [5.01, 10.62, 2.96],
+      "colour": "#f1ead9"
+    },
+    {
+      "from": [71.18, 4.62, 0.0],
+      "to": [76.13, 10.62, 2.96],
+      "colour": "#f1ead9"
+    },
+    {
+      "from": [34.7, 6.13, 1.96],
+      "to": [38.7, 10.13, 2.96],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [7.92, 4.32, 2.01],
+      "to": [11.12, 7.11, 3.79],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [26.85, 4.32, 2.01],
+      "to": [30.05, 7.11, 3.79],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [64.95, 4.32, 2.01],
+      "to": [68.15, 7.11, 3.79],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [46.02, 4.32, 2.01],
+      "to": [49.22, 7.11, 3.79],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [13.36, 3.14, 1.56],
+      "to": [16.36, 6.14, 2.96],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [17.36, 7.2, 1.56],
+      "to": [20.36, 10.2, 2.96],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [58.07, 12.08, 1.13],
+      "to": [60.57, 14.58, 2.93],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [71.47, 14.62, 1.13],
+      "to": [73.97, 17.12, 2.93],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [52.42, 14.62, 1.13],
+      "to": [54.92, 17.12, 2.93],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [39.02, 12.08, 1.13],
+      "to": [41.52, 14.58, 2.93],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [33.37, 14.62, 1.13],
+      "to": [35.87, 17.12, 2.93],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [19.97, 12.08, 1.13],
+      "to": [22.47, 14.58, 2.93],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [14.32, 14.62, 1.13],
+      "to": [16.82, 17.12, 2.93],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [0.92, 12.08, 1.13],
+      "to": [3.42, 14.58, 2.93],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [60.16, 7.26, 1.86],
+      "to": [62.26, 9.26, 2.96],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [59.82, 3.26, 2.46],
+      "to": [62.87, 4.86, 2.96],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [14.13, 7.4, 2.86],
+      "to": [16.33, 8.85, 2.96],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [20.93, 7.28, 2.86],
+      "to": [22.38, 9.47, 2.96],
+      "colour": "#2c2e33"
+    }
+  ],
   "inCase": {
     "outward": "top",
     "board": {
@@ -343,14 +475,17 @@
           "says": "will take 3-5VDC and safely convert it down"
         },
         "max": {
-          "value": 5,
+          "value": 3.3,
           "datasheet": "https://learn.adafruit.com/neokey-1x4-qt-i2c/pinouts",
-          "says": "will take 3-5VDC and safely convert it down"
+          "says": "will take 3-5VDC and safely convert it down",
+          "insteadOf": "The part takes more, but its data pins rise to whatever it is powered from, and more than 3.3 V would break a 3.3 V board."
         }
       },
       "maxAmps": {
-        "value": null,
-        "missing": "Adafruit's pages don't give the most the board draws with its four lights on."
+        "value": 0.24,
+        "datasheet": "https://learn.adafruit.com/adafruit-neopixel-uberguide/power.md",
+        "says": "Each individual NeoPixel draws up to 60 milliamps at maximum brightness white (red + green + blue). That is 4 × 0.06 A.",
+        "insteadOf": "Adafruit's pages don't give the most this board draws. Its four small lights really take less than this, which leaves room for its chip."
       }
     },
     {
@@ -377,19 +512,24 @@
       "does": "signal",
       "sends": {
         "min": {
-          "value": null,
-          "missing": "Adafruit's page doesn't give the lowest voltage these pins send."
+          "value": 3,
+          "datasheet": "https://learn.adafruit.com/neokey-1x4-qt-i2c/pinouts",
+          "says": "This pin is level shifted so you can use 3-5V logic, and there's a 10K pullup on this pin.",
+          "insteadOf": "The pull-ups hold these pins at the part's own power, and 3 V is the least it takes."
         },
         "max": {
-          "value": 5,
+          "value": 3.3,
           "datasheet": "https://learn.adafruit.com/neokey-1x4-qt-i2c/pinouts",
-          "says": "This pin is level shifted so you can use 3-5V logic, and there's a 10K pullup on this pin."
+          "says": "This pin is level shifted so you can use 3-5V logic, and there's a 10K pullup on this pin.",
+          "insteadOf": "The pull-ups hold these pins at the part's own power, which is kept to 3.3 V."
         }
       },
       "reads": {
         "onFrom": {
-          "value": null,
-          "missing": "Adafruit's page doesn't give the voltage these pins read as on."
+          "value": 2.31,
+          "datasheet": "https://www.nxp.com/docs/en/user-guide/UM10204.pdf#page=43",
+          "says": "VIH HIGH-level input voltage 0.7VDD",
+          "insteadOf": "The board's maker doesn't say. This is what the I2C standard asks of every part, at 3.3 V."
         },
         "max": {
           "value": 5,

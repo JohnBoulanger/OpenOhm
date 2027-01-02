@@ -13,8 +13,10 @@ import {
   lamp,
   library,
   pad,
+  padWithKnob,
   plugSizes,
   qtPy,
+  softWire,
   turnToFront,
   wire,
   withSecondRing,
@@ -72,6 +74,7 @@ test.each<[string, Gadget]>([
     }),
   ],
   ["a case that opens at the back", changed(turnToFront)],
+  ["a pad with a dial that sticks out", padWithKnob],
   ["the weather lamp, with wires soldered on", lamp],
   ["a light ring on the front", withSecondRing({ wall: "front", right: 0, up: 0, turn: 0 })],
   ["a light ring on its side", withSecondRing({ wall: "left", right: 20, up: -3, turn: 90 })],
@@ -201,14 +204,27 @@ test.each<[string, (gadget: Gadget) => void, Partial<Record<string, Part>>, Plug
 });
 
 test("finds a push-on wire that the board's rails are in the way of", async () => {
-  const pushOn = { ...library["jumper-wires"]!, wireEnds: "test" };
+  const pushOn = { ...library["adafruit-silicone-wire-26awg"]!, wireEnds: "test" };
   const plugs = {
     ...plugSizes,
     test: { width: fact(2.5), height: fact(2.5), length: fact(14) },
   };
-  const { problems } = fit(lamp, await draw(lamp), { "jumper-wires": pushOn }, plugs);
+  const { problems } = fit(
+    lamp,
+    await draw(lamp),
+    { "adafruit-silicone-wire-26awg": pushOn },
+    plugs,
+  );
   expect(problems).toContain(
     'connections.ring-data: The cable needs 18 mm of room at "brain.A3", and the bottom of the case leaves 0 mm.',
+  );
+});
+
+test("finds a soldered wire too thick to pass the board's rails", async () => {
+  const thick = { "adafruit-silicone-wire-26awg": softWire };
+  const { problems } = fit(lamp, await draw(lamp), thick);
+  expect(problems).toContain(
+    'connections.ring-power: The cable needs 7.5 mm of room at "brain.5V", and the bottom of the case leaves 0 mm.',
   );
 });
 

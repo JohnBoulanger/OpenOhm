@@ -33,8 +33,8 @@ test.each<[string, Gadget, Change, string]>([
   [
     "two wires on one pin",
     lamp,
-    (gadget) => (gadget.connections["ring-ground"]!.to = "ring.DIN"),
-    'connections.ring-ground, ring-data: "DIN" on "Light ring" is used 2 times. Each pin or plug takes one wire or cable.',
+    (gadget) => (gadget.connections["ring-ground"]!.to = "ring.IN"),
+    'connections.ring-ground, ring-data: "IN" on "Light ring" is used 2 times. Each pin or plug takes one wire or cable.',
   ],
   [
     "one cable in two places",
@@ -51,7 +51,7 @@ test.each<[string, Gadget, Change, string]>([
     pot,
     (gadget, library) => {
       library["adafruit-rgb-matrix-13x9"].loosePins.push("SDA");
-      addPart(gadget, "wires", "jumper-wires", "Jumper wires");
+      addPart(gadget, "wires", "adafruit-silicone-wire-26awg", "Soft wire");
       gadget.connections["extra"] = { from: "brain.A3", to: "face.SDA", cable: "wires" };
     },
     'parts.face: "SDA" on "The face" is used twice, through "face.STEMMA QT left" and "face.STEMMA QT right" and "face.SDA".',
@@ -66,7 +66,7 @@ test.each<[string, Gadget, Change, string]>([
     "a wire that isn't in the parts",
     lamp,
     (gadget) => delete gadget.connections["ring-data"]!.cable,
-    'connections.ring-data: Nothing joins "A3" on "The brain" and "DIN" on "Light ring". Add a wire to the parts.',
+    'connections.ring-data: Nothing joins "A3" on "The brain" and "IN" on "Light ring". Add a wire to the parts.',
   ],
   [
     "a cable that isn't in the parts",
@@ -96,7 +96,7 @@ test.each<[string, Gadget, Change, string]>([
       addPart(gadget, "cable", "adafruit-stemma-qt-cable", "Short cable");
       gadget.connections["ring-data"]!.cable = "cable";
     },
-    'connections.ring-data: "Short cable" has plugs, but "A3" on "The brain" and "DIN" on "Light ring" are single pins.',
+    'connections.ring-data: "Short cable" has plugs, but "A3" on "The brain" and "IN" on "Light ring" are single pins.',
   ],
   [
     "a cable with a wire missing",
@@ -120,16 +120,16 @@ test.each<[string, Gadget, Change, string]>([
     "a plug on a single pin",
     lamp,
     (gadget) => (gadget.connections["ring-data"]!.from = "brain.STEMMA QT"),
-    'connections.ring-data: "STEMMA QT" on "The brain" and "DIN" on "Light ring" can\'t join. One is a whole plug, one a single pin.',
+    'connections.ring-data: "STEMMA QT" on "The brain" and "IN" on "Light ring" can\'t join. One is a whole plug, one a single pin.',
   ],
   [
     "a short circuit",
     lamp,
     (gadget) => {
-      gadget.connections["ring-ground"]!.to = "ring.5V";
+      gadget.connections["ring-ground"]!.to = "ring.V+";
       delete gadget.connections["ring-power"];
     },
-    'connections.ring-ground: "5V" on "Light ring" is joined to "GND" on "The brain". Power wired straight to ground is a short circuit.',
+    'connections.ring-ground: "V+" on "Light ring" is joined to "GND" on "The brain". Power wired straight to ground is a short circuit.',
   ],
   [
     "two things giving power to one wire",
@@ -181,7 +181,7 @@ test.each<[string, Gadget, Change, string]>([
       library["raspberry-pi-15w-usb-c-supply"].loosePins.push("VBUS");
       gadget.connections["ring-data"]!.from = "power.VBUS";
     },
-    'connections.ring-data: "VBUS" on "Power supply" can reach 5 V, but "DIN" on "Light ring" takes at most 3.6 V. More could break it.',
+    'connections.ring-data: "VBUS" on "Power supply" can reach 5 V, but "IN" on "Light ring" takes at most 3.6 V. More could break it.',
   ],
   [
     "a signal too weak to notice",
@@ -190,7 +190,7 @@ test.each<[string, Gadget, Change, string]>([
       Object.assign(library["adafruit-neopixel-ring-16"].pins[2]!, {
         reads: { onFrom: known(3.5), max: known(5) },
       }),
-    'connections.ring-data: "A3" on "The brain" can be as low as 2.64 V, but "DIN" on "Light ring" needs at least 3.5 V.',
+    'connections.ring-data: "A3" on "The brain" can be as low as 2.64 V, but "IN" on "Light ring" needs at least 3.5 V.',
   ],
   [
     "a signal too strong for the pin",
@@ -199,7 +199,7 @@ test.each<[string, Gadget, Change, string]>([
       Object.assign(library["adafruit-neopixel-ring-16"].pins[2]!, {
         reads: { onFrom: known(1), max: known(1.8) },
       }),
-    'connections.ring-data: "A3" on "The brain" can reach 3.3 V, but "DIN" on "Light ring" takes at most 1.8 V. More could break it.',
+    'connections.ring-data: "A3" on "The brain" can reach 3.3 V, but "IN" on "Light ring" takes at most 1.8 V. More could break it.',
   ],
   [
     "a signal nobody reads",
@@ -225,7 +225,7 @@ test.each<[string, Gadget, Change, string]>([
         maxAmps: known(3),
         partUses: "nothing",
       });
-      ring.plugs["USB-C"] = { fits: "USB-C", is: "plug", pins: ["OUT", "GND"] };
+      ring.plugs["USB-C"] = { fits: "USB-C", is: "plug", pins: ["OUT", "G"] };
       gadget.connections["power-to-brain"]!.from = "ring.USB-C";
       delete gadget.parts["power"];
     },
@@ -273,7 +273,7 @@ test.each<[string, Gadget, Change, string]>([
     lamp,
     (gadget, library) => {
       const pins = [{ does: "carries", names: ["wire"], maxAmps: known(0.5) }];
-      Object.assign(library, { thin: { ...library["jumper-wires"], pins } });
+      Object.assign(library, { thin: { ...library["adafruit-silicone-wire-26awg"], pins } });
       addPart(gadget, "thin", "thin", "Thin wire");
       gadget.connections["ring-power"]!.cable = "thin";
     },
@@ -286,12 +286,12 @@ test.each<[string, Gadget, Change, string]>([
       const pins = [{ does: "carries", names: ["+"], maxAmps: known(0.5) }];
       const plugs = { tail: { fits: "tail", is: "socket", pins: ["+"] } };
       Object.assign(library, {
-        joiner: { ...library["jumper-wires"], pins, plugs, loosePins: ["+"] },
+        joiner: { ...library["adafruit-silicone-wire-26awg"], pins, plugs, loosePins: ["+"] },
       });
       library["adafruit-neopixel-ring-16"].plugs["tail"] = {
         fits: "tail",
         is: "plug",
-        pins: ["5V"],
+        pins: ["V+"],
       };
       addPart(gadget, "joiner", "joiner", "Joiner");
       gadget.connections["ring-power"]!.to = "joiner.+";

@@ -51,6 +51,7 @@ const inCase = z.union(
       board: z.strictObject({ bottom: fact, top: fact }),
       gap: fact.optional(),
       thickestWall: fact.optional(),
+      sticksOut: fact.optional(),
       screwHoles: z.array(z.strictObject({ fromLeft: fact, fromFront: fact, across: fact })),
       openings: z.array(opening),
       sockets: z.record(words, spot),
@@ -103,9 +104,33 @@ const picture = z.union(
   { error: () => howToNameAPicture },
 );
 
+const corner = z.tuple([z.number(), z.number(), z.number()]);
+
+const shape = z
+  .strictObject({
+    from: corner,
+    to: corner,
+    colour: z.string().regex(/^#[\da-f]{6}$/, 'Write the colour like "#1d2530".'),
+    round: z.enum(["x", "y", "z"]).optional(),
+    hole: z.number().positive().optional(),
+  })
+  .refine(
+    ({ from, to }) => from.every((low, axis) => low < to[axis]!),
+    'Every number in "to" has to be bigger than the one in "from".',
+  );
+
+const howToDescribeAModel =
+  'List the shapes this part is made of, as parts/README.md explains. If its size isn\'t known, write {"missing": "why"}.';
+
+const model = z.union([z.array(shape).min(1), z.strictObject({ missing: words })], {
+  error: () => howToDescribeAModel,
+});
+
 const shops = z
   .record(words, z.url({ protocol: /^https$/, error: "Add the https link to the part." }))
   .refine((list) => Object.keys(list).length >= 2, "List at least two shops that sell this part.");
+
+const closeEnough = 0.1;
 
 const repeated = (list: string[]) => list.filter((name, index) => list.indexOf(name) !== index);
 
@@ -118,6 +143,7 @@ export const partSchema = z
     picture,
     shops,
     millimetres: z.strictObject({ width: fact, depth: fact, height: fact }),
+    model,
     inCase,
     pins: z.array(pins),
     loosePins: z.array(words),
@@ -153,8 +179,24 @@ export const partSchema = z
         'Name what is on the wire\'s ends, from plugs/sizes.json. Write "bare" for a wire you solder.',
       );
 
+    if (Array.isArray(part.model)) {
+      const shapes = part.model;
+      for (const [axis, side] of (["width", "depth", "height"] as const).entries()) {
+        const { value } = part.millimetres[side];
+        const low = Math.min(...shapes.map(({ from }) => from[axis]!));
+        const high = Math.max(...shapes.map(({ to }) => to[axis]!));
+        if (Math.abs(low) > closeEnough || (value !== null && Math.abs(high - value) > closeEnough))
+          problem(
+            "model",
+            `The model's ${side} goes from ${low} to ${high} mm. It has to go from 0 to ${value ?? "its real size"}.`,
+          );
+      }
+    }
+
     if (part.inCase === "loose") return;
-    const { outward, openings, sockets, loosePins } = part.inCase;
+    const { outward, openings, sockets, loosePins, sticksOut } = part.inCase;
+    if (sticksOut && outward !== "top")
+      problem("inCase", "Only a part whose top faces out can stick out through the wall.");
     for (const name of part.loosePins)
       if (!loosePins[name]) problem("inCase", `Say where the loose pin "${name}" sits.`);
     for (const name of Object.keys(loosePins))

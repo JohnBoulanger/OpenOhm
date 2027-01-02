@@ -1,0 +1,53 @@
+{
+  "name": "Soft wire, 2 m",
+  "maker": "Adafruit",
+  "makerNumber": "1881",
+  "does": "Bendy wire to cut and solder between boards with plain holes. It comes in other colours too.",
+  "picture": {
+    "missing": "Nobody has drawn this part yet."
+  },
+  "shops": {
+    "Adafruit": "https://www.adafruit.com/products/1881",
+    "The Pi Hut": "https://thepihut.com/products/silicone-cover-stranded-core-wire-2m-26awg-black"
+  },
+  "millimetres": {
+    "width": {
+      "value": 2000,
+      "datasheet": "https://www.adafruit.com/products/1881",
+      "says": "2 meters"
+    },
+    "depth": {
+      "value": 1.5,
+      "datasheet": "https://www.adafruit.com/products/1881",
+      "says": "Outer diameter 1.5mm in the description, 1.4mm in the technical details"
+    },
+    "height": {
+      "value": 1.5,
+      "datasheet": "https://www.adafruit.com/products/1881",
+      "says": "Outer diameter 1.5mm in the description, 1.4mm in the technical details"
+    }
+  },
+  "model": [
+    {
+      "from": [0, 0, 0],
+      "to": [2000, 1.5, 1.5],
+      "colour": "#2c2e33",
+      "round": "x"
+    }
+  ],
+  "inCase": "loose",
+  "pins": [
+    {
+      "names": ["wire"],
+      "does": "carries",
+      "maxAmps": {
+        "value": 3.5,
+        "datasheet": "https://www.adafruit.com/products/1881",
+        "says": "About 3.5 A, depending on length"
+      }
+    }
+  ],
+  "loosePins": ["wire"],
+  "wireEnds": "bare",
+  "plugs": {}
+}

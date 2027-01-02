@@ -1,0 +1,147 @@
+{
+  "name": "STEMMA soil sensor",
+  "maker": "Adafruit",
+  "makerNumber": "4026",
+  "does": "Stands in the soil and feels how wet it is.",
+  "picture": {
+    "missing": "Nobody has drawn this part yet."
+  },
+  "shops": {
+    "Adafruit": "https://www.adafruit.com/product/4026",
+    "DigiKey": "https://www.digikey.com/en/products/detail/adafruit-industries-llc/4026/9745252"
+  },
+  "millimetres": {
+    "width": {
+      "value": 76.2,
+      "datasheet": "https://www.adafruit.com/product/4026",
+      "says": "76.2mm x 14.0mm x 7.0mm"
+    },
+    "depth": {
+      "value": 14,
+      "datasheet": "https://www.adafruit.com/product/4026",
+      "says": "76.2mm x 14.0mm x 7.0mm"
+    },
+    "height": {
+      "value": 7,
+      "datasheet": "https://www.adafruit.com/product/4026",
+      "says": "76.2mm x 14.0mm x 7.0mm"
+    }
+  },
+  "model": [
+    {
+      "from": [0.0, 0.0, 0.0],
+      "to": [76.2, 14, 1.57],
+      "colour": "#1d2530"
+    },
+    {
+      "from": [0.26, 1.03, 1.57],
+      "to": [8.86, 12.94, 7],
+      "colour": "#f1ead9"
+    },
+    {
+      "from": [15.53, 7.14, 1.57],
+      "to": [19.53, 11.14, 2.57],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [12.47, 2.82, 1.57],
+      "to": [15.47, 5.82, 2.97],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [10.63, 11.19, 1.57],
+      "to": [12.73, 13.19, 2.67],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [12.36, 1.17, 1.57],
+      "to": [14.38, 2.42, 2.67],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [10.3, 3.19, 1.57],
+      "to": [11.55, 5.19, 2.57],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [16.52, 2.68, 1.57],
+      "to": [17.77, 4.68, 2.57],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [11.01, 7.21, 1.57],
+      "to": [12.61, 10.26, 2.07],
+      "colour": "#2c2e33"
+    }
+  ],
+  "inCase": "loose",
+  "pins": [
+    {
+      "names": ["VIN"],
+      "does": "power in",
+      "volts": {
+        "min": {
+          "value": 3,
+          "datasheet": "https://learn.adafruit.com/adafruit-stemma-soil-sensor-i2c-capacitive-moisture-sensor/pinouts",
+          "says": "3-5V DC (use the same power voltage as you would for I2C logic)"
+        },
+        "max": {
+          "value": 3.3,
+          "datasheet": "https://learn.adafruit.com/adafruit-stemma-soil-sensor-i2c-capacitive-moisture-sensor/pinouts",
+          "says": "3-5V DC (use the same power voltage as you would for I2C logic)",
+          "insteadOf": "The part takes more, but its data pins rise to whatever it is powered from, and more than 3.3 V would break a 3.3 V board."
+        }
+      },
+      "maxAmps": {
+        "value": 0.15,
+        "datasheet": "https://datasheets.globalspec.com/ds/microchip-technology/mic5225/6d4a642b-c740-4c9f-99d1-8f5be8f5109e",
+        "says": "Ultra-Low Quiescent Current 150mA uCap LDO",
+        "insteadOf": "Adafruit's pages don't say how much it draws. Its circuit file shows that everything on it runs from this regulator, which is made for 150 mA. It really draws far less."
+      }
+    },
+    {
+      "names": ["GND"],
+      "does": "ground"
+    },
+    {
+      "names": ["SCL", "SDA"],
+      "does": "signal",
+      "sends": {
+        "min": {
+          "value": 3,
+          "datasheet": "https://learn.adafruit.com/adafruit-stemma-soil-sensor-i2c-capacitive-moisture-sensor/pinouts",
+          "says": "there's a 10K pullup to VIN",
+          "insteadOf": "The pull-ups hold these pins at the part's own power, and 3 V is the least it takes."
+        },
+        "max": {
+          "value": 3.3,
+          "datasheet": "https://learn.adafruit.com/adafruit-stemma-soil-sensor-i2c-capacitive-moisture-sensor/pinouts",
+          "says": "there's a 10K pullup to VIN",
+          "insteadOf": "The pull-ups hold these pins at the part's own power, which is kept to 3.3 V."
+        }
+      },
+      "reads": {
+        "onFrom": {
+          "value": 2.31,
+          "datasheet": "https://www.nxp.com/docs/en/user-guide/UM10204.pdf#page=43",
+          "says": "VIH HIGH-level input voltage 0.7VDD",
+          "insteadOf": "The board's maker doesn't say. This is what the I2C standard asks of every part, at 3.3 V."
+        },
+        "max": {
+          "value": 3.5,
+          "datasheet": "https://www.nxp.com/docs/en/user-guide/UM10204.pdf#page=43",
+          "says": "Maximum VIH = VDD(max) + 0.5 V or 5.5 V, which ever is lower",
+          "insteadOf": "The board's maker doesn't say. This is the I2C standard's limit when the part has 3 V, the least it takes."
+        }
+      }
+    }
+  ],
+  "loosePins": [],
+  "plugs": {
+    "STEMMA": {
+      "fits": "JST PH 4-pin",
+      "is": "socket",
+      "pins": ["GND", "VIN", "SDA", "SCL"]
+    }
+  }
+}

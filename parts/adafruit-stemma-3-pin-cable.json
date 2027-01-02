@@ -1,0 +1,57 @@
+{
+  "name": "STEMMA 3-pin cable, 100 mm",
+  "maker": "Adafruit",
+  "makerNumber": "4336",
+  "does": "Joins a board to a speaker, or to another part with the same three-pin plug.",
+  "picture": {
+    "missing": "Nobody has drawn this part yet."
+  },
+  "shops": {
+    "Adafruit": "https://www.adafruit.com/product/4336",
+    "The Pi Hut": "https://thepihut.com/products/jst-ph-3-pin-plug-plug-cable-100mm-long"
+  },
+  "millimetres": {
+    "width": {
+      "value": 100,
+      "datasheet": "https://www.adafruit.com/product/4336",
+      "says": "a little over 100mm / 4\" long"
+    },
+    "depth": {
+      "value": null,
+      "missing": "Adafruit's page gives the wire's gauge, 22 AWG, but not how thick it is with its cover."
+    },
+    "height": {
+      "value": null,
+      "missing": "Adafruit's page gives the wire's gauge, 22 AWG, but not how thick it is with its cover."
+    }
+  },
+  "model": {
+    "missing": "Adafruit doesn't say how thick the wires are."
+  },
+  "inCase": "loose",
+  "pins": [
+    {
+      "names": ["ground wire", "power wire", "signal wire"],
+      "does": "carries",
+      "maxAmps": {
+        "value": 2,
+        "datasheet": "https://cdn.sparkfun.com/assets/0/e/f/7/2/ePH.pdf",
+        "says": "Current rating: 2A AC, DC (AWG #24)",
+        "insteadOf": "Adafruit's page doesn't say how much current the wires can carry. This is what the plug's maker allows, and these wires are thicker than the ones it allows it for."
+      }
+    }
+  ],
+  "loosePins": [],
+  "plugs": {
+    "one end": {
+      "fits": "JST PH 3-pin",
+      "is": "plug",
+      "pins": ["ground wire", "power wire", "signal wire"]
+    },
+    "other end": {
+      "fits": "JST PH 3-pin",
+      "is": "plug",
+      "pins": ["ground wire", "power wire", "signal wire"]
+    }
+  }
+}
