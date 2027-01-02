@@ -167,6 +167,7 @@ test("Claude hears about every part, and which ones can't be used yet", () => {
   expect(refused).toEqual([
     "adafruit-fruit-jam",
     "adafruit-matrix-portal-s3",
+    "adafruit-neopixel-ring-16",
     "adafruit-rgb-matrix-64x32",
     "adafruit-stemma-speaker",
   ]);

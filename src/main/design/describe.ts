@@ -55,18 +55,35 @@ export function whyNotInACase(id: string, library: Library): string[] {
     : [];
 }
 
-function describePins(group: Part["pins"][number]) {
+type Group = Part["pins"][number];
+
+function spare({ maxAmps, partUses }: Extract<Group, { does: "power out" }>) {
+  const kept = partUses === "nothing" ? 0 : partUses.value;
+  if (maxAmps.value === null || kept === null) return undefined;
+  return Math.round((maxAmps.value - kept) * shareToUse * 1000) / 1000;
+}
+
+function isTooHungry(part: Part, library: Library) {
+  if (Object.keys(part.plugs).length > 0) return false;
+  const draws = part.pins.map((group) =>
+    group.does === "power in" ? (group.maxAmps.value ?? 0) : 0,
+  );
+  const gives = Object.entries(library)
+    .filter(([id]) => whyNotInACase(id, library).length === 0)
+    .flatMap(([, other]) =>
+      other!.pins.filter(({ names }) => names.some((name) => other!.loosePins.includes(name))),
+    )
+    .map((group) => (group.does === "power out" && spare(group)) || 0);
+  return Math.max(0, ...draws) > Math.max(0, ...gives);
+}
+
+function describePins(group: Group) {
   switch (group.does) {
     case "power in":
       return `takes power, ${between(group.volts, "V")}, and can draw ${amount(group.maxAmps, "A")}`;
     case "power out": {
-      const { maxAmps, partUses, volts } = group;
-      const kept = partUses === "nothing" ? 0 : partUses.value;
-      const spare =
-        maxAmps.value === null || kept === null
-          ? "an unknown amount"
-          : `${Math.round((maxAmps.value - kept) * shareToUse * 1000) / 1000} A`;
-      return `gives ${amount(volts, "V")}, with ${spare} for all other parts together`;
+      const left = spare(group);
+      return `gives ${amount(group.volts, "V")}, with ${left === undefined ? "an unknown amount" : `${left} A`} for all other parts together`;
     }
     case "ground":
       return "ground";
@@ -87,6 +104,8 @@ function describePart(id: string, part: Part, library: Library) {
   const title = `${id}: ${part.name}. ${part.does}`;
   if (whyNotInACase(id, library).length > 0)
     return `${title} DON'T USE IT: OpenOhm's cases can't hold it yet.`;
+  if (isTooHungry(part, library))
+    return `${title} DON'T USE IT: no board that fits in a case can power it yet.`;
   const plugs = Object.entries(part.plugs).map(
     ([name, { fits, is, pins }]) => `  Plug "${name}": a ${fits} ${is} with ${pins.join(", ")}`,
   );
@@ -141,8 +160,13 @@ function describePlacing(name: string, part: Part, held: Held, plugs: PlugSizes)
     at[edge.axis] = edge.start;
     const from = at.map((n, axis) => n - size[axis]! / 2) as Vec;
     const fits = plugs[part.plugs[socket]?.fits ?? ""];
+    const middle = round(dot(from, up));
+    const keep =
+      fits && spot.side === held.outward
+        ? ` With turn 0 or 180, keep the middle of ${name} at least ${Math.ceil(Math.abs(middle) + mm(fits.height) / 2 + 3)} mm from the top and bottom edges of its wall. With turn 90 or 270, from the left and right edges.`
+        : "";
     const big = fits ? `, for a plug ${mm(fits.width)} by ${mm(fits.height)} mm` : "";
-    return `  Socket "${socket}" ${wayItOpens(held, spot.side)}, ${round(dot(from, right))} right and ${round(dot(from, up))} up of its middle${big}.`;
+    return `  Socket "${socket}" ${wayItOpens(held, spot.side)}, ${round(dot(from, right))} right and ${middle} up of its middle${big}.${keep}`;
   });
   const kind =
     held.outward === "top" || held.outward === "bottom"
