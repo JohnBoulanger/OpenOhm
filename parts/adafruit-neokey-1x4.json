@@ -285,7 +285,8 @@
         "value": 0.1,
         "datasheet": "https://learn.adafruit.com/neokey-1x4-qt-i2c/pinouts",
         "says": "You can grab up to 100mA from this if you like."
-      }
+      },
+      "partUses": "nothing"
     },
     {
       "names": ["-"],
@@ -336,10 +337,12 @@
   "plugs": {
     "STEMMA QT left": {
       "fits": "JST SH 4-pin",
+      "is": "socket",
       "pins": ["-", "VIN", "D", "C"]
     },
     "STEMMA QT right": {
       "fits": "JST SH 4-pin",
+      "is": "socket",
       "pins": ["-", "VIN", "D", "C"]
     }
   }

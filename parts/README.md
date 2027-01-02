@@ -2,6 +2,12 @@
 
 Each part is one file, named after its `library` id in `gadget.json`. Every number has the maker's link and the words on that page. A number nobody could find is `null`, with what was missing.
 
+## Power and plugs
+
+- `is` says whether a plug is a `"plug"` or a `"socket"`. Two sockets need a cable between them.
+- `partUses` is how much of a power pin's current the part takes itself. Write `"nothing"` when `maxAmps` is all for other parts.
+- `insteadOf` marks a number that isn't from the part's own maker, and says why it stands in.
+
 ## Where things sit
 
 Look down on the part with its top facing you. Every position is measured from the part's own outer limits, plugs and components included:

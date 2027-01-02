@@ -39,10 +39,12 @@
   "plugs": {
     "one end": {
       "fits": "JST SH 4-pin",
+      "is": "plug",
       "pins": ["ground wire", "power wire", "data wire", "clock wire"]
     },
     "other end": {
       "fits": "JST SH 4-pin",
+      "is": "plug",
       "pins": ["ground wire", "power wire", "data wire", "clock wire"]
     }
   }
