@@ -7,7 +7,7 @@
 
 OpenOhm will be a free, open source desktop app that takes beginners from an idea to a finished gadget, like a desk scoreboard that shows live football scores.
 
-**Status: just started.** The app opens, but it can't build anything yet and there is nothing to download. You can see mockups of it at [openohm.app](https://openohm.app).
+**Status: just started.** The app opens, but it can't build anything yet and there is nothing to download. You can see mockups of it at [openohm.app](https://openohm.app), and [every finished screen](docs/design/README.md) in this repo.
 
 ## How it will work
 
