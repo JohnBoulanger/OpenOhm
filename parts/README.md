@@ -16,12 +16,15 @@ A cable's `width` is the shortest it can be, and its `depth` and `height` are th
 
 - `outward` is the side that goes against the wall. Everything on that side gets a hole.
 - `board` is where the underside and the top of the circuit board are, from the lowest point.
-- `screwHoles` gives the middle and the size of each hole. Leave the list empty if there are none, and the case grips the board's left and right edges.
+- `screwHoles` gives the middle and the size of each hole. Leave the list empty if there are none, and the case grips its edges.
 - `openings` are holes for lights, keys and knobs, all on the `outward` side. Give `across` for a round one, or `width` and `height`.
 - `sockets` gives the middle of each plug's socket, and the side it opens to.
+- `loosePins` gives the middle of each loose pin, and the side its wire leaves from. For a plain hole, write the side facing into the case. If a pin is there twice, give one of them.
 - `gap` is for a part that has to stay back from the wall, and `thickestWall` for one that only works with a thin wall.
 
 `plugs/sizes.json` has the biggest plug of each kind, because the plug needs a bigger hole than the socket. `length` is the whole plug, front to back. It is needed when a cable plugs in inside the case.
+
+A wire that goes on loose pins says what is on its ends in `wireEnds`: a name from `plugs/sizes.json`, or `"bare"` for a wire you solder.
 
 ## Where a gadget puts a part
 

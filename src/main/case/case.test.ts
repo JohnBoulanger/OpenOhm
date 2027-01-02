@@ -4,9 +4,22 @@ import { expect, test } from "vitest";
 import type { Gadget } from "../../gadget/gadget";
 import type { Part } from "../../gadget/part";
 import { makeCase } from "./case";
+import { innerWall, placedParts, putOnWall } from "./place";
 import { printFile } from "./print";
-import type { Piece } from "./shapes";
-import { changed, fact, library, neoKey, pad, plugSizes, qtPy, turnToFront } from "./testPad";
+import { kit, type Piece } from "./shapes";
+import {
+  changed,
+  fact,
+  lamp,
+  library,
+  neoKey,
+  pad,
+  plugSizes,
+  qtPy,
+  ring,
+  turnToFront,
+  withSecondRing,
+} from "./testPad";
 
 const shapes = await load();
 shapes.setup();
@@ -157,6 +170,114 @@ test("a board with screw holes stands on posts", async () => {
   }
 });
 
+test.each<[string, string, Gadget]>([
+  ["the wall across from the opening", "ring", lamp],
+  ["the front", "second", withSecondRing({ wall: "front", right: 0, up: 0, turn: 0 })],
+  ["a side, turned", "second", withSecondRing({ wall: "left", right: 20, up: -3, turn: 90 })],
+  [
+    "the side that comes off",
+    "second",
+    withSecondRing({ wall: "bottom", right: 0, up: -25, turn: 0 }),
+  ],
+  [
+    "the bottom of a round case",
+    "ring",
+    changed((gadget) => {
+      gadget.case = { shape: "round", colour: "white", millimetres: { across: 110, height: 60 } };
+      gadget.parts.ring!.place!.wall = "bottom";
+    }, lamp),
+  ],
+])("a light ring on %s can't slide or fall out", async (_, name, gadget) => {
+  const { shell, lid } = await made(gadget);
+  const { placed } = placedParts(gadget, library);
+  const one = placed.find((part) => part.name === name)!;
+  const frame = putOnWall(one, innerWall(gadget, placed, one.place.wall));
+  const k = await kit();
+  const [middle, tall] = [44.45 / 2, 2.97];
+  const light = k
+    .rod(2, [middle, middle, 0], 0, tall, middle)
+    .subtract(k.rod(2, [middle, middle, 0], -1, tall + 1, 15.875));
+  const plastic = k.solid(shell).add(k.solid(lid));
+  const hits = (move: [number, number, number]) =>
+    k.place(light.translate(move), frame).intersect(plastic).volume();
+
+  expect(hits([0, 0, 0])).toBeLessThan(0.01);
+  for (const by of [0.3, -0.3])
+    for (const move of [
+      [by, 0, 0],
+      [0, by, 0],
+      [0, 0, by],
+    ] as [number, number, number][])
+      expect(hits(move)).toBeGreaterThan(0.05);
+});
+
+test("each light in the ring shines through its own hole", async () => {
+  const { inShell } = await made(lamp);
+  for (const [x, y] of [
+    [0, 18.796],
+    [-13.335, 13.462],
+    [19.05, -0.254],
+  ] as const) {
+    expect(inShell(x, y, 29)).toBe(false);
+    expect(inShell(x * 0.85, y * 0.85, 29)).toBe(true);
+  }
+});
+
+test("the case presses where a flat part has no loose pins", async () => {
+  const middle = { side: "bottom" as const, fromLeft: fact(1), fromFront: fact(22.225) };
+  const pinned: Part = {
+    ...ring,
+    inCase: { ...held(ring), loosePins: { ...held(ring).loosePins, G: middle } },
+  };
+  const gadget = changed((lamp) => (lamp.parts.brain!.place!.right = 30), lamp);
+  const behind = 28 - 2.97 - 1;
+  const usual = await made(gadget);
+  expect([usual.inLid(-22, 0, behind), usual.inLid(0, -22, behind)]).toEqual([true, false]);
+  const moved = await made(gadget, { ...library, "adafruit-neopixel-ring-16": pinned });
+  expect([moved.inLid(-22, 0, behind), moved.inLid(0, -22, behind)]).toEqual([false, true]);
+});
+
+test.each<[string, (gadget: Gadget) => void, Partial<Record<string, Part>>, string]>([
+  [
+    "another part behind a flat one",
+    (gadget) => {
+      gadget.parts.keys = {
+        library: "adafruit-neokey-1x4",
+        name: "Keys",
+        does: "Four keys.",
+        place: { wall: "bottom", right: 0, up: 0, turn: 0 },
+      };
+      gadget.parts.brain!.place!.up = 8;
+    },
+    {},
+    "parts.ring: Another part is in the way behind the NeoPixel Ring 16, so the case can't hold it. Move one of them.",
+  ],
+  [
+    "a part with no screw holes that has to stay back from the wall",
+    () => {},
+    { "adafruit-neopixel-ring-16": { ...ring, inCase: { ...held(ring), gap: fact(3) } } },
+    "parts.ring: The NeoPixel Ring 16 has to stay back from the wall, and it has no screw holes to hold it there.",
+  ],
+  [
+    "a part that can't slide into a thin wall",
+    (gadget) => {
+      gadget.parts.keys = {
+        ...gadget.parts.ring!,
+        place: { wall: "front", right: 0, up: 0, turn: 0 },
+      };
+    },
+    {
+      "adafruit-neopixel-ring-16": {
+        ...ring,
+        inCase: { ...held(ring), thickestWall: fact(1) },
+      },
+    },
+    "parts.keys: The NeoPixel Ring 16 sits in a thin part of the wall, so it can't slide in. Put it on the top.",
+  ],
+])("says what is wrong with %s", async (_, change, parts, reason) => {
+  expect(await problems(changed(change, lamp), { ...library, ...parts })).toContain(reason);
+});
+
 test("the saved file has both pieces flat on the bed, side by side, in millimetres", async () => {
   const { opens, shell, lid } = await made(pad);
   const files = unzipSync(printFile('Mum & "Dad"', { opens, shell, lid }));
@@ -231,7 +352,7 @@ test.each<[string, (gadget: Gadget) => void, Partial<Record<string, Part>>, stri
     "a part with nothing to hold it to the wall",
     () => {},
     { "adafruit-neokey-1x4": { ...neoKey, inCase: { ...held(neoKey), screwHoles: [] } } },
-    "parts.keys: The NeoKey 1x4 QT has no screw holes, so OpenOhm can't hold it against a wall yet.",
+    'parts.keys: The NeoKey 1x4 QT has no screw holes, and holding its edges would cover its "STEMMA QT left" socket.',
   ],
   [
     "a board standing opposite the opening",

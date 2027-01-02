@@ -53,6 +53,7 @@ const inCase = z.union(
       screwHoles: z.array(z.strictObject({ fromLeft: fact, fromFront: fact, across: fact })),
       openings: z.array(opening),
       sockets: z.record(words, spot),
+      loosePins: z.record(words, spot),
     }),
   ],
   {
@@ -110,6 +111,7 @@ export const partSchema = z
     inCase,
     pins: z.array(pins),
     loosePins: z.array(words),
+    wireEnds: words.optional(),
     plugs: z.record(words, z.strictObject({ fits: words, pins: names })),
   })
   .superRefine((part, context) => {
@@ -131,8 +133,20 @@ export const partSchema = z
       if (part.loosePins.includes(name))
         problem("plugs", `"${name}" is the name of a plug and a loose pin.`);
 
+    const carries = part.pins.some(({ does }) => does === "carries");
+    if (carries && part.loosePins.length > 0 && !part.wireEnds)
+      problem(
+        "wireEnds",
+        'Name what is on the wire\'s ends, from plugs/sizes.json. Write "bare" for a wire you solder.',
+      );
+
     if (part.inCase === "loose") return;
-    const { outward, openings, sockets } = part.inCase;
+    const { outward, openings, sockets, loosePins } = part.inCase;
+    for (const name of part.loosePins)
+      if (!loosePins[name]) problem("inCase", `Say where the loose pin "${name}" sits.`);
+    for (const name of Object.keys(loosePins))
+      if (!part.loosePins.includes(name))
+        problem("inCase", `There is no loose pin called "${name}".`);
     for (const name of Object.keys(part.plugs))
       if (!sockets[name]) problem("inCase", `Say where the "${name}" socket sits.`);
     for (const name of Object.keys(sockets))

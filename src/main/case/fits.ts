@@ -2,11 +2,12 @@ import type { Manifold } from "manifold-3d";
 import type { Gadget } from "../../gadget/gadget";
 import { missingIn } from "../../gadget/library";
 import type { Part, PlugSizes, Spot } from "../../gadget/part";
-import { grip } from "./case";
+import { apart, grip } from "./case";
 import {
   axisOf,
   caseSize,
   facing,
+  gripped,
   innerWall,
   mm,
   placedParts,
@@ -24,7 +25,6 @@ import type { Kit } from "./shapes";
 
 type Found = { problems: string[]; unmeasured: string[] };
 
-const apart = 1;
 const tiny = 0.02;
 const searchFor = 5;
 
@@ -56,18 +56,18 @@ function roomFor(one: Placed, gadget: Gadget, placed: Placed[], k: Kit): Room {
   const whole = k.box([0, 0, 0], size);
   const board = k.box([0, 0, mm(held.board.bottom)], [size[0], size[1], mm(held.board.top)]);
 
-  const gripped = standsOnEdge(one) && held.screwHoles.length === 0;
   const beside = axisOf(facing[held.outward].right);
-  const middle = [0, 0, 0].map((_, axis) => (axis === beside ? grip.edge + play : 0)) as Vec;
+  const covered = (axis: number) => (standsOnEdge(one) ? axis === beside : axis !== 2);
+  const middle = [0, 1, 2].map((axis) => (covered(axis) ? grip.edge + play : 0)) as Vec;
   const ungripped = k.box(middle, size.map((n, axis) => n - middle[axis]!) as Vec);
   const posts = held.screwHoles.map(({ fromLeft, fromFront, across }) =>
     k.rod(2, [mm(fromLeft), mm(fromFront), 0], -1, size[2] + 1, postFor(mm(across)) + play),
   );
-  const free = gripped ? ungripped : whole.subtract(k.Manifold.union(posts));
+  const free = gripped(one) ? ungripped : whole.subtract(k.Manifold.union(posts));
 
   const { out } = facing[held.outward];
   const offTheWall = whole.translate(out.map((n) => -n * play) as Vec);
-  const around = (gripped ? free.add(board) : free).intersect(offTheWall);
+  const around = (gripped(one) ? free.add(board) : free).intersect(offTheWall);
   const [inPlace, solid, apartFromWall] = [whole, free.add(board), around].map((shape) =>
     k.place(shape, frame),
   ) as [Manifold, Manifold, Manifold];
@@ -154,7 +154,8 @@ function checkCables(
       const dot = end.indexOf(".");
       const pin = end.slice(dot + 1);
       const room = rooms.find(({ one }) => one.name === end.slice(0, dot));
-      return { end, pin, room, spot: room?.one.held.sockets[pin] };
+      const { sockets, loosePins } = room?.one.held ?? {};
+      return { end, pin, room, spot: sockets?.[pin] ?? loosePins?.[pin] };
     });
     const inside = ends.flatMap(({ end, pin, room, spot }) =>
       room && spot?.side !== room.one.held.outward ? [{ end, pin, room, spot }] : [],
@@ -175,10 +176,16 @@ function checkCables(
         unsure(`OpenOhm doesn't know where "${end}" is on the ${room.one.part.name}.`);
         return [];
       }
-      const { fits } = room.one.part.plugs[pin]!;
-      const size = plugs[fits];
+      const fits = room.one.part.plugs[pin]?.fits ?? wire.wireEnds;
+      if (!fits) {
+        unsure(`OpenOhm doesn't know what is on the ends of the ${wire.name}.`);
+        return [];
+      }
+      const { depth: width, height } = wire.millimetres;
+      const bare = fits === "bare";
+      const size: Plug | undefined = bare ? { width, height } : plugs[fits];
       const { length } = size ?? {};
-      if (!size || !length) {
+      if (!size || (!length && !bare)) {
         unsure(`OpenOhm doesn't know how big a ${fits} plug is.`);
         return [];
       }
@@ -186,7 +193,7 @@ function checkCables(
       unknown.forEach(unsure);
       if (unknown.length > 0) return [];
 
-      const by = mm(length) + roomToTurn(mm(wire.millimetres.height));
+      const by = (length ? mm(length) : 0) + roomToTurn(mm(wire.millimetres.height));
       const shape = outOf(room, spot, size, by, k);
       const others = rooms
         .filter((other) => other !== room)
