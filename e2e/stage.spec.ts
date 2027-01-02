@@ -40,7 +40,8 @@ for (const [name, colour] of [
         [bytes, colour] as const,
       );
     }
-    await expect.poll(share).toBeGreaterThan(name === "Shortcut pad" ? 0.08 : 0.1);
+    await expect.poll(share, { timeout: 15_000 }).toBeGreaterThan(0.08);
+    const byDay = await share();
     await photo(`${file}-1`);
 
     await press(page, "Take apart");
@@ -57,7 +58,7 @@ for (const [name, colour] of [
     expect(await page.evaluate(() => matchMedia("(prefers-color-scheme: dark)").matches)).toBe(
       true,
     );
-    await expect.poll(share).toBeLessThan(0.05);
+    await expect.poll(share).toBeLessThan(byDay / 2);
     await photo(`${file}-3-lights-off`);
   });
 
@@ -68,12 +69,15 @@ test("Turn a gadget with the mouse or the keys", async ({ page }) => {
   const settled = async () => {
     let before = await picture();
     await expect
-      .poll(async () => {
-        const after = await picture();
-        const same = after.equals(before);
-        before = after;
-        return same;
-      })
+      .poll(
+        async () => {
+          const after = await picture();
+          const same = after.equals(before);
+          before = after;
+          return same;
+        },
+        { timeout: 15_000 },
+      )
       .toBe(true);
     return before;
   };

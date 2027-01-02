@@ -1,0 +1,41 @@
+{
+  "name": "Clear keycaps, pack of 10",
+  "maker": "Adafruit",
+  "makerNumber": "4956",
+  "does": "The part of a key you touch. Each one pushes onto a switch and lets its light through.",
+  "picture": {
+    "missing": "Nobody has drawn this part yet."
+  },
+  "shops": {
+    "Adafruit": "https://www.adafruit.com/product/4956",
+    "Core Electronics": "https://core-electronics.com.au/translucent-keycaps-for-mx-compatible-switches-10-pack.html"
+  },
+  "price": {
+    "usDollars": 4.95,
+    "shop": "Adafruit",
+    "read": "2026-10-25"
+  },
+  "millimetres": {
+    "width": {
+      "value": 18,
+      "datasheet": "https://www.adafruit.com/product/4956",
+      "says": "Base: 1.8cm x 1.8cm"
+    },
+    "depth": {
+      "value": 18,
+      "datasheet": "https://www.adafruit.com/product/4956",
+      "says": "Base: 1.8cm x 1.8cm"
+    },
+    "height": {
+      "value": 9,
+      "datasheet": "https://www.adafruit.com/product/4956",
+      "says": "Height: 0.9cm"
+    }
+  },
+  "model": [{ "from": [0, 0, 0], "to": [18, 18, 9], "colour": "#eef1f3", "narrows": 2.5 }],
+  "goesOn": { "cherry-mx2a-red": 14.9 },
+  "inCase": "loose",
+  "pins": [],
+  "loosePins": [],
+  "plugs": {}
+}
