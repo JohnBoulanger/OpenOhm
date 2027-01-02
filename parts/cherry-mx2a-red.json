@@ -45,6 +45,7 @@
       "colour": "#b3322e"
     }
   ],
+  "goesOn": { "adafruit-neokey-1x4": 1.23 },
   "inCase": "loose",
   "pins": [],
   "loosePins": [],

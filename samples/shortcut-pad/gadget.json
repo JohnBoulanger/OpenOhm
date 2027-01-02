@@ -23,7 +23,8 @@
         "right": -22,
         "up": 0,
         "turn": 0
-      }
+      },
+      "shows": "pictures/keys.png"
     },
     "switches": {
       "library": "cherry-mx2a-red",

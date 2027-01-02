@@ -113,6 +113,7 @@ const shape = z
     colour: z.string().regex(/^#[\da-f]{6}$/, 'Write the colour like "#1d2530".'),
     round: z.enum(["x", "y", "z"]).optional(),
     hole: z.number().positive().optional(),
+    narrows: z.number().positive().optional(),
   })
   .refine(
     ({ from, to }) => from.every((low, axis) => low < to[axis]!),
@@ -121,6 +122,8 @@ const shape = z
 
 const howToDescribeAModel =
   'List the shapes this part is made of, as parts/README.md explains. If its size isn\'t known, write {"missing": "why"}.';
+
+export type Shape = z.infer<typeof shape>;
 
 const model = z.union([z.array(shape).min(1), z.strictObject({ missing: words })], {
   error: () => howToDescribeAModel,
@@ -144,6 +147,7 @@ export const partSchema = z
     shops,
     millimetres: z.strictObject({ width: fact, depth: fact, height: fact }),
     model,
+    goesOn: z.record(words, z.number()).optional(),
     inCase,
     pins: z.array(pins),
     loosePins: z.array(words),
@@ -194,6 +198,8 @@ export const partSchema = z
     }
 
     if (part.inCase === "loose") return;
+    if (part.goesOn)
+      problem("goesOn", "Only a loose part can go on another one. The case holds this one.");
     const { outward, openings, sockets, loosePins, sticksOut } = part.inCase;
     if (sticksOut && outward !== "top")
       problem("inCase", "Only a part whose top faces out can stick out through the wall.");

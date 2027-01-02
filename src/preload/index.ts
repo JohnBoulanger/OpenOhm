@@ -1,10 +1,12 @@
 import { contextBridge, ipcRenderer } from "electron";
+import type { Gadget } from "../gadget/gadget";
 import type { Choice } from "../main/ai/choice";
 import type { Claude } from "../main/ai/claude";
+import type { Drawing } from "../main/draw/draw";
 import type { OpenedGadget } from "../main/gadgets/actions";
 import type { SavedGadget } from "../main/gadgets/library";
 
-export type { Claude, OpenedGadget, SavedGadget };
+export type { Claude, Drawing, OpenedGadget, SavedGadget };
 
 const actions = {
   savedAI: () => ipcRenderer.invoke("saved-ai") as Promise<Choice | "first-time">,
@@ -14,6 +16,9 @@ const actions = {
   getClaudeCode: () => ipcRenderer.invoke("get-claude-code") as Promise<void>,
   savedGadgets: () => ipcRenderer.invoke("saved-gadgets") as Promise<SavedGadget[]>,
   openGadget: (id: string) => ipcRenderer.invoke("open-gadget", id) as Promise<OpenedGadget>,
+  drawGadget: (gadget: Gadget) =>
+    ipcRenderer.invoke("draw-gadget", gadget) as Promise<Drawing | { problems: string[] }>,
+  setLights: (lights: "on" | "off") => ipcRenderer.invoke("set-lights", lights) as Promise<void>,
 };
 
 declare global {
