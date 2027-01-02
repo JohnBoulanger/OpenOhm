@@ -288,10 +288,10 @@
         }
       },
       "maxAmps": {
-        "value": 0.04,
-        "datasheet": "https://www.adafruit.com/product/938",
-        "says": "on average the display uses about 40mA from the 3.3V supply",
-        "insteadOf": "Adafruit gives no highest number. The datasheet for the screen itself (UG-2864HSWEG01, page 8) says 28.9 mA at most with every dot lit, so this average covers it."
+        "value": 0.12,
+        "datasheet": "https://cdn-learn.adafruit.com/assets/assets/000/100/779/original/2011241005_UG-Univision-Semicon-UG-2864KSWLG01_C113322.pdf#page=8",
+        "says": "Operating Current for VCC: 31.1 mA maximum, at VCC = 12.0V, 100% Display Area Turn on.",
+        "insteadOf": "This is an estimate. Adafruit gives only an average, about 40 mA. The most the screen's maker lists, 31.1 mA at 12 V, is as much power as 113 mA at 3.3 V, and this is that rounded up."
       }
     },
     {

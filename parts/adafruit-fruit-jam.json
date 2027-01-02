@@ -2,7 +2,7 @@
   "name": "Fruit Jam",
   "maker": "Adafruit",
   "makerNumber": "6200",
-  "does": "A small computer with Wi-Fi, sound, three buttons and five lights of its own. Its sockets for a screen, keyboards, headphones and a memory card are not listed here yet.",
+  "does": "A small computer with Wi-Fi, sound, three buttons and five lights of its own. Its sockets for a screen, keyboards, headphones, a bare speaker and a memory card are not listed here yet.",
   "picture": {
     "missing": "Nobody has drawn this part yet."
   },
@@ -630,7 +630,7 @@
         "value": 0.9,
         "datasheet": "https://www.diodes.com/part/view/AP2112?BackID=9304",
         "says": "the regulator delivers a guaranteed 600mA (min.) continuous load current",
-        "insteadOf": "Adafruit's pages don't give the most the board draws. Its circuit file shows two regulators, this one and the 300 mA AP2127, so this is their sum. Anything its USB-A and screen sockets or its 5V pins power comes on top."
+        "insteadOf": "Adafruit's pages don't give the most the board draws. Its circuit file shows two regulators, this one and the 300 mA AP2127, so this is their sum. Anything its USB-A, screen and speaker sockets or its 5V pins power comes on top."
       }
     },
     {

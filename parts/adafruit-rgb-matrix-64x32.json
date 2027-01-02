@@ -71,96 +71,96 @@
         "fromLeft": {
           "value": 143.29,
           "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5036%20RGB%20Matrix%202.5mm/5036%20RGB%20Matrix.stl",
-          "says": "Measured in the 3D model, which lies lights down: threaded post x 16.71, and the panel is 160.00 wide"
+          "says": "Measured in the 3D model, which lies lights down: screw post x 16.71, and the panel is 160.00 wide"
         },
         "fromFront": {
           "value": 7.675,
           "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5036%20RGB%20Matrix%202.5mm/5036%20RGB%20Matrix.stl",
-          "says": "Measured in the 3D model, which lies lights down: threaded post y 7.675"
+          "says": "Measured in the 3D model, which lies lights down: screw post y 7.675"
         },
         "across": {
           "value": null,
-          "missing": "The panel has threads for M3 screws instead of plain holes, and the case maker only knows plain holes."
+          "missing": "Adafruit's page says it takes M3 screws. They go into posts on the back instead of through plain holes, and the case maker only knows plain holes."
         }
       },
       {
         "fromLeft": {
           "value": 93.29,
           "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5036%20RGB%20Matrix%202.5mm/5036%20RGB%20Matrix.stl",
-          "says": "Measured in the 3D model, which lies lights down: threaded post x 66.71, and the panel is 160.00 wide"
+          "says": "Measured in the 3D model, which lies lights down: screw post x 66.71, and the panel is 160.00 wide"
         },
         "fromFront": {
           "value": 7.675,
           "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5036%20RGB%20Matrix%202.5mm/5036%20RGB%20Matrix.stl",
-          "says": "Measured in the 3D model, which lies lights down: threaded post y 7.675"
+          "says": "Measured in the 3D model, which lies lights down: screw post y 7.675"
         },
         "across": {
           "value": null,
-          "missing": "The panel has threads for M3 screws instead of plain holes, and the case maker only knows plain holes."
+          "missing": "Adafruit's page says it takes M3 screws. They go into posts on the back instead of through plain holes, and the case maker only knows plain holes."
         }
       },
       {
         "fromLeft": {
           "value": 16.69,
           "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5036%20RGB%20Matrix%202.5mm/5036%20RGB%20Matrix.stl",
-          "says": "Measured in the 3D model, which lies lights down: threaded post x 143.31, and the panel is 160.00 wide"
+          "says": "Measured in the 3D model, which lies lights down: screw post x 143.31, and the panel is 160.00 wide"
         },
         "fromFront": {
           "value": 7.675,
           "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5036%20RGB%20Matrix%202.5mm/5036%20RGB%20Matrix.stl",
-          "says": "Measured in the 3D model, which lies lights down: threaded post y 7.675"
+          "says": "Measured in the 3D model, which lies lights down: screw post y 7.675"
         },
         "across": {
           "value": null,
-          "missing": "The panel has threads for M3 screws instead of plain holes, and the case maker only knows plain holes."
+          "missing": "Adafruit's page says it takes M3 screws. They go into posts on the back instead of through plain holes, and the case maker only knows plain holes."
         }
       },
       {
         "fromLeft": {
           "value": 143.29,
           "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5036%20RGB%20Matrix%202.5mm/5036%20RGB%20Matrix.stl",
-          "says": "Measured in the 3D model, which lies lights down: threaded post x 16.71, and the panel is 160.00 wide"
+          "says": "Measured in the 3D model, which lies lights down: screw post x 16.71, and the panel is 160.00 wide"
         },
         "fromFront": {
           "value": 72.675,
           "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5036%20RGB%20Matrix%202.5mm/5036%20RGB%20Matrix.stl",
-          "says": "Measured in the 3D model, which lies lights down: threaded post y 72.675"
+          "says": "Measured in the 3D model, which lies lights down: screw post y 72.675"
         },
         "across": {
           "value": null,
-          "missing": "The panel has threads for M3 screws instead of plain holes, and the case maker only knows plain holes."
+          "missing": "Adafruit's page says it takes M3 screws. They go into posts on the back instead of through plain holes, and the case maker only knows plain holes."
         }
       },
       {
         "fromLeft": {
           "value": 66.69,
           "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5036%20RGB%20Matrix%202.5mm/5036%20RGB%20Matrix.stl",
-          "says": "Measured in the 3D model, which lies lights down: threaded post x 93.31, and the panel is 160.00 wide"
+          "says": "Measured in the 3D model, which lies lights down: screw post x 93.31, and the panel is 160.00 wide"
         },
         "fromFront": {
           "value": 72.675,
           "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5036%20RGB%20Matrix%202.5mm/5036%20RGB%20Matrix.stl",
-          "says": "Measured in the 3D model, which lies lights down: threaded post y 72.675"
+          "says": "Measured in the 3D model, which lies lights down: screw post y 72.675"
         },
         "across": {
           "value": null,
-          "missing": "The panel has threads for M3 screws instead of plain holes, and the case maker only knows plain holes."
+          "missing": "Adafruit's page says it takes M3 screws. They go into posts on the back instead of through plain holes, and the case maker only knows plain holes."
         }
       },
       {
         "fromLeft": {
           "value": 16.69,
           "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5036%20RGB%20Matrix%202.5mm/5036%20RGB%20Matrix.stl",
-          "says": "Measured in the 3D model, which lies lights down: threaded post x 143.31, and the panel is 160.00 wide"
+          "says": "Measured in the 3D model, which lies lights down: screw post x 143.31, and the panel is 160.00 wide"
         },
         "fromFront": {
           "value": 72.675,
           "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5036%20RGB%20Matrix%202.5mm/5036%20RGB%20Matrix.stl",
-          "says": "Measured in the 3D model, which lies lights down: threaded post y 72.675"
+          "says": "Measured in the 3D model, which lies lights down: screw post y 72.675"
         },
         "across": {
           "value": null,
-          "missing": "The panel has threads for M3 screws instead of plain holes, and the case maker only knows plain holes."
+          "missing": "Adafruit's page says it takes M3 screws. They go into posts on the back instead of through plain holes, and the case maker only knows plain holes."
         }
       }
     ],

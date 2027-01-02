@@ -128,11 +128,6 @@
       "from": [12.02, 7.94, 7.12],
       "to": [13.62, 10.99, 7.62],
       "colour": "#2c2e33"
-    },
-    {
-      "from": [46.02, 0.58, 7.12],
-      "to": [53.92, 8.78, 11.92],
-      "colour": "#f1ead9"
     }
   ],
   "inCase": {
@@ -332,9 +327,8 @@
         },
         "fromBottom": {
           "value": 9.52,
-          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/3885%20STEMMA%20Speaker/3885%20STEMMA%20Speaker%20rev%20A.stl",
-          "says": "Measured in the 3D model: STEMMA socket z 1.57 to 6.37, on top of a board that starts at z 0.00",
-          "insteadOf": "Adafruit's model of this board leaves the socket out. This is the same socket on its speaker, on top of this board's 5.55 mm."
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5778%20Matrix%20Portal%20S3/5778%20Matrix%20Portal%20S3.stl",
+          "says": "Measured in the 3D model: lowest point z -5.55, STEMMA socket z 1.57 to 6.37"
         }
       },
       "HUB75": {
