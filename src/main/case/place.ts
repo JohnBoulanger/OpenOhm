@@ -7,6 +7,10 @@ export type Vec = [number, number, number];
 
 export const wallThickness = 2;
 export const play = 0.2;
+export const plugPlay = 0.5;
+
+// A plastic screw wants a post twice its size: https://www.bossard.com/es-es/-/media/bossard-group/website/documents/brochures/brochures-es/delta-pt-en.pdf
+export const postFor = (screw: number) => screw;
 
 export const facing: Record<Side, { right: Vec; up: Vec; out: Vec; opposite: Side }> = {
   front: { right: [1, 0, 0], up: [0, 0, 1], out: [0, -1, 0], opposite: "back" },
@@ -49,6 +53,24 @@ export type Placed = {
   held: Exclude<Part["inCase"], "loose">;
   place: NonNullable<Gadget["parts"][string]["place"]>;
 };
+
+export function placedParts(gadget: Gadget, library: Partial<Record<string, Part>>) {
+  const problems: string[] = [];
+  const placed: Placed[] = [];
+  for (const [name, { library: id, place }] of Object.entries(gadget.parts)) {
+    if (!place) continue;
+    const part = library[id];
+    if (!part) problems.push(`parts.${name}: There is no part called "${id}" in the library.`);
+    else if (part.inCase === "loose")
+      problems.push(`parts.${name}: The ${part.name} is loose, so it can't sit on a wall.`);
+    else {
+      const reasons = missingIn({ size: part.millimetres, inCase: part.inCase }, part.name);
+      problems.push(...reasons.map((reason) => `parts.${name}: ${reason}`));
+      if (reasons.length === 0) placed.push({ name, part, held: part.inCase, place });
+    }
+  }
+  return { placed, problems };
+}
 
 export const standsOnEdge = ({ held: { outward } }: Placed) =>
   outward !== "top" && outward !== "bottom";
@@ -119,6 +141,8 @@ export function putOnWall(one: Placed, inner: number) {
     move: add(onWall, scale(turn(middle), -1)),
   };
 }
+
+export type Frame = ReturnType<typeof putOnWall>;
 
 export function reasonsNot(
   one: Placed,

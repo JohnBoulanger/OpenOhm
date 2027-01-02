@@ -141,7 +141,10 @@ export const partSchema = z
       problem("inCase", `Openings go on the side that faces out, which is the ${outward}.`);
   });
 
-export const plugSizesSchema = z.record(words, z.strictObject({ width: fact, height: fact }));
+export const plugSizesSchema = z.record(
+  words,
+  z.strictObject({ width: fact, height: fact, length: fact.optional() }),
+);
 
 export type PlugSizes = z.infer<typeof plugSizesSchema>;
 

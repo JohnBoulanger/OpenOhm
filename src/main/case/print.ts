@@ -1,6 +1,7 @@
 import { strToU8, zipSync } from "fflate";
-import type { Case, Piece } from "./case";
+import type { Case } from "./case";
 import { dot, facing, type Vec } from "./place";
+import type { Piece } from "./shapes";
 
 const between = 10;
 
