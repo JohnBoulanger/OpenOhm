@@ -8,6 +8,14 @@ Each part is one file, named after its `library` id in `gadget.json`. Every numb
 - `partUses` is how much of a power pin's current the part takes itself. Write `"nothing"` when `maxAmps` is all for other parts.
 - `insteadOf` marks a number that isn't from the part's own maker, and says why it stands in.
 
+## The model
+
+`model` is a simple 3D copy of the part, made of boxes and rods. It uses the same positions as the rest of the file, in millimetres, so its outer limits are the part's real size. The maker's own 3D file is the best place to copy it from. Only the outer limits have to be exact.
+
+- `from` and `to` are opposite corners of a shape: from the left, from the front, from the bottom.
+- `round` makes it a rod that runs along `"x"`, `"y"` or `"z"`. `hole` is how wide a hole runs through it.
+- If nobody gives the part's size, write why in `missing`.
+
 ## Where things sit
 
 Look down on the part with its top facing you. Every position is measured from the part's own outer limits, plugs and components included:
@@ -16,7 +24,7 @@ Look down on the part with its top facing you. Every position is measured from t
 - `fromFront` from the edge nearest you
 - `fromBottom` from its lowest point
 
-A cable's `width` is the shortest it can be, and its `depth` and `height` are the thickness of one wire.
+A cable's `width` is the shortest it can be, and its `depth` and `height` are the thickness of one wire. For wire you cut yourself, `width` is how long it is when you buy it.
 
 `inCase` uses those to say how the case holds the part. Write `"loose"` for a cable, or anything else the case doesn't hold.
 
@@ -25,7 +33,8 @@ A cable's `width` is the shortest it can be, and its `depth` and `height` are th
 - `screwHoles` gives the middle and the size of each hole. Leave the list empty if there are none, and the case grips its edges.
 - `openings` are holes for lights, keys and knobs, all on the `outward` side. Give `across` for a round one, or `width` and `height`.
 - `sockets` gives the middle of each plug's socket, and the side it opens to.
-- `loosePins` gives the middle of each loose pin, and the side its wire leaves from. For a plain hole, write the side facing into the case. If a pin is there twice, give one of them.
+- `loosePins` gives the middle of each loose pin, and the side its wire leaves from. For a plain hole, write the side facing into the case. If a pin is there twice, give one of them. A part with plugs may leave out its plain holes.
+- `sticksOut` is how much of the height is a shaft or a knob that goes through the wall. Only a part whose `outward` is `"top"` can have one.
 - `gap` is for a part that has to stay back from the wall, and `thickestWall` for one that only works with a thin wall.
 
 `plugs/sizes.json` has the biggest plug of each kind, because the plug needs a bigger hole than the socket. `length` is the whole plug, front to back. It is needed when a cable plugs in inside the case.

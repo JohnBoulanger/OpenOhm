@@ -8,8 +8,20 @@ import { testLibrary as library } from "./testLibrary";
 
 const brain = partSchema.parse(board);
 
+const unpublished = { value: null, missing: "Not published." };
+const unfinished: Part = {
+  ...brain,
+  pins: brain.pins.map((group) =>
+    group.does === "power in"
+      ? { ...group, maxAmps: unpublished }
+      : group.does === "power out" && group.names.includes("5V")
+        ? { ...group, maxAmps: unpublished, partUses: unpublished }
+        : group,
+  ),
+};
+
 const ring = library["adafruit-neopixel-ring-16"];
-const wires = library["jumper-wires"];
+const wires = library["adafruit-silicone-wire-26awg"];
 
 const opened = openGadget({ "gadget.json": JSON.stringify(lampFile) });
 if ("problems" in opened) throw new Error(opened.problems.join("\n"));
@@ -19,11 +31,11 @@ test("passes when every number the gadget needs is known", () => {
   expect(checkParts(lamp, library)).toEqual([]);
 });
 
-test("fails on the real board's missing numbers", () => {
-  expect(checkParts(lamp, { ...library, "adafruit-qt-py-esp32-s3": brain })).toEqual([
-    expect.stringMatching(/^parts\.brain: "VBUS"\.maxAmps is missing\. Adafruit's/),
-    expect.stringMatching(/^parts\.brain: "5V"\.maxAmps is missing\. Adafruit's/),
-    expect.stringMatching(/^parts\.brain: "5V"\.partUses is missing\. Adafruit's/),
+test("fails on a board's missing numbers", () => {
+  expect(checkParts(lamp, { ...library, "adafruit-qt-py-esp32-s3": unfinished })).toEqual([
+    expect.stringMatching(/^parts\.brain: "VBUS"\.maxAmps is missing\. Not published\./),
+    expect.stringMatching(/^parts\.brain: "5V"\.maxAmps is missing\. Not published\./),
+    expect.stringMatching(/^parts\.brain: "5V"\.partUses is missing\. Not published\./),
   ]);
 });
 
@@ -33,7 +45,9 @@ test("a missing size matters only for a part inside the case", () => {
     ...part,
     millimetres: { ...part.millimetres, height: missing },
   });
-  expect(checkParts(lamp, { ...library, "jumper-wires": unmeasured(wires) })).toEqual([]);
+  expect(
+    checkParts(lamp, { ...library, "adafruit-silicone-wire-26awg": unmeasured(wires) }),
+  ).toEqual([]);
   expect(checkParts(lamp, { ...library, "adafruit-neopixel-ring-16": unmeasured(ring) })).toEqual([
     "parts.ring: millimetres.height is missing. No drawing.",
   ]);
@@ -49,7 +63,10 @@ test("a missing socket position matters only for a part inside the case", () => 
     },
   };
   expect(
-    checkParts(lamp, { ...library, "jumper-wires": { ...wires, inCase: unmeasured.inCase } }),
+    checkParts(lamp, {
+      ...library,
+      "adafruit-silicone-wire-26awg": { ...wires, inCase: unmeasured.inCase },
+    }),
   ).toEqual([]);
   expect(checkParts(lamp, { ...library, "adafruit-neopixel-ring-16": unmeasured })).toEqual([
     "parts.ring: inCase.board.top is missing. No drawing.",
@@ -67,7 +84,7 @@ test("a loose part on a wall", () => {
 test("a missing number on a pin nobody uses doesn't matter", () => {
   const without5V = structuredClone(lamp);
   without5V.connections["ring-power"]!.from = "brain.3V";
-  const problems = checkParts(without5V, { ...library, "adafruit-qt-py-esp32-s3": brain });
+  const problems = checkParts(without5V, { ...library, "adafruit-qt-py-esp32-s3": unfinished });
   expect(problems.filter((problem) => problem.includes('"5V"'))).toEqual([]);
 });
 
@@ -80,7 +97,7 @@ test("a wire to a pin the part doesn't have", () => {
 });
 
 test("a part that isn't in the library", () => {
-  expect(checkParts(lamp, { ...library, "jumper-wires": undefined })).toEqual([
-    'parts.wires.library: There is no part called "jumper-wires" in the library.',
+  expect(checkParts(lamp, { ...library, "adafruit-silicone-wire-26awg": undefined })).toEqual([
+    'parts.wires.library: There is no part called "adafruit-silicone-wire-26awg" in the library.',
   ]);
 });

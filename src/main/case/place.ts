@@ -31,10 +31,10 @@ export const mm = (fact: Fact) => {
   return fact.value;
 };
 
-export const sizeOf = ({ millimetres: { width, depth, height } }: Part): Vec => [
+export const sizeOf = ({ millimetres: { width, depth, height }, inCase }: Part): Vec => [
   mm(width),
   mm(depth),
-  mm(height),
+  mm(height) - (inCase !== "loose" && inCase.sticksOut ? mm(inCase.sticksOut) : 0),
 ];
 
 export function readSpot(spot: Spot): { axis: number; at: number }[] {

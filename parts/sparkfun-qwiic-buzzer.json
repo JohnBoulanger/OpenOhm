@@ -1,0 +1,264 @@
+{
+  "name": "Qwiic Buzzer",
+  "maker": "SparkFun",
+  "makerNumber": "BOB-24474",
+  "does": "Beeps and plays simple tunes.",
+  "picture": {
+    "missing": "Nobody has drawn this part yet."
+  },
+  "shops": {
+    "SparkFun": "https://www.sparkfun.com/sparkfun-qwiic-buzzer.html",
+    "The Pi Hut": "https://thepihut.com/products/sparkfun-qwiic-buzzer"
+  },
+  "millimetres": {
+    "width": {
+      "value": 25.4,
+      "datasheet": "https://www.sparkfun.com/sparkfun-qwiic-buzzer.html",
+      "says": "1.0 in. x 1.0 in. (25.4 mm x 25.4 mm)"
+    },
+    "depth": {
+      "value": 25.4,
+      "datasheet": "https://www.sparkfun.com/sparkfun-qwiic-buzzer.html",
+      "says": "1.0 in. x 1.0 in. (25.4 mm x 25.4 mm)"
+    },
+    "height": {
+      "value": 4.53,
+      "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/4900%20QTPy%20RP2040/4900%20QTPY-RP2040.stl",
+      "says": "Measured in the 3D model: the board is 1.57 thick, and the STEMMA QT socket on it ends at z 4.53",
+      "insteadOf": "SparkFun gives no height for its socket. This is the same JST socket on Adafruit's board."
+    }
+  },
+  "model": [
+    {
+      "from": [0, 0, 0],
+      "to": [25.4, 25.4, 1.57],
+      "colour": "#b3322e"
+    },
+    {
+      "from": [8.2, 10.74, 1.57],
+      "to": [17.2, 19.74, 4.07],
+      "colour": "#2c2e33",
+      "round": "z"
+    },
+    {
+      "from": [0.06, 9.7, 1.57],
+      "to": [5.01, 15.7, 4.53],
+      "colour": "#f1ead9"
+    },
+    {
+      "from": [20.39, 9.7, 1.57],
+      "to": [25.34, 15.7, 4.53],
+      "colour": "#f1ead9"
+    }
+  ],
+  "inCase": {
+    "outward": "top",
+    "board": {
+      "bottom": {
+        "value": 0,
+        "datasheet": "https://github.com/sparkfun/SparkFun_Qwiic_Buzzer/blob/c6be60f1dea6db2bfb4b55cf7b543160fb68c8b6/Hardware/SparkFun_Qwiic_Buzzer.brd",
+        "says": "Every part sits on the top layer, so the board's underside is its lowest point"
+      },
+      "top": {
+        "value": 1.57,
+        "datasheet": "https://github.com/sparkfun/SparkFun_Qwiic_Buzzer/blob/c6be60f1dea6db2bfb4b55cf7b543160fb68c8b6/Hardware/SparkFun_Qwiic_Buzzer.brd",
+        "says": "layer setup: mtIsolate 1.5mm between two layers of mtCopper 0.035mm"
+      }
+    },
+    "screwHoles": [
+      {
+        "fromLeft": {
+          "value": 22.86,
+          "datasheet": "https://github.com/sparkfun/SparkFun_Qwiic_Buzzer/blob/c6be60f1dea6db2bfb4b55cf7b543160fb68c8b6/Hardware/SparkFun_Qwiic_Buzzer.brd",
+          "says": "element name=\"H1\" x=\"22.86\" y=\"22.86\"; the board's left edge is at x=\"0\""
+        },
+        "fromFront": {
+          "value": 22.86,
+          "datasheet": "https://github.com/sparkfun/SparkFun_Qwiic_Buzzer/blob/c6be60f1dea6db2bfb4b55cf7b543160fb68c8b6/Hardware/SparkFun_Qwiic_Buzzer.brd",
+          "says": "element name=\"H1\" x=\"22.86\" y=\"22.86\"; the board's front edge is at y=\"0\""
+        },
+        "across": {
+          "value": 3.302,
+          "datasheet": "https://github.com/sparkfun/SparkFun_Qwiic_Buzzer/blob/c6be60f1dea6db2bfb4b55cf7b543160fb68c8b6/Hardware/SparkFun_Qwiic_Buzzer.brd",
+          "says": "package name=\"STAND-OFF\": hole drill=\"3.302\""
+        }
+      },
+      {
+        "fromLeft": {
+          "value": 2.54,
+          "datasheet": "https://github.com/sparkfun/SparkFun_Qwiic_Buzzer/blob/c6be60f1dea6db2bfb4b55cf7b543160fb68c8b6/Hardware/SparkFun_Qwiic_Buzzer.brd",
+          "says": "element name=\"H2\" x=\"2.54\" y=\"22.86\"; the board's left edge is at x=\"0\""
+        },
+        "fromFront": {
+          "value": 22.86,
+          "datasheet": "https://github.com/sparkfun/SparkFun_Qwiic_Buzzer/blob/c6be60f1dea6db2bfb4b55cf7b543160fb68c8b6/Hardware/SparkFun_Qwiic_Buzzer.brd",
+          "says": "element name=\"H2\" x=\"2.54\" y=\"22.86\"; the board's front edge is at y=\"0\""
+        },
+        "across": {
+          "value": 3.302,
+          "datasheet": "https://github.com/sparkfun/SparkFun_Qwiic_Buzzer/blob/c6be60f1dea6db2bfb4b55cf7b543160fb68c8b6/Hardware/SparkFun_Qwiic_Buzzer.brd",
+          "says": "package name=\"STAND-OFF\": hole drill=\"3.302\""
+        }
+      },
+      {
+        "fromLeft": {
+          "value": 22.86,
+          "datasheet": "https://github.com/sparkfun/SparkFun_Qwiic_Buzzer/blob/c6be60f1dea6db2bfb4b55cf7b543160fb68c8b6/Hardware/SparkFun_Qwiic_Buzzer.brd",
+          "says": "element name=\"H3\" x=\"22.86\" y=\"2.54\"; the board's left edge is at x=\"0\""
+        },
+        "fromFront": {
+          "value": 2.54,
+          "datasheet": "https://github.com/sparkfun/SparkFun_Qwiic_Buzzer/blob/c6be60f1dea6db2bfb4b55cf7b543160fb68c8b6/Hardware/SparkFun_Qwiic_Buzzer.brd",
+          "says": "element name=\"H3\" x=\"22.86\" y=\"2.54\"; the board's front edge is at y=\"0\""
+        },
+        "across": {
+          "value": 3.302,
+          "datasheet": "https://github.com/sparkfun/SparkFun_Qwiic_Buzzer/blob/c6be60f1dea6db2bfb4b55cf7b543160fb68c8b6/Hardware/SparkFun_Qwiic_Buzzer.brd",
+          "says": "package name=\"STAND-OFF\": hole drill=\"3.302\""
+        }
+      },
+      {
+        "fromLeft": {
+          "value": 2.54,
+          "datasheet": "https://github.com/sparkfun/SparkFun_Qwiic_Buzzer/blob/c6be60f1dea6db2bfb4b55cf7b543160fb68c8b6/Hardware/SparkFun_Qwiic_Buzzer.brd",
+          "says": "element name=\"H4\" x=\"2.54\" y=\"2.54\"; the board's left edge is at x=\"0\""
+        },
+        "fromFront": {
+          "value": 2.54,
+          "datasheet": "https://github.com/sparkfun/SparkFun_Qwiic_Buzzer/blob/c6be60f1dea6db2bfb4b55cf7b543160fb68c8b6/Hardware/SparkFun_Qwiic_Buzzer.brd",
+          "says": "element name=\"H4\" x=\"2.54\" y=\"2.54\"; the board's front edge is at y=\"0\""
+        },
+        "across": {
+          "value": 3.302,
+          "datasheet": "https://github.com/sparkfun/SparkFun_Qwiic_Buzzer/blob/c6be60f1dea6db2bfb4b55cf7b543160fb68c8b6/Hardware/SparkFun_Qwiic_Buzzer.brd",
+          "says": "package name=\"STAND-OFF\": hole drill=\"3.302\""
+        }
+      }
+    ],
+    "openings": [
+      {
+        "at": {
+          "side": "top",
+          "fromLeft": {
+            "value": 12.7,
+            "datasheet": "https://github.com/sparkfun/SparkFun_Qwiic_Buzzer/blob/c6be60f1dea6db2bfb4b55cf7b543160fb68c8b6/Hardware/SparkFun_Qwiic_Buzzer.brd",
+            "says": "element name=\"LS1\" x=\"12.7\" y=\"15.24\"; the board's left edge is at x=\"0\""
+          },
+          "fromFront": {
+            "value": 15.24,
+            "datasheet": "https://github.com/sparkfun/SparkFun_Qwiic_Buzzer/blob/c6be60f1dea6db2bfb4b55cf7b543160fb68c8b6/Hardware/SparkFun_Qwiic_Buzzer.brd",
+            "says": "element name=\"LS1\" x=\"12.7\" y=\"15.24\"; the board's front edge is at y=\"0\""
+          }
+        },
+        "across": {
+          "value": 9,
+          "datasheet": "https://github.com/sparkfun/SparkFun_Qwiic_Buzzer/blob/c6be60f1dea6db2bfb4b55cf7b543160fb68c8b6/docs/assets/component_documentation/cbt-09427-smt-tr.pdf",
+          "says": "dimensions Ø9.0 x 2.5 mm"
+        }
+      }
+    ],
+    "sockets": {
+      "Qwiic left": {
+        "side": "left",
+        "fromFront": {
+          "value": 12.7,
+          "datasheet": "https://github.com/sparkfun/SparkFun_Qwiic_Buzzer/blob/c6be60f1dea6db2bfb4b55cf7b543160fb68c8b6/Hardware/SparkFun_Qwiic_Buzzer.brd",
+          "says": "element name=\"J3\" x=\"5.08\" y=\"12.7\"; the board's front edge is at y=\"0\""
+        },
+        "fromBottom": {
+          "value": 3.05,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/4900%20QTPy%20RP2040/4900%20QTPY-RP2040.stl",
+          "says": "Measured in the 3D model: STEMMA QT socket z 1.57 to 4.53",
+          "insteadOf": "SparkFun gives no height for its socket. This is the same JST socket on Adafruit's board."
+        }
+      },
+      "Qwiic right": {
+        "side": "right",
+        "fromFront": {
+          "value": 12.7,
+          "datasheet": "https://github.com/sparkfun/SparkFun_Qwiic_Buzzer/blob/c6be60f1dea6db2bfb4b55cf7b543160fb68c8b6/Hardware/SparkFun_Qwiic_Buzzer.brd",
+          "says": "element name=\"J2\" x=\"20.32\" y=\"12.7\"; the board's front edge is at y=\"0\""
+        },
+        "fromBottom": {
+          "value": 3.05,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/4900%20QTPy%20RP2040/4900%20QTPY-RP2040.stl",
+          "says": "Measured in the 3D model: STEMMA QT socket z 1.57 to 4.53",
+          "insteadOf": "SparkFun gives no height for its socket. This is the same JST socket on Adafruit's board."
+        }
+      }
+    },
+    "loosePins": {}
+  },
+  "pins": [
+    {
+      "names": ["3V3"],
+      "does": "power in",
+      "volts": {
+        "min": {
+          "value": 3.3,
+          "datasheet": "https://github.com/sparkfun/SparkFun_Qwiic_Buzzer/blob/c6be60f1dea6db2bfb4b55cf7b543160fb68c8b6/docs/hardware_overview.md",
+          "says": "The recommended input voltage is 3.3V."
+        },
+        "max": {
+          "value": 3.3,
+          "datasheet": "https://github.com/sparkfun/SparkFun_Qwiic_Buzzer/blob/c6be60f1dea6db2bfb4b55cf7b543160fb68c8b6/docs/hardware_overview.md",
+          "says": "The recommended input voltage is 3.3V."
+        }
+      },
+      "maxAmps": {
+        "value": 0.11,
+        "datasheet": "https://github.com/sparkfun/SparkFun_Qwiic_Buzzer/blob/c6be60f1dea6db2bfb4b55cf7b543160fb68c8b6/docs/assets/component_documentation/cbt-09427-smt-tr.pdf",
+        "says": "current consumption at rated voltage, 2,730 Hz square wave, ½ duty: max 110 mA",
+        "insteadOf": "SparkFun says about 95 mA at full volume. This is the most the buzzer's maker allows, at a slightly higher voltage than this board has, so it covers the small chip too."
+      }
+    },
+    {
+      "names": ["GND"],
+      "does": "ground"
+    },
+    {
+      "names": ["SCL", "SDA"],
+      "does": "signal",
+      "sends": {
+        "min": {
+          "value": 3.3,
+          "datasheet": "https://github.com/sparkfun/SparkFun_Qwiic_Buzzer/blob/c6be60f1dea6db2bfb4b55cf7b543160fb68c8b6/docs/hardware_overview.md",
+          "says": "connected to two 2.2kΩ pull-up resistors",
+          "insteadOf": "The pull-ups hold these pins at 3.3 V."
+        },
+        "max": {
+          "value": 3.3,
+          "datasheet": "https://github.com/sparkfun/SparkFun_Qwiic_Buzzer/blob/c6be60f1dea6db2bfb4b55cf7b543160fb68c8b6/docs/hardware_overview.md",
+          "says": "The logic levels for the Qwiic Buzzer is 3.3V."
+        }
+      },
+      "reads": {
+        "onFrom": {
+          "value": 1.98,
+          "datasheet": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATtiny24A-44A-84A-DataSheet-DS40002269A.pdf#page=179",
+          "says": "Input High-voltage, VCC = 2.4V - 5.5V: 0.6VCC to VCC +0.5",
+          "insteadOf": "SparkFun gives no lowest level. This is the chip's, at 3.3 V."
+        },
+        "max": {
+          "value": 3.8,
+          "datasheet": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATtiny24A-44A-84A-DataSheet-DS40002269A.pdf#page=179",
+          "says": "Input High-voltage, VCC = 2.4V - 5.5V: 0.6VCC to VCC +0.5",
+          "insteadOf": "SparkFun gives no highest level. This is the chip's, at 3.3 V."
+        }
+      }
+    }
+  ],
+  "loosePins": [],
+  "plugs": {
+    "Qwiic left": {
+      "fits": "JST SH 4-pin",
+      "is": "socket",
+      "pins": ["GND", "3V3", "SDA", "SCL"]
+    },
+    "Qwiic right": {
+      "fits": "JST SH 4-pin",
+      "is": "socket",
+      "pins": ["GND", "3V3", "SDA", "SCL"]
+    }
+  }
+}

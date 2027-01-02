@@ -27,5 +27,41 @@
       "datasheet": "https://www.mouser.com/datasheet/2/564/eSH-3480477.pdf",
       "says": "5 (housing drawing, page 2)"
     }
+  },
+  "JST PH 3-pin": {
+    "width": {
+      "value": 7.8,
+      "datasheet": "https://cdn.sparkfun.com/assets/0/e/f/7/2/ePH.pdf",
+      "says": "Housing table, dimension B for PHR-3: 7.8"
+    },
+    "height": {
+      "value": 4.5,
+      "datasheet": "https://cdn.sparkfun.com/assets/0/e/f/7/2/ePH.pdf",
+      "says": "8.0mm in height after mounting and 4.5mm in width"
+    },
+    "length": {
+      "value": 8,
+      "datasheet": "https://cdn.sparkfun.com/assets/0/e/f/7/2/ePH.pdf",
+      "says": "8.0mm in height after mounting and 4.5mm in width",
+      "insteadOf": "The plug's own length is only on a drawing. This is the plug and its socket together, which is longer."
+    }
+  },
+  "JST PH 4-pin": {
+    "width": {
+      "value": 9.8,
+      "datasheet": "https://cdn.sparkfun.com/assets/0/e/f/7/2/ePH.pdf",
+      "says": "Housing table, dimension B for PHR-4: 9.8"
+    },
+    "height": {
+      "value": 4.5,
+      "datasheet": "https://cdn.sparkfun.com/assets/0/e/f/7/2/ePH.pdf",
+      "says": "8.0mm in height after mounting and 4.5mm in width"
+    },
+    "length": {
+      "value": 8,
+      "datasheet": "https://cdn.sparkfun.com/assets/0/e/f/7/2/ePH.pdf",
+      "says": "8.0mm in height after mounting and 4.5mm in width",
+      "insteadOf": "The plug's own length is only on a drawing. This is the plug and its socket together, which is longer."
+    }
   }
 }

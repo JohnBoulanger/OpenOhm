@@ -1,0 +1,181 @@
+{
+  "name": "LED panel, 64 x 32",
+  "maker": "Adafruit",
+  "makerNumber": "5036",
+  "does": "A panel of 2,048 lights that can each be any colour, for scores and moving words.",
+  "picture": {
+    "missing": "Nobody has drawn this part yet."
+  },
+  "shops": {
+    "Adafruit": "https://www.adafruit.com/product/5036",
+    "The Pi Hut": "https://thepihut.com/products/64x32-rgb-led-matrix-2-5mm-pitch"
+  },
+  "millimetres": {
+    "width": {
+      "value": 160,
+      "datasheet": "https://www.adafruit.com/product/5036",
+      "says": "160mm x 80mm x 14.7mm"
+    },
+    "depth": {
+      "value": 80,
+      "datasheet": "https://www.adafruit.com/product/5036",
+      "says": "160mm x 80mm x 14.7mm"
+    },
+    "height": {
+      "value": 17.5,
+      "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5036%20RGB%20Matrix%202.5mm/5036%20RGB%20Matrix.stl",
+      "says": "Measured in the 3D model, which lies lights down: z 0.00 to 17.50, with the sockets on the back"
+    }
+  },
+  "model": [
+    {
+      "from": [0, 0, 14.5],
+      "to": [160, 80, 17.5],
+      "colour": "#17181b"
+    },
+    {
+      "from": [0, 0, 5.5],
+      "to": [160, 80, 14.5],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [6.35, 24.25, 0],
+      "to": [153.65, 55.75, 5.5],
+      "colour": "#2c2e33"
+    }
+  ],
+  "inCase": {
+    "outward": "top",
+    "board": {
+      "bottom": {
+        "value": 5.5,
+        "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5036%20RGB%20Matrix%202.5mm/5036%20RGB%20Matrix.stl",
+        "says": "Measured in the 3D model, which lies lights down: highest point z 17.50, back of the frame z 12.00"
+      },
+      "top": {
+        "value": 17.5,
+        "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5036%20RGB%20Matrix%202.5mm/5036%20RGB%20Matrix.stl",
+        "says": "Measured in the 3D model, which lies lights down: highest point z 17.50, face of the lights z 0.00"
+      }
+    },
+    "screwHoles": [],
+    "openings": [
+      {
+        "at": {
+          "side": "top",
+          "fromLeft": {
+            "value": 80,
+            "datasheet": "https://www.adafruit.com/product/5036",
+            "says": "160mm x 80mm x 14.7mm"
+          },
+          "fromFront": {
+            "value": 40,
+            "datasheet": "https://www.adafruit.com/product/5036",
+            "says": "160mm x 80mm x 14.7mm"
+          }
+        },
+        "width": {
+          "value": null,
+          "missing": "The lights reach every edge, and the case maker can't yet hold a panel like that. It needs screws from behind."
+        },
+        "height": {
+          "value": null,
+          "missing": "The lights reach every edge, and the case maker can't yet hold a panel like that. It needs screws from behind."
+        }
+      }
+    ],
+    "sockets": {
+      "HUB75": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": null,
+          "missing": "Adafruit's page doesn't give where its signal socket sits, and it has no circuit file for this panel."
+        },
+        "fromFront": {
+          "value": null,
+          "missing": "Adafruit's page doesn't give where its signal socket sits, and it has no circuit file for this panel."
+        }
+      },
+      "power": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": null,
+          "missing": "Adafruit's page doesn't give where its power socket sits, and it has no circuit file for this panel."
+        },
+        "fromFront": {
+          "value": null,
+          "missing": "Adafruit's page doesn't give where its power socket sits, and it has no circuit file for this panel."
+        }
+      }
+    },
+    "loosePins": {}
+  },
+  "pins": [
+    {
+      "names": ["5V"],
+      "does": "power in",
+      "volts": {
+        "min": {
+          "value": null,
+          "missing": "Adafruit's page doesn't give the lowest voltage it takes, and it has no circuit file for this panel."
+        },
+        "max": {
+          "value": null,
+          "missing": "Adafruit's page doesn't give the highest voltage it takes, and it has no circuit file for this panel."
+        }
+      },
+      "maxAmps": {
+        "value": 4,
+        "datasheet": "https://www.adafruit.com/product/5036",
+        "says": "~4A (with all LEDs on)"
+      }
+    },
+    {
+      "names": ["GND"],
+      "does": "ground"
+    },
+    {
+      "names": ["R1", "G1", "B1", "R2", "G2", "B2", "E", "A", "B", "C", "D", "CLK", "LAT", "OE"],
+      "does": "signal",
+      "reads": {
+        "onFrom": {
+          "value": null,
+          "missing": "Adafruit's page doesn't give the signal voltage it needs, and it has no circuit file for this panel."
+        },
+        "max": {
+          "value": null,
+          "missing": "Adafruit's page doesn't give the signal voltage it takes, and it has no circuit file for this panel."
+        }
+      }
+    }
+  ],
+  "loosePins": [],
+  "plugs": {
+    "HUB75": {
+      "fits": "HUB75 16-pin",
+      "is": "plug",
+      "pins": [
+        "R1",
+        "G1",
+        "B1",
+        "GND",
+        "R2",
+        "G2",
+        "B2",
+        "E",
+        "A",
+        "B",
+        "C",
+        "D",
+        "CLK",
+        "LAT",
+        "OE"
+      ]
+    },
+    "power": {
+      "fits": "RGB matrix power",
+      "is": "socket",
+      "pins": ["5V", "GND"]
+    }
+  }
+}

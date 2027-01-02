@@ -83,15 +83,19 @@ export const testLibrary = {
   "adafruit-neopixel-ring-16": part(
     "Test ring",
     [
-      powerIn("5V", 0.5),
-      ground,
-      { does: "signal", names: ["DIN"], reads: { onFrom: known(2), max: known(6) } },
+      powerIn("V+", 0.5),
+      { does: "ground", names: ["G"] },
+      { does: "signal", names: ["IN"], reads: { onFrom: known(2), max: known(6) } },
     ],
-    { loosePins: ["5V", "GND", "DIN"] },
+    { loosePins: ["V+", "G", "IN"] },
   ),
-  "jumper-wires": part("Test wires", [{ does: "carries", names: ["wire"], maxAmps: known(1) }], {
-    loosePins: ["wire"],
-  }),
+  "adafruit-silicone-wire-26awg": part(
+    "Test wires",
+    [{ does: "carries", names: ["wire"], maxAmps: known(1) }],
+    {
+      loosePins: ["wire"],
+    },
+  ),
   "raspberry-pi-15w-usb-c-supply": supply("Test supply", 3),
   "usb-c-cable-from-computer": supply("Test computer cable", 0.9),
   "adafruit-stemma-qt-cable": cable("Test cable", small, small),

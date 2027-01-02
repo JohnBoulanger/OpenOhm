@@ -1,0 +1,264 @@
+{
+  "name": "STEMMA speaker",
+  "maker": "Adafruit",
+  "makerNumber": "3885",
+  "does": "A small speaker with its own amplifier.",
+  "picture": {
+    "missing": "Nobody has drawn this part yet."
+  },
+  "shops": {
+    "Adafruit": "https://www.adafruit.com/product/3885",
+    "The Pi Hut": "https://thepihut.com/products/adafruit-stemma-speaker-plug-and-play-audio-amplifier-ada3885"
+  },
+  "millimetres": {
+    "width": {
+      "value": 30.48,
+      "datasheet": "https://github.com/adafruit/Adafruit-STEMMA-Speaker-PCB/blob/2f4a20b1411e8ead3160e6e89889f20311b248a1/Adafruit%20STEMMA%20Speaker.brd",
+      "says": "Board outline (layer 20): x=\"0\" to x=\"30.48\""
+    },
+    "depth": {
+      "value": 36.83,
+      "datasheet": "https://github.com/adafruit/Adafruit-STEMMA-Speaker-PCB/blob/2f4a20b1411e8ead3160e6e89889f20311b248a1/Adafruit%20STEMMA%20Speaker.brd",
+      "says": "Board outline (layer 20): y=\"0\" to y=\"36.83\""
+    },
+    "height": {
+      "value": 7.2,
+      "datasheet": "https://www.adafruit.com/product/3885",
+      "says": "Assembled dimensions: 37mm x 30.5mm x 7.2mm"
+    }
+  },
+  "model": [
+    {
+      "from": [0.0, 0.0, 0.0],
+      "to": [30.48, 36.83, 1.57],
+      "colour": "#1d2530"
+    },
+    {
+      "from": [0.59, 11.59, 1.57],
+      "to": [30.19, 31.49, 4.77],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [0.59, 11.59, 5.27],
+      "to": [30.19, 31.49, 6.17],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [10.29, 0.27, 1.57],
+      "to": [20.19, 8.87, 6.37],
+      "colour": "#f1ead9"
+    },
+    {
+      "from": [0.99, 11.99, 4.77],
+      "to": [29.79, 31.09, 5.27],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [7.79, 13.94, 5.77],
+      "to": [22.99, 29.14, 7.2],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [0.87, 6.36, 1.57],
+      "to": [8.52, 11.56, 4.97],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [6.76, 1.13, 1.57],
+      "to": [9.76, 6.03, 3.07],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [21.19, 1.2, 1.57],
+      "to": [24.79, 5.17, 2.72],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [5.22, 2.43, 1.57],
+      "to": [6.47, 4.43, 2.57],
+      "colour": "#2c2e33"
+    }
+  ],
+  "inCase": {
+    "outward": "top",
+    "board": {
+      "bottom": {
+        "value": 0,
+        "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/3885%20STEMMA%20Speaker/3885%20STEMMA%20Speaker%20rev%20A.stl",
+        "says": "Measured in the 3D model: lowest point and underside of the board z 0.00"
+      },
+      "top": {
+        "value": 1.57,
+        "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/3885%20STEMMA%20Speaker/3885%20STEMMA%20Speaker%20rev%20A.stl",
+        "says": "Measured in the 3D model: top of the board z 1.57"
+      }
+    },
+    "screwHoles": [
+      {
+        "fromLeft": {
+          "value": 2.54,
+          "datasheet": "https://github.com/adafruit/Adafruit-STEMMA-Speaker-PCB/blob/2f4a20b1411e8ead3160e6e89889f20311b248a1/Adafruit%20STEMMA%20Speaker.brd",
+          "says": "element name=\"U$12\" x=\"2.54\" y=\"2.54\"; the board's left edge is at x=\"0\""
+        },
+        "fromFront": {
+          "value": 2.54,
+          "datasheet": "https://github.com/adafruit/Adafruit-STEMMA-Speaker-PCB/blob/2f4a20b1411e8ead3160e6e89889f20311b248a1/Adafruit%20STEMMA%20Speaker.brd",
+          "says": "element name=\"U$12\" x=\"2.54\" y=\"2.54\"; the board's front edge is at y=\"0\""
+        },
+        "across": {
+          "value": 2,
+          "datasheet": "https://github.com/adafruit/Adafruit-STEMMA-Speaker-PCB/blob/2f4a20b1411e8ead3160e6e89889f20311b248a1/Adafruit%20STEMMA%20Speaker.brd",
+          "says": "package name=\"MOUNTINGHOLE_2.0_PLATED\": pad drill=\"2\""
+        }
+      },
+      {
+        "fromLeft": {
+          "value": 27.94,
+          "datasheet": "https://github.com/adafruit/Adafruit-STEMMA-Speaker-PCB/blob/2f4a20b1411e8ead3160e6e89889f20311b248a1/Adafruit%20STEMMA%20Speaker.brd",
+          "says": "element name=\"U$9\" x=\"27.94\" y=\"2.54\"; the board's left edge is at x=\"0\""
+        },
+        "fromFront": {
+          "value": 2.54,
+          "datasheet": "https://github.com/adafruit/Adafruit-STEMMA-Speaker-PCB/blob/2f4a20b1411e8ead3160e6e89889f20311b248a1/Adafruit%20STEMMA%20Speaker.brd",
+          "says": "element name=\"U$9\" x=\"27.94\" y=\"2.54\"; the board's front edge is at y=\"0\""
+        },
+        "across": {
+          "value": 2,
+          "datasheet": "https://github.com/adafruit/Adafruit-STEMMA-Speaker-PCB/blob/2f4a20b1411e8ead3160e6e89889f20311b248a1/Adafruit%20STEMMA%20Speaker.brd",
+          "says": "package name=\"MOUNTINGHOLE_2.0_PLATED\": pad drill=\"2\""
+        }
+      },
+      {
+        "fromLeft": {
+          "value": 2.54,
+          "datasheet": "https://github.com/adafruit/Adafruit-STEMMA-Speaker-PCB/blob/2f4a20b1411e8ead3160e6e89889f20311b248a1/Adafruit%20STEMMA%20Speaker.brd",
+          "says": "element name=\"U$11\" x=\"2.54\" y=\"34.29\"; the board's left edge is at x=\"0\""
+        },
+        "fromFront": {
+          "value": 34.29,
+          "datasheet": "https://github.com/adafruit/Adafruit-STEMMA-Speaker-PCB/blob/2f4a20b1411e8ead3160e6e89889f20311b248a1/Adafruit%20STEMMA%20Speaker.brd",
+          "says": "element name=\"U$11\" x=\"2.54\" y=\"34.29\"; the board's front edge is at y=\"0\""
+        },
+        "across": {
+          "value": 2,
+          "datasheet": "https://github.com/adafruit/Adafruit-STEMMA-Speaker-PCB/blob/2f4a20b1411e8ead3160e6e89889f20311b248a1/Adafruit%20STEMMA%20Speaker.brd",
+          "says": "package name=\"MOUNTINGHOLE_2.0_PLATED\": pad drill=\"2\""
+        }
+      },
+      {
+        "fromLeft": {
+          "value": 27.94,
+          "datasheet": "https://github.com/adafruit/Adafruit-STEMMA-Speaker-PCB/blob/2f4a20b1411e8ead3160e6e89889f20311b248a1/Adafruit%20STEMMA%20Speaker.brd",
+          "says": "element name=\"U$10\" x=\"27.94\" y=\"34.29\"; the board's left edge is at x=\"0\""
+        },
+        "fromFront": {
+          "value": 34.29,
+          "datasheet": "https://github.com/adafruit/Adafruit-STEMMA-Speaker-PCB/blob/2f4a20b1411e8ead3160e6e89889f20311b248a1/Adafruit%20STEMMA%20Speaker.brd",
+          "says": "element name=\"U$10\" x=\"27.94\" y=\"34.29\"; the board's front edge is at y=\"0\""
+        },
+        "across": {
+          "value": 2,
+          "datasheet": "https://github.com/adafruit/Adafruit-STEMMA-Speaker-PCB/blob/2f4a20b1411e8ead3160e6e89889f20311b248a1/Adafruit%20STEMMA%20Speaker.brd",
+          "says": "package name=\"MOUNTINGHOLE_2.0_PLATED\": pad drill=\"2\""
+        }
+      }
+    ],
+    "openings": [
+      {
+        "at": {
+          "side": "top",
+          "fromLeft": {
+            "value": 15.39,
+            "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/3885%20STEMMA%20Speaker/3885%20STEMMA%20Speaker%20rev%20A.stl",
+            "says": "Measured in the 3D model: speaker's cone x 0.99 to 29.79"
+          },
+          "fromFront": {
+            "value": 21.54,
+            "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/3885%20STEMMA%20Speaker/3885%20STEMMA%20Speaker%20rev%20A.stl",
+            "says": "Measured in the 3D model: speaker's cone y 11.99 to 31.09"
+          }
+        },
+        "width": {
+          "value": 28.8,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/3885%20STEMMA%20Speaker/3885%20STEMMA%20Speaker%20rev%20A.stl",
+          "says": "Measured in the 3D model: speaker's cone x 0.99 to 29.79"
+        },
+        "height": {
+          "value": 19.1,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/3885%20STEMMA%20Speaker/3885%20STEMMA%20Speaker%20rev%20A.stl",
+          "says": "Measured in the 3D model: speaker's cone y 11.99 to 31.09"
+        }
+      }
+    ],
+    "sockets": {
+      "STEMMA": {
+        "side": "front",
+        "fromLeft": {
+          "value": 15.24,
+          "datasheet": "https://github.com/adafruit/Adafruit-STEMMA-Speaker-PCB/blob/2f4a20b1411e8ead3160e6e89889f20311b248a1/Adafruit%20STEMMA%20Speaker.brd",
+          "says": "element name=\"SENSE\" x=\"15.24\"; the board's left edge is at x=\"0\""
+        },
+        "fromBottom": {
+          "value": 3.97,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/3885%20STEMMA%20Speaker/3885%20STEMMA%20Speaker%20rev%20A.stl",
+          "says": "Measured in the 3D model: STEMMA socket z 1.57 to 6.37"
+        }
+      }
+    },
+    "loosePins": {}
+  },
+  "pins": [
+    {
+      "names": ["VIN"],
+      "does": "power in",
+      "volts": {
+        "min": {
+          "value": 3.3,
+          "datasheet": "https://learn.adafruit.com/adafruit-stemma-speaker/pinouts",
+          "says": "3-5V DC power",
+          "insteadOf": "Adafruit says 3 V is enough. This is kept at 3.3 V because the sound signal can't be higher than the power, and boards here send up to 3.3 V."
+        },
+        "max": {
+          "value": 5,
+          "datasheet": "https://learn.adafruit.com/adafruit-stemma-speaker/pinouts",
+          "says": "3-5V DC power"
+        }
+      },
+      "maxAmps": {
+        "value": 0.36,
+        "datasheet": "https://shop.robotclass.ru/image/data/datasheets/pam8302.pdf#page=3",
+        "says": "PO at THD+N=10%, VDD=5V, RL=8Ω: 1.50 W; Peak Efficiency 85%",
+        "insteadOf": "Adafruit's page doesn't say. This is the most sound power its amplifier gives this speaker at 5 V, divided by its efficiency and by 5 V, plus the 4 mA it uses itself. The link is a copy of the amplifier maker's datasheet."
+      }
+    },
+    {
+      "names": ["GND"],
+      "does": "ground"
+    },
+    {
+      "names": ["SIG"],
+      "does": "signal",
+      "reads": {
+        "onFrom": {
+          "value": 0,
+          "datasheet": "https://learn.adafruit.com/adafruit-stemma-speaker/pinouts",
+          "says": "0-3V signal input"
+        },
+        "max": {
+          "value": 3.3,
+          "datasheet": "https://www.adafruit.com/product/3885",
+          "says": "can range up to the power pin voltage (3 or 5V peak-to-peak)",
+          "insteadOf": "This is the limit at the lowest voltage the speaker is powered with here."
+        }
+      }
+    }
+  ],
+  "loosePins": [],
+  "plugs": {
+    "STEMMA": {
+      "fits": "JST PH 3-pin",
+      "is": "socket",
+      "pins": ["GND", "VIN", "SIG"]
+    }
+  }
+}

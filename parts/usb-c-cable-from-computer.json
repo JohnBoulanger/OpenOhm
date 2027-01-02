@@ -1,0 +1,70 @@
+{
+  "name": "USB cable to your computer, 1 m",
+  "maker": "Adafruit",
+  "makerNumber": "4474",
+  "does": "Powers the gadget from a computer and lets the computer talk to it.",
+  "picture": {
+    "missing": "Nobody has drawn this part yet."
+  },
+  "shops": {
+    "Adafruit": "https://www.adafruit.com/product/4474",
+    "DigiKey": "https://www.digikey.com/en/products/detail/adafruit-industries-llc/4474/11587355"
+  },
+  "millimetres": {
+    "width": {
+      "value": 1000,
+      "datasheet": "https://www.adafruit.com/product/4474",
+      "says": "Length: 3ft / ~1m"
+    },
+    "depth": {
+      "value": 4.5,
+      "datasheet": "https://www.adafruit.com/product/4474",
+      "says": "Diameter: 4.5mm"
+    },
+    "height": {
+      "value": 4.5,
+      "datasheet": "https://www.adafruit.com/product/4474",
+      "says": "Diameter: 4.5mm"
+    }
+  },
+  "model": [
+    {
+      "from": [0, 0, 0],
+      "to": [1000, 4.5, 4.5],
+      "colour": "#2c2e33",
+      "round": "x"
+    }
+  ],
+  "inCase": "loose",
+  "pins": [
+    {
+      "names": ["5V"],
+      "does": "power out",
+      "volts": {
+        "value": 5,
+        "datasheet": "https://www.usb.org/sites/default/files/D1T1-2%20-%20USB%20Type-C%20System%20Overview.pdf#page=17",
+        "says": "Lowest USB 2.0 5 V 500 mA",
+        "insteadOf": "The power comes from the computer, not the cable. This is the USB standard's figure."
+      },
+      "maxAmps": {
+        "value": 0.5,
+        "datasheet": "https://www.usb.org/sites/default/files/D1T1-2%20-%20USB%20Type-C%20System%20Overview.pdf#page=17",
+        "says": "Lowest USB 2.0 5 V 500 mA",
+        "insteadOf": "The power comes from the computer, not the cable. This is the least the USB standard lets an ordinary port give once the gadget is connected."
+      },
+      "partUses": "nothing"
+    },
+    {
+      "names": ["GND"],
+      "does": "ground"
+    }
+  ],
+  "loosePins": [],
+  "plugs": {
+    "USB-C": {
+      "fits": "USB-C",
+      "is": "plug",
+      "pins": ["5V", "GND"]
+    }
+  }
+}

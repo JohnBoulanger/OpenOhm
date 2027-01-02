@@ -1,0 +1,70 @@
+{
+  "name": "USB-C power supply, 15 W",
+  "maker": "Raspberry Pi",
+  "makerNumber": "SC0218",
+  "does": "Plugs into the wall, like a phone charger. This is the black one for North America.",
+  "picture": {
+    "missing": "Nobody has drawn this part yet."
+  },
+  "shops": {
+    "Adafruit": "https://www.adafruit.com/product/4298",
+    "DigiKey": "https://www.digikey.com/es/products/detail/raspberry-pi/SC0218/10258759"
+  },
+  "millimetres": {
+    "width": {
+      "value": 45,
+      "datasheet": "https://www.digikey.com/es/products/detail/raspberry-pi/SC0218/10258759",
+      "says": "1.77\" L x 1.77\" W x 1.06\" H (45.0mm x 45.0mm x 27.0mm)",
+      "insteadOf": "Raspberry Pi gives the size only on a drawing that couldn't be read. This is DigiKey's figure."
+    },
+    "depth": {
+      "value": 45,
+      "datasheet": "https://www.digikey.com/es/products/detail/raspberry-pi/SC0218/10258759",
+      "says": "1.77\" L x 1.77\" W x 1.06\" H (45.0mm x 45.0mm x 27.0mm)",
+      "insteadOf": "Raspberry Pi gives the size only on a drawing that couldn't be read. This is DigiKey's figure."
+    },
+    "height": {
+      "value": 27,
+      "datasheet": "https://www.digikey.com/es/products/detail/raspberry-pi/SC0218/10258759",
+      "says": "1.77\" L x 1.77\" W x 1.06\" H (45.0mm x 45.0mm x 27.0mm)",
+      "insteadOf": "Raspberry Pi gives the size only on a drawing that couldn't be read. This is DigiKey's figure."
+    }
+  },
+  "model": [
+    {
+      "from": [0, 0, 0],
+      "to": [45, 45, 27],
+      "colour": "#2c2e33"
+    }
+  ],
+  "inCase": "loose",
+  "pins": [
+    {
+      "names": ["5V"],
+      "does": "power out",
+      "volts": {
+        "value": 5.1,
+        "datasheet": "https://pip-assets.raspberrypi.com/categories/501-raspberry-pi-15w-usb-c-power-supply/documents/RP-008244-DS-1-15w-usb-c-power-supply-product-brief.pdf",
+        "says": "Output voltage: +5.1V DC"
+      },
+      "maxAmps": {
+        "value": 3,
+        "datasheet": "https://pip-assets.raspberrypi.com/categories/501-raspberry-pi-15w-usb-c-power-supply/documents/RP-008244-DS-1-15w-usb-c-power-supply-product-brief.pdf",
+        "says": "Nominal load current: 3.0A"
+      },
+      "partUses": "nothing"
+    },
+    {
+      "names": ["GND"],
+      "does": "ground"
+    }
+  ],
+  "loosePins": [],
+  "plugs": {
+    "USB-C": {
+      "fits": "USB-C",
+      "is": "plug",
+      "pins": ["5V", "GND"]
+    }
+  }
+}

@@ -27,14 +27,24 @@
       "says": "UL1571 28AWG(7/0.127TS) WIRE OD:0.8mm"
     }
   },
+  "model": [
+    {
+      "from": [0, 0, 0],
+      "to": [90, 0.8, 0.8],
+      "colour": "#2c2e33",
+      "round": "x"
+    }
+  ],
   "inCase": "loose",
   "pins": [
     {
       "names": ["ground wire", "power wire", "data wire", "clock wire"],
       "does": "carries",
       "maxAmps": {
-        "value": null,
-        "missing": "Adafruit's page doesn't say how much current the wires can carry."
+        "value": 1,
+        "datasheet": "https://www.mouser.com/datasheet/2/564/eSH-3480477.pdf",
+        "says": "Current rating: 1.0 A AC/DC (AWG #28)",
+        "insteadOf": "Adafruit's page doesn't say how much current the wires can carry. This is what the maker of the small plug allows with this thickness of wire."
       }
     }
   ],

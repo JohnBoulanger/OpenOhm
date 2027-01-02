@@ -1,0 +1,293 @@
+{
+  "name": "Rotary encoder QT",
+  "maker": "Adafruit",
+  "makerNumber": "5880",
+  "does": "A shaft that turns forever, clicks when you press it, and has a small light beside it. Put a knob on it.",
+  "picture": {
+    "missing": "Nobody has drawn this part yet."
+  },
+  "shops": {
+    "Adafruit": "https://www.adafruit.com/product/5880",
+    "The Pi Hut": "https://thepihut.com/products/adafruit-i2c-stemma-qt-rotary-encoder-breakout-with-encoder-stemma-qt-qwiic"
+  },
+  "millimetres": {
+    "width": {
+      "value": 25.4,
+      "datasheet": "https://github.com/adafruit/Adafruit-I2C-QT-Rotary-Encoder-PCB/blob/4b82c1319140e0073adc97d5ef1c0a3ff99b5923/Adafruit%20I2C%20QT%20Rotary%20Encoder.brd",
+      "says": "Board outline (layer 20): x=\"0\" to x=\"25.4\""
+    },
+    "depth": {
+      "value": 25.4,
+      "datasheet": "https://github.com/adafruit/Adafruit-I2C-QT-Rotary-Encoder-PCB/blob/4b82c1319140e0073adc97d5ef1c0a3ff99b5923/Adafruit%20I2C%20QT%20Rotary%20Encoder.brd",
+      "says": "Board outline (layer 20): y=\"0\" to y=\"25.4\""
+    },
+    "height": {
+      "value": 25.93,
+      "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5880%20Rotary%20Encoder%20I2C%20STEMMA%20QT/5880%20Rotary%20Encoder%20I2C%20STEMMA%20QT.3mf",
+      "says": "Measured in the 3D model: z -21.40 to 4.53"
+    }
+  },
+  "model": [
+    {
+      "from": [0.0, 0.0, 2.96],
+      "to": [25.4, 25.4, 4.53],
+      "colour": "#1d2530"
+    },
+    {
+      "from": [6.55, 6.55, 4.53],
+      "to": [18.85, 18.85, 11.03],
+      "colour": "#c5c9ce"
+    },
+    {
+      "from": [9.3, 9.3, 11.03],
+      "to": [16.1, 16.1, 18.03],
+      "colour": "#c5c9ce",
+      "round": "z"
+    },
+    {
+      "from": [9.7, 9.7, 18.03],
+      "to": [15.7, 15.7, 25.93],
+      "colour": "#c5c9ce",
+      "round": "z"
+    },
+    {
+      "from": [20.38, 9.7, 0.0],
+      "to": [25.34, 15.7, 2.96],
+      "colour": "#f1ead9"
+    },
+    {
+      "from": [0.06, 9.7, 0.0],
+      "to": [5.01, 15.7, 2.96],
+      "colour": "#f1ead9"
+    },
+    {
+      "from": [11.1, 21.71, 2.02],
+      "to": [14.3, 24.51, 3.8],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [21.36, 5.49, 1.56],
+      "to": [24.36, 8.48, 2.96],
+      "colour": "#2c2e33"
+    },
+    {
+      "from": [1.01, 17.61, 2.46],
+      "to": [4.06, 19.21, 2.96],
+      "colour": "#2c2e33"
+    }
+  ],
+  "inCase": {
+    "outward": "top",
+    "board": {
+      "bottom": {
+        "value": 2.96,
+        "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5880%20Rotary%20Encoder%20I2C%20STEMMA%20QT/5880%20Rotary%20Encoder%20I2C%20STEMMA%20QT.3mf",
+        "says": "Measured in the 3D model, which lies shaft down: highest point z 4.53, underside of the board z 1.57"
+      },
+      "top": {
+        "value": 4.53,
+        "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5880%20Rotary%20Encoder%20I2C%20STEMMA%20QT/5880%20Rotary%20Encoder%20I2C%20STEMMA%20QT.3mf",
+        "says": "Measured in the 3D model, which lies shaft down: highest point z 4.53, shaft side of the board z 0.00"
+      }
+    },
+    "sticksOut": {
+      "value": 14.9,
+      "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5880%20Rotary%20Encoder%20I2C%20STEMMA%20QT/5880%20Rotary%20Encoder%20I2C%20STEMMA%20QT.3mf",
+      "says": "Measured in the 3D model, which lies shaft down: the encoder's body ends at z -6.50, and the end of the shaft is at z -21.40"
+    },
+    "screwHoles": [
+      {
+        "fromLeft": {
+          "value": 22.86,
+          "datasheet": "https://github.com/adafruit/Adafruit-I2C-QT-Rotary-Encoder-PCB/blob/4b82c1319140e0073adc97d5ef1c0a3ff99b5923/Adafruit%20I2C%20QT%20Rotary%20Encoder.brd",
+          "says": "element name=\"U$25\" x=\"2.54\" y=\"22.86\"; the board is x=\"0\" to x=\"25.4\", drawn from behind"
+        },
+        "fromFront": {
+          "value": 22.86,
+          "datasheet": "https://github.com/adafruit/Adafruit-I2C-QT-Rotary-Encoder-PCB/blob/4b82c1319140e0073adc97d5ef1c0a3ff99b5923/Adafruit%20I2C%20QT%20Rotary%20Encoder.brd",
+          "says": "element name=\"U$25\" x=\"2.54\" y=\"22.86\"; the board's front edge is at y=\"0\""
+        },
+        "across": {
+          "value": 2.5,
+          "datasheet": "https://github.com/adafruit/Adafruit-I2C-QT-Rotary-Encoder-PCB/blob/4b82c1319140e0073adc97d5ef1c0a3ff99b5923/Adafruit%20I2C%20QT%20Rotary%20Encoder.brd",
+          "says": "package name=\"MOUNTINGHOLE_2.5_PLATED\": pad drill=\"2.5\""
+        }
+      },
+      {
+        "fromLeft": {
+          "value": 2.54,
+          "datasheet": "https://github.com/adafruit/Adafruit-I2C-QT-Rotary-Encoder-PCB/blob/4b82c1319140e0073adc97d5ef1c0a3ff99b5923/Adafruit%20I2C%20QT%20Rotary%20Encoder.brd",
+          "says": "element name=\"U$27\" x=\"22.86\" y=\"22.86\"; the board is x=\"0\" to x=\"25.4\", drawn from behind"
+        },
+        "fromFront": {
+          "value": 22.86,
+          "datasheet": "https://github.com/adafruit/Adafruit-I2C-QT-Rotary-Encoder-PCB/blob/4b82c1319140e0073adc97d5ef1c0a3ff99b5923/Adafruit%20I2C%20QT%20Rotary%20Encoder.brd",
+          "says": "element name=\"U$27\" x=\"22.86\" y=\"22.86\"; the board's front edge is at y=\"0\""
+        },
+        "across": {
+          "value": 2.5,
+          "datasheet": "https://github.com/adafruit/Adafruit-I2C-QT-Rotary-Encoder-PCB/blob/4b82c1319140e0073adc97d5ef1c0a3ff99b5923/Adafruit%20I2C%20QT%20Rotary%20Encoder.brd",
+          "says": "package name=\"MOUNTINGHOLE_2.5_PLATED\": pad drill=\"2.5\""
+        }
+      },
+      {
+        "fromLeft": {
+          "value": 22.86,
+          "datasheet": "https://github.com/adafruit/Adafruit-I2C-QT-Rotary-Encoder-PCB/blob/4b82c1319140e0073adc97d5ef1c0a3ff99b5923/Adafruit%20I2C%20QT%20Rotary%20Encoder.brd",
+          "says": "element name=\"U$29\" x=\"2.54\" y=\"2.54\"; the board is x=\"0\" to x=\"25.4\", drawn from behind"
+        },
+        "fromFront": {
+          "value": 2.54,
+          "datasheet": "https://github.com/adafruit/Adafruit-I2C-QT-Rotary-Encoder-PCB/blob/4b82c1319140e0073adc97d5ef1c0a3ff99b5923/Adafruit%20I2C%20QT%20Rotary%20Encoder.brd",
+          "says": "element name=\"U$29\" x=\"2.54\" y=\"2.54\"; the board's front edge is at y=\"0\""
+        },
+        "across": {
+          "value": 2.5,
+          "datasheet": "https://github.com/adafruit/Adafruit-I2C-QT-Rotary-Encoder-PCB/blob/4b82c1319140e0073adc97d5ef1c0a3ff99b5923/Adafruit%20I2C%20QT%20Rotary%20Encoder.brd",
+          "says": "package name=\"MOUNTINGHOLE_2.5_PLATED\": pad drill=\"2.5\""
+        }
+      },
+      {
+        "fromLeft": {
+          "value": 2.54,
+          "datasheet": "https://github.com/adafruit/Adafruit-I2C-QT-Rotary-Encoder-PCB/blob/4b82c1319140e0073adc97d5ef1c0a3ff99b5923/Adafruit%20I2C%20QT%20Rotary%20Encoder.brd",
+          "says": "element name=\"U$30\" x=\"22.86\" y=\"2.54\"; the board is x=\"0\" to x=\"25.4\", drawn from behind"
+        },
+        "fromFront": {
+          "value": 2.54,
+          "datasheet": "https://github.com/adafruit/Adafruit-I2C-QT-Rotary-Encoder-PCB/blob/4b82c1319140e0073adc97d5ef1c0a3ff99b5923/Adafruit%20I2C%20QT%20Rotary%20Encoder.brd",
+          "says": "element name=\"U$30\" x=\"22.86\" y=\"2.54\"; the board's front edge is at y=\"0\""
+        },
+        "across": {
+          "value": 2.5,
+          "datasheet": "https://github.com/adafruit/Adafruit-I2C-QT-Rotary-Encoder-PCB/blob/4b82c1319140e0073adc97d5ef1c0a3ff99b5923/Adafruit%20I2C%20QT%20Rotary%20Encoder.brd",
+          "says": "package name=\"MOUNTINGHOLE_2.5_PLATED\": pad drill=\"2.5\""
+        }
+      }
+    ],
+    "openings": [
+      {
+        "at": {
+          "side": "top",
+          "fromLeft": {
+            "value": 12.7,
+            "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5880%20Rotary%20Encoder%20I2C%20STEMMA%20QT/5880%20Rotary%20Encoder%20I2C%20STEMMA%20QT.3mf",
+            "says": "Measured in the 3D model, which lies shaft down: threaded collar x 9.30 to 16.10, and the board is 25.4 wide"
+          },
+          "fromFront": {
+            "value": 12.7,
+            "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5880%20Rotary%20Encoder%20I2C%20STEMMA%20QT/5880%20Rotary%20Encoder%20I2C%20STEMMA%20QT.3mf",
+            "says": "Measured in the 3D model, which lies shaft down: threaded collar y 9.30 to 16.10"
+          }
+        },
+        "across": {
+          "value": 6.8,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5880%20Rotary%20Encoder%20I2C%20STEMMA%20QT/5880%20Rotary%20Encoder%20I2C%20STEMMA%20QT.3mf",
+          "says": "Measured in the 3D model, which lies shaft down: threaded collar x 9.30 to 16.10"
+        }
+      }
+    ],
+    "sockets": {
+      "STEMMA QT left": {
+        "side": "left",
+        "fromFront": {
+          "value": 12.7,
+          "datasheet": "https://github.com/adafruit/Adafruit-I2C-QT-Rotary-Encoder-PCB/blob/4b82c1319140e0073adc97d5ef1c0a3ff99b5923/Adafruit%20I2C%20QT%20Rotary%20Encoder.brd",
+          "says": "element name=\"CONN3\" x=\"22.86\" y=\"12.7\"; the board is drawn from behind"
+        },
+        "fromBottom": {
+          "value": 1.48,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5880%20Rotary%20Encoder%20I2C%20STEMMA%20QT/5880%20Rotary%20Encoder%20I2C%20STEMMA%20QT.3mf",
+          "says": "Measured in the 3D model, which lies shaft down: highest point z 4.53, STEMMA QT socket z 1.57 to 4.53"
+        }
+      },
+      "STEMMA QT right": {
+        "side": "right",
+        "fromFront": {
+          "value": 12.7,
+          "datasheet": "https://github.com/adafruit/Adafruit-I2C-QT-Rotary-Encoder-PCB/blob/4b82c1319140e0073adc97d5ef1c0a3ff99b5923/Adafruit%20I2C%20QT%20Rotary%20Encoder.brd",
+          "says": "element name=\"CONN4\" x=\"2.54\" y=\"12.7\"; the board is drawn from behind"
+        },
+        "fromBottom": {
+          "value": 1.48,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5880%20Rotary%20Encoder%20I2C%20STEMMA%20QT/5880%20Rotary%20Encoder%20I2C%20STEMMA%20QT.3mf",
+          "says": "Measured in the 3D model, which lies shaft down: highest point z 4.53, STEMMA QT socket z 1.57 to 4.53"
+        }
+      }
+    },
+    "loosePins": {}
+  },
+  "pins": [
+    {
+      "names": ["VIN"],
+      "does": "power in",
+      "volts": {
+        "min": {
+          "value": 3,
+          "datasheet": "https://learn.adafruit.com/adafruit-i2c-qt-rotary-encoder/pinouts",
+          "says": "will take 3-5VDC and safely convert it down"
+        },
+        "max": {
+          "value": 3.3,
+          "datasheet": "https://learn.adafruit.com/adafruit-i2c-qt-rotary-encoder/pinouts",
+          "says": "will take 3-5VDC and safely convert it down",
+          "insteadOf": "The part takes more, but its data pins rise to whatever it is powered from, and more than 3.3 V would break a 3.3 V board."
+        }
+      },
+      "maxAmps": {
+        "value": 0.06,
+        "datasheet": "https://learn.adafruit.com/adafruit-neopixel-uberguide/power.md",
+        "says": "Each individual NeoPixel draws up to 60 milliamps at maximum brightness white (red + green + blue).",
+        "insteadOf": "Adafruit's pages don't give the most the board draws. Its one light can take this at the very most, and really takes about half, which leaves room for its small chip."
+      }
+    },
+    {
+      "names": ["GND"],
+      "does": "ground"
+    },
+    {
+      "names": ["SCL", "SDA"],
+      "does": "signal",
+      "sends": {
+        "min": {
+          "value": 3,
+          "datasheet": "https://learn.adafruit.com/adafruit-i2c-qt-rotary-encoder/pinouts",
+          "says": "there's a 10K pullup on this pin",
+          "insteadOf": "The pull-ups hold these pins at the part's own power, and 3 V is the least it takes."
+        },
+        "max": {
+          "value": 3.3,
+          "datasheet": "https://learn.adafruit.com/adafruit-i2c-qt-rotary-encoder/pinouts",
+          "says": "there's a 10K pullup on this pin",
+          "insteadOf": "The pull-ups hold these pins at the part's own power, which is kept to 3.3 V."
+        }
+      },
+      "reads": {
+        "onFrom": {
+          "value": 2.31,
+          "datasheet": "https://www.nxp.com/docs/en/user-guide/UM10204.pdf#page=43",
+          "says": "VIH HIGH-level input voltage 0.7VDD",
+          "insteadOf": "The board's maker doesn't say. This is what the I2C standard asks of every part, at 3.3 V."
+        },
+        "max": {
+          "value": 5,
+          "datasheet": "https://learn.adafruit.com/adafruit-i2c-qt-rotary-encoder/pinouts",
+          "says": "This pin is level shifted so you can use 3-5V logic"
+        }
+      }
+    }
+  ],
+  "loosePins": [],
+  "plugs": {
+    "STEMMA QT left": {
+      "fits": "JST SH 4-pin",
+      "is": "socket",
+      "pins": ["GND", "VIN", "SDA", "SCL"]
+    },
+    "STEMMA QT right": {
+      "fits": "JST SH 4-pin",
+      "is": "socket",
+      "pins": ["GND", "VIN", "SDA", "SCL"]
+    }
+  }
+}

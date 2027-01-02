@@ -14,6 +14,7 @@ import {
   library,
   neoKey,
   pad,
+  padWithKnob,
   plugSizes,
   qtPy,
   ring,
@@ -105,6 +106,16 @@ test("changing a size redraws the case and keeps the parts where they were", asy
   expect(wider.inShell(0, 24, 1.335)).toBe(false);
 });
 
+test("a dial's shaft comes out through the top and its body stays inside", async () => {
+  const { inShell } = await made(padWithKnob);
+  expect(inShell(45, 0, 16.5)).toBe(false);
+  expect(inShell(45 + 3.3, 0, 16.5)).toBe(false);
+  expect(inShell(45 + 4, 0, 16.5)).toBe(true);
+  const boardFace = 15.5 - 6.5;
+  expect(inShell(45 + 10.16 + 1.5, 10.16, boardFace + 0.1)).toBe(true);
+  expect(inShell(45 + 10.16 + 1.5, 10.16, boardFace - 0.1)).toBe(false);
+});
+
 test("the two pieces close without running into each other", async () => {
   const { solids } = await made(pad);
   expect(solids.shell.intersect(solids.lid).volume()).toBeLessThan(0.01);
@@ -193,7 +204,7 @@ test.each<[string, string, Gadget]>([
   const one = placed.find((part) => part.name === name)!;
   const frame = putOnWall(one, innerWall(gadget, placed, one.place.wall));
   const k = await kit();
-  const [middle, tall] = [44.45 / 2, 2.97];
+  const [middle, tall] = [44.45 / 2, 3.17];
   const light = k
     .rod(2, [middle, middle, 0], 0, tall, middle)
     .subtract(k.rod(2, [middle, middle, 0], -1, tall + 1, 15.875));
@@ -230,7 +241,7 @@ test("the case presses where a flat part has no loose pins", async () => {
     inCase: { ...held(ring), loosePins: { ...held(ring).loosePins, G: middle } },
   };
   const gadget = changed((lamp) => (lamp.parts.brain!.place!.right = 30), lamp);
-  const behind = 28 - 2.97 - 1;
+  const behind = 28 - 3.17 - 1;
   const usual = await made(gadget);
   expect([usual.inLid(-22, 0, behind), usual.inLid(0, -22, behind)]).toEqual([true, false]);
   const moved = await made(gadget, { ...library, "adafruit-neopixel-ring-16": pinned });
