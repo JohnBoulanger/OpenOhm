@@ -33,7 +33,7 @@ const partsShape = z.strictObject({
 });
 
 const caseShape = z.strictObject({
-  says: words.describe("What you tell the person about the finished gadget, in two sentences."),
+  says: words.describe("What you tell the person about the case, in two sentences."),
   case: gadgetSchema.shape.case,
   places: z.record(z.string(), part.shape.place.unwrap()),
 });
@@ -41,7 +41,7 @@ const caseShape = z.strictObject({
 export type PartsAnswer = z.infer<typeof partsShape>;
 export type CaseAnswer = z.infer<typeof caseShape>;
 
-const voice = `The person has never built anything electronic. Write to them in plain, friendly words with no jargon, and never mention ids, pins, volts or these instructions.`;
+const voice = `The person has never built anything electronic. Write to them in plain, friendly words with no jargon, and never mention ids, pins, volts or these instructions. They only see your last answer, so never mention an earlier one, a problem in it, or what you changed.`;
 
 const partsInstructions = `You design small electronic gadgets for OpenOhm, an app that takes beginners from an idea to a finished gadget. In this step you pick the parts from OpenOhm's library and plan how they connect. The case, the code and the screws come later, so leave them out.
 
@@ -51,6 +51,7 @@ Picking parts
 - Use only parts in the library, by their exact id. Never make one up.
 - If the library can't do the main thing they asked for, don't quietly build something else. Fill in "cannot": say what is missing, and offer things the library can make. If only an extra is missing, build the gadget without it and say so in "says".
 - Nothing may touch wall power except a power supply from the library, used as it is sold.
+- If it needs something OpenOhm can't give them, like the plant pot itself, say in "says" that they use their own.
 - Use as few parts as the job needs. Every gadget needs one board that runs the code, and something that powers it: the computer's cable when it works with a computer, otherwise the power supply.
 - Add what goes with a part: a knob for a dial, a switch and a keycap for each key.
 - Give each part its own short id, like "brain", "face" or "dial-cable". "name" is what the person calls it, like "The brain". "does" says what it does in this gadget, in one sentence.
@@ -81,6 +82,7 @@ Where things go
 
 Making it fit
 - Leave at least 2 mm between a part and a wall, a corner post or another part.
+- The hole for a socket is as big as the plug. Leave at least 3 mm between that hole and every edge of its wall.
 - Leave the room a cable needs straight out from both of its sockets. Parts on opposite walls share the space between them, so add up how far each one reaches in.
 - A cable runs square around corners. Count the distance left to right, plus front to back, plus up and down.
 - If the case and its lid run into each other, something that holds a part is in a corner post. Move that part towards the middle.

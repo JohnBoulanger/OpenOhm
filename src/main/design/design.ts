@@ -14,13 +14,13 @@ export type Stage =
   | { stage: "checks"; tries: number; says: string; gadget: Gadget };
 
 export type Designed =
-  | { gadget: Gadget; says: string }
+  | { gadget: Gadget; says: string[] }
   | { cannot: string; instead: string[] }
   | { failed: string[] }
   | { stopped: string };
 
 export type DesignEnd =
-  | { id: string; says: string }
+  | { id: string; says: string[] }
   | Exclude<Designed, { gadget: unknown }>
   | { broke: string }
   | { cancelled: true };
@@ -137,14 +137,14 @@ export async function designGadget(request: string, tools: Tools): Promise<Desig
 
   const drawn = await keepTrying(
     (tries) => askForCase(request, whole, library, plugSizes, tries),
-    async (answer, tries): Promise<Judged<{ gadget: Gadget; says: string }>> => {
+    async (answer, tries): Promise<Judged<{ gadget: Gadget; says: string[] }>> => {
       const placed = putInCase(whole, answer, library);
       if ("problems" in placed) return placed;
       tell({ stage: "checks", tries, says, gadget: placed.result });
       const problems = await everyProblem(placed.result);
       return problems.length > 0
         ? { problems }
-        : { result: { gadget: placed.result, says: answer.says } };
+        : { result: { gadget: placed.result, says: [says, answer.says] } };
     },
     tools,
     (tries) => tell({ stage: "case", tries, says, gadget: whole }),

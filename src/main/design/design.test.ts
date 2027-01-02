@@ -46,7 +46,7 @@ test(
     if (!("gadget" in designed)) throw new Error(JSON.stringify(designed));
     expect(stages).toEqual(["parts", "case", "checks"]);
     expect(asked.map(({ question }) => question.includes(request))).toEqual([true, true]);
-    expect(designed.says).toBe(placed.says);
+    expect(designed.says).toEqual([parts.says, placed.says]);
     expect(designed.gadget.parts["sparkfun-screw-m2-5-8mm"]).toMatchObject({ count: 8 });
     expect(await everyCheck(designed.gadget, library, plugSizes)).toEqual([]);
   },

@@ -42,6 +42,7 @@ test("A sentence becomes a gadget, one stage at a time", async ({ page, claude, 
 
   await claude.answers(gives(placed));
   await expect(page.getByText(placed.says)).toBeVisible();
+  await expect(page.getByText(parts.says)).toBeVisible();
   await expect(page.getByRole("list", { name: "Progress" })).toBeHidden();
   await expect(page.getByRole("button", { name: "Focus cube" })).toBeVisible();
   await photo("4-made");

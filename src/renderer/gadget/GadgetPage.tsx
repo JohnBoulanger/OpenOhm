@@ -4,7 +4,7 @@ import { Parts } from "../parts/Parts";
 import { Steps, type Step } from "./Steps";
 import { Bar, PartsList, Workbench } from "./Workbench";
 
-export type Talk = { request: string; says: string };
+export type Talk = { request: string; says: string[] };
 
 type Props = {
   lead: ReactNode;
@@ -59,7 +59,9 @@ export function GadgetPage({ lead, opened, talk, onChange }: Props) {
         talk ? (
           <>
             <p className="oo-you">{talk.request}</p>
-            <p>{talk.says}</p>
+            {talk.says.map((words) => (
+              <p key={words}>{words}</p>
+            ))}
           </>
         ) : (
           <p>{gadget.about}</p>
