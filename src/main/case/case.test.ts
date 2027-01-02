@@ -222,7 +222,7 @@ test.each<[string, (gadget: Gadget) => void, Partial<Record<string, Part>>, stri
     {
       "adafruit-qt-py-esp32-s3": {
         ...qtPy,
-        plugs: { ...qtPy.plugs, "USB-C": { fits: "barrel", pins: ["VBUS", "GND"] } },
+        plugs: { ...qtPy.plugs, "USB-C": { fits: "barrel", is: "socket", pins: ["VBUS", "GND"] } },
       },
     },
     "parts.brain: OpenOhm doesn't know how big a hole a barrel plug needs.",

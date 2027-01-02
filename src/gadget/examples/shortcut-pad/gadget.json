@@ -19,6 +19,11 @@
       "library": "adafruit-stemma-qt-cable",
       "name": "Short cable",
       "does": "Joins the keys to the brain. It only fits one way."
+    },
+    "computer-cable": {
+      "library": "usb-c-cable-from-computer",
+      "name": "Computer cable",
+      "does": "Brings power from your computer and tells it which key you pressed."
     }
   },
   "connections": {
@@ -26,7 +31,8 @@
       "from": "brain.STEMMA QT",
       "to": "keys.STEMMA QT left",
       "cable": "cable"
-    }
+    },
+    "computer-to-brain": { "from": "computer-cable.USB-C", "to": "brain.USB-C" }
   },
   "case": {
     "shape": "box",
@@ -42,6 +48,13 @@
       "worked": "Both ends stay in when you tug the cable gently.",
       "parts": ["brain", "keys", "cable"],
       "connections": ["keys-to-brain"]
+    },
+    {
+      "title": "Plug it into your computer",
+      "do": "Push the computer cable into the brain, then into your computer.",
+      "worked": "The keys light up.",
+      "parts": ["computer-cable"],
+      "connections": ["computer-to-brain"]
     }
   ]
 }

@@ -78,17 +78,21 @@
       "does": "power in",
       "volts": {
         "min": {
-          "value": null,
-          "missing": "Adafruit's pages don't give the lowest USB voltage the board works from."
+          "value": 4.75,
+          "datasheet": "https://xdevs.com/doc/Standards/USB%203.1/usb_31_030215/ECNs/USB%203.1%20ECN%20VBUS%20Max%20Limit.pdf",
+          "says": "The nominal 5 V - 5% +10% source (host or hub) is 4.75 V to 5.50 V.",
+          "insteadOf": "Adafruit's pages don't give the USB voltages the board accepts. These are the lowest and highest the USB standard lets a 5 V source give."
         },
         "max": {
-          "value": null,
-          "missing": "Adafruit's pages don't give the highest USB voltage the board can take."
+          "value": 5.5,
+          "datasheet": "https://xdevs.com/doc/Standards/USB%203.1/usb_31_030215/ECNs/USB%203.1%20ECN%20VBUS%20Max%20Limit.pdf",
+          "says": "The nominal 5 V - 5% +10% source (host or hub) is 4.75 V to 5.50 V.",
+          "insteadOf": "Adafruit's pages don't give the USB voltages the board accepts. These are the lowest and highest the USB standard lets a 5 V source give."
         }
       },
       "maxAmps": {
         "value": null,
-        "missing": "Adafruit's pages give the sleep current, but not the most the board draws."
+        "missing": "Adafruit's pages give the sleep current, but not the most the board draws. Its 3.3 V regulator gives at most 0.6 A, but nobody has checked on the circuit diagram that nothing draws power around it."
       }
     },
     {
@@ -102,6 +106,10 @@
       "maxAmps": {
         "value": null,
         "missing": "Adafruit's page mentions 1A peak and about 500mA next to this pin, but it isn't clear whether that is for power going out of it or into it."
+      },
+      "partUses": {
+        "value": null,
+        "missing": "Adafruit's pages don't say whether the board's own power goes through the same diode as this pin."
       }
     },
     {
@@ -116,6 +124,12 @@
         "value": 0.6,
         "datasheet": "https://learn.adafruit.com/adafruit-qt-py-esp32-s3/pinouts",
         "says": "These pins are the output from the 3.3V regulator, they can supply 600mA peak."
+      },
+      "partUses": {
+        "value": 0.5,
+        "datasheet": "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html",
+        "says": "the output current is no less than 500 mA",
+        "insteadOf": "Adafruit's pages don't say how much of this the board uses. This is what the chip's maker says to set aside for the chip."
       }
     },
     {
@@ -184,10 +198,12 @@
   "plugs": {
     "USB-C": {
       "fits": "USB-C",
+      "is": "socket",
       "pins": ["VBUS", "GND"]
     },
     "STEMMA QT": {
       "fits": "JST SH 4-pin",
+      "is": "socket",
       "pins": ["GND", "3V", "SDA1", "SCL1"]
     }
   }
