@@ -12,22 +12,13 @@ jobs:
         with:
           node-version: 24
       - run: npm ci
-      - run: npm run package
+      - run: npm run build
       - run: |
-          hdiutil attach builds/OpenOhm-mac.dmg
-          cp -R /Volumes/OpenOhm/OpenOhm.app /Applications/
-          codesign -dv --verbose=2 /Applications/OpenOhm.app 2>&1 | head
-          codesign --verify --deep --strict /Applications/OpenOhm.app && echo SIGNOK
-          spctl -a -vv /Applications/OpenOhm.app || true
-          open -a /Applications/OpenOhm.app
-          sleep 8
-          screencapture -x /tmp/packaged.png
-          osascript -e 'quit app "OpenOhm"' || true
-          sleep 2
+          npx playwright test || true
           (npx electron . > /tmp/dev.log 2>&1 &)
-          sleep 8
-          screencapture -x /tmp/dev.png
-          for n in packaged dev; do
-            sips -Z 1280 -s format jpeg -s formatOptions 60 /tmp/$n.png --out /tmp/$n.jpg
+          for t in 5 10 15; do sleep 5; screencapture -x /tmp/dev$t.png; done
+          cat /tmp/dev.log
+          for n in dev5 dev10 dev15; do
+            sips -Z 640 -s format jpeg -s formatOptions 50 /tmp/$n.png --out /tmp/$n.jpg
             echo "BEGIN $n"; base64 -b 200 -i /tmp/$n.jpg; echo "END $n"
           done

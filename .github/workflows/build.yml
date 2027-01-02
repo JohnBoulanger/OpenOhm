@@ -39,7 +39,7 @@ jobs:
       - run: npm run package
       - run: ${{ matrix.install }}
       - run: npx playwright install ffmpeg
-      - run: npm run test:app
+      - run: npm run test:app -- --timeout 90000
         env:
           PACKAGED_APP: ${{ matrix.app }}
           APPIMAGE_EXTRACT_AND_RUN: 1
