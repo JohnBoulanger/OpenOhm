@@ -20,14 +20,14 @@ test("Parts in the drawer come off the total, and a part can be swapped", async 
   await expect(
     page.getByRole("heading", { name: "Ten parts, and you may have some" }),
   ).toBeVisible();
-  await expect(basket).toContainText("10 parts to buy, about$47");
+  await expect(basket).toContainText("10 parts to buy, about$52");
   await expect(cable.getByRole("button", { name: "Swap" })).toBeVisible({ timeout: 20_000 });
   await expect(page.getByRole("button", { name: "Swap" })).toHaveCount(1);
   await photo("1-parts");
 
   await keys.getByRole("button", { name: "I have this" }).click();
   await expect(keys.getByRole("button", { name: "In my drawer" })).toBeVisible();
-  await expect(basket).toContainText("9 parts to buy, about$38");
+  await expect(basket).toContainText("9 parts to buy, about$42");
   await photo("2-one-in-the-drawer");
 
   await cable.getByRole("button", { name: "Swap" }).click();
@@ -36,7 +36,7 @@ test("Parts in the drawer come off the total, and a part can be swapped", async 
   const swapped = page.getByRole("listitem").filter({ hasText: "JST SH cable, 10 cm" });
   await expect(swapped).toBeVisible({ timeout: 20_000 });
   await expect(cable).toHaveCount(0);
-  await expect(basket).toContainText("9 parts to buy, about$40");
+  await expect(basket).toContainText("9 parts to buy, about$45");
   const saved = readFileSync(
     join(computer.folder, "gadgets", "shortcut-pad", "gadget.json"),
     "utf8",

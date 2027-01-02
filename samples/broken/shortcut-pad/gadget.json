@@ -32,9 +32,9 @@
       "count": 4
     },
     "keycaps": {
-      "library": "pimoroni-dsa-keycaps",
+      "library": "adafruit-clear-keycaps",
       "name": "Keycaps",
-      "does": "The part of each key you touch. The pack has sixteen and you need four."
+      "does": "The part of each key you touch. The pack has ten and you need four."
     },
     "dial": {
       "library": "adafruit-rotary-encoder-qt",
