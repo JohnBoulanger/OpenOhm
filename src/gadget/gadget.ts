@@ -47,6 +47,7 @@ const part = z.strictObject({
   library: id,
   name: words,
   does: words,
+  count: z.int().positive().optional(),
   place: place.optional(),
   shows: insideFolder("pictures", "smile.png").optional(),
 });
@@ -173,8 +174,20 @@ function mismatches(gadget: Gadget, files: Record<string, string>) {
       problems.push(`${where}: The file "${file}" isn't in this gadget's folder.`);
   };
 
-  for (const [name, { shows }] of Object.entries(gadget.parts))
+  const joined = new Set(
+    connections.flatMap(([, { from, to, cable }]) => [
+      from.slice(0, from.indexOf(".")),
+      to.slice(0, to.indexOf(".")),
+      cable,
+    ]),
+  );
+  for (const [name, { shows, count, place }] of Object.entries(gadget.parts)) {
     if (shows) needFile(`parts.${name}.shows`, shows);
+    if (count && count > 1 && (place || joined.has(name)))
+      problems.push(
+        `parts.${name}.count: Each part that is wired up or sits on a wall needs its own entry. Only loose things like screws can share one.`,
+      );
+  }
 
   for (const [name, { from, to, cable }] of connections) {
     needPart(`connections.${name}.from`, from.slice(0, from.indexOf(".")));

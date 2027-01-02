@@ -203,6 +203,29 @@ test.each<[string, (gadget: Gadget) => void, Partial<Record<string, Part>>, Plug
   expect(fit(changed(change), made, parts, plugs).unmeasured).toContain(reason);
 });
 
+const keysToBrainOutside = (socket: string) =>
+  changed((gadget) => {
+    delete gadget.parts.brain!.place;
+    delete gadget.connections["keys-to-dial"];
+    gadget.connections["keys-to-brain"]!.to = `keys.${socket}`;
+  }, padWithKnob);
+
+test("a cable leaves through its own hole, unless a part is in the way", async () => {
+  const outside = keysToBrainOutside("STEMMA QT left");
+  const { problems, unmeasured } = await checkCase(
+    outside,
+    library,
+    plugSizes,
+    await draw(outside),
+  );
+  expect([...problems, ...unmeasured]).toEqual([]);
+
+  const blocked = keysToBrainOutside("STEMMA QT right");
+  expect(fit(blocked, await draw(blocked)).unmeasured).toEqual([
+    'connections.keys-to-brain: OpenOhm can\'t tell how the cable gets from "brain.STEMMA QT" to "keys.STEMMA QT right" through the case.',
+  ]);
+});
+
 test("finds a push-on wire that the board's rails are in the way of", async () => {
   const pushOn = { ...library["adafruit-silicone-wire-26awg"]!, wireEnds: "test" };
   const plugs = {

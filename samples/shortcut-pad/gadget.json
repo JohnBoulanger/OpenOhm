@@ -1,0 +1,207 @@
+{
+  "format": 1,
+  "name": "Shortcut pad",
+  "about": "Four keys and a dial that mute calls, play music and change the volume.",
+  "parts": {
+    "brain": {
+      "library": "adafruit-qt-py-rp2040",
+      "name": "The brain",
+      "does": "Tells your computer which key you pressed.",
+      "place": {
+        "wall": "back",
+        "right": 0,
+        "up": 0,
+        "turn": 0
+      }
+    },
+    "keys": {
+      "library": "adafruit-neokey-1x4",
+      "name": "The key board",
+      "does": "Holds the four keys and lights them up.",
+      "place": {
+        "wall": "top",
+        "right": -22,
+        "up": 0,
+        "turn": 0
+      }
+    },
+    "switches": {
+      "library": "cherry-mx2a-red",
+      "name": "Key switches",
+      "does": "The part of each key that clicks down.",
+      "count": 4
+    },
+    "keycaps": {
+      "library": "pimoroni-dsa-keycaps",
+      "name": "Keycaps",
+      "does": "The part of each key you touch. The pack has sixteen and you need four."
+    },
+    "dial": {
+      "library": "adafruit-rotary-encoder-qt",
+      "name": "The dial",
+      "does": "Turns the volume up and down. Press it to mute the sound.",
+      "place": {
+        "wall": "top",
+        "right": 45,
+        "up": 0,
+        "turn": 0
+      }
+    },
+    "knob": {
+      "library": "adafruit-knob-20mm",
+      "name": "The knob",
+      "does": "Goes on the dial, so it is easy to turn."
+    },
+    "keys-cable": {
+      "library": "adafruit-stemma-qt-cable",
+      "name": "First short cable",
+      "does": "Joins the brain to the keys. It only fits one way."
+    },
+    "dial-cable": {
+      "library": "adafruit-stemma-qt-cable",
+      "name": "Second short cable",
+      "does": "Joins the keys to the dial."
+    },
+    "computer-cable": {
+      "library": "usb-c-cable-from-computer",
+      "name": "Computer cable",
+      "does": "Brings power from your computer and tells it which key you pressed."
+    },
+    "short-screws": {
+      "library": "keystone-screw-m2-5-4mm",
+      "name": "Short screws",
+      "does": "Hold the key board in place.",
+      "count": 4
+    },
+    "long-screws": {
+      "library": "sparkfun-screw-m2-5-8mm",
+      "name": "Long screws",
+      "does": "Four hold the dial and four close the case.",
+      "count": 8
+    }
+  },
+  "connections": {
+    "brain-to-keys": {
+      "from": "brain.STEMMA QT",
+      "to": "keys.STEMMA QT left",
+      "cable": "keys-cable"
+    },
+    "keys-to-dial": {
+      "from": "keys.STEMMA QT right",
+      "to": "dial.STEMMA QT left",
+      "cable": "dial-cable"
+    },
+    "computer-to-brain": {
+      "from": "computer-cable.USB-C",
+      "to": "brain.USB-C"
+    }
+  },
+  "case": {
+    "shape": "box",
+    "colour": "sky",
+    "millimetres": {
+      "width": 150,
+      "depth": 50,
+      "height": 35
+    }
+  },
+  "settings": {
+    "calls-in": {
+      "kind": "choice",
+      "name": "My calls are in",
+      "value": "Zoom",
+      "choices": ["Zoom", "Google Meet"]
+    },
+    "computer": {
+      "kind": "choice",
+      "name": "My computer",
+      "value": "Windows",
+      "choices": ["Windows", "Mac"]
+    },
+    "brightness": {
+      "kind": "slider",
+      "name": "Key brightness",
+      "value": 30,
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    }
+  },
+  "code": [
+    {
+      "title": "Knows the shortcuts",
+      "says": "Zoom and Google Meet each have their own keys for mute and camera.",
+      "file": "code/code.py",
+      "lines": [14, 19]
+    },
+    {
+      "title": "Lights the keys",
+      "says": "Each key gets its own colour.",
+      "file": "code/code.py",
+      "lines": [52, 54]
+    },
+    {
+      "title": "Presses them for you",
+      "says": "Mute, camera, play and next song. Your call has to be the window in front.",
+      "file": "code/code.py",
+      "lines": [38, 46]
+    },
+    {
+      "title": "Listens to the dial",
+      "says": "Turn it for the volume, press it to mute the sound.",
+      "file": "code/code.py",
+      "lines": [64, 72]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Click in the switches",
+      "do": "Push the four switches into the square holes in the top of the case, from the outside. Turn each one so its two metal legs are on the same side.",
+      "worked": "All four sit flat and stay in when you turn the case over.",
+      "parts": ["switches"],
+      "connections": []
+    },
+    {
+      "title": "Screw in the key board",
+      "do": "From inside the case, push the key board onto the legs of the switches. Then hold it in place with the four short screws.",
+      "worked": "Each switch clicks down and springs back.",
+      "parts": ["keys", "short-screws"],
+      "connections": []
+    },
+    {
+      "title": "Screw in the dial",
+      "do": "Push the dial’s shaft out through the round hole from inside. Hold its board in place with four of the long screws.",
+      "worked": "The shaft turns and clicks when you press it.",
+      "parts": ["dial", "long-screws"],
+      "connections": []
+    },
+    {
+      "title": "Join the boards",
+      "do": "Use one short cable to join the brain to the key board, in the socket furthest from the dial. Use the other to join the key board’s second socket to the dial, in the socket nearest the keys.",
+      "worked": "Both ends stay in when you tug the cable gently.",
+      "parts": ["brain", "keys", "dial", "keys-cable", "dial-cable"],
+      "connections": ["brain-to-keys", "keys-to-dial"]
+    },
+    {
+      "title": "Close the case",
+      "do": "Rest the brain on the rails on the bottom piece, with its USB-C socket facing the hole in the back. Put the bottom on and hold it with the other four long screws.",
+      "worked": "You can see the brain’s USB-C socket through the hole.",
+      "parts": ["brain", "long-screws"],
+      "connections": []
+    },
+    {
+      "title": "Put the tops on",
+      "do": "Push a keycap onto each switch. Slide the knob onto the shaft and tighten its tiny screw.",
+      "worked": "The knob turns without slipping.",
+      "parts": ["keycaps", "knob"],
+      "connections": []
+    },
+    {
+      "title": "Plug it into your computer",
+      "do": "Push the computer cable into the back of the pad, then into your computer.",
+      "worked": "The four keys light up, each in its own colour.",
+      "parts": ["computer-cable"],
+      "connections": ["computer-to-brain"]
+    }
+  ]
+}

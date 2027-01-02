@@ -44,3 +44,5 @@ A wire that goes on loose pins says what is on its ends in `wireEnds`: a name fr
 ## Where a gadget puts a part
 
 In `gadget.json`, `right` and `up` go from the middle of the wall to the middle of the part, seen from outside the case. `turn` is clockwise. On the top and bottom, `up` is towards the back.
+
+`count` is how many to get of a loose thing, like a screw or a key switch. A part that is wired up or sits on a wall has its own entry instead.

@@ -17,6 +17,7 @@ import {
   putOnWall,
   sizeOf,
   standsOnEdge,
+  wayOut,
   type Frame,
   type Placed,
   type Vec,
@@ -109,11 +110,11 @@ function checkNeighbours(rooms: Room[]) {
 }
 
 function outOf({ one, frame }: Room, spot: Spot, { width, height }: Plug, by: number, k: Kit) {
-  const { out } = facing[spot.side];
-  const axis = axisOf(out);
-  const face = out[axis]! > 0 ? sizeOf(one.part)[axis]! : 0;
-  return k.place(k.inFrontOf(spot, mm(width), mm(height), face, face + out[axis]! * by), frame);
+  const { start, sign } = wayOut(one.part, spot);
+  return k.place(k.inFrontOf(spot, mm(width), mm(height), start, start + sign * by), frame);
 }
+
+const pastTheCase = (gadget: Gadget) => 2 * Math.hypot(...caseSize(gadget));
 
 function checkPlugHoles(room: Room, gadget: Gadget, plastic: Box[], plugs: PlugSizes, k: Kit) {
   const { name, part, held } = room.one;
@@ -128,7 +129,7 @@ function checkPlugHoles(room: Room, gadget: Gadget, plastic: Box[], plugs: PlugS
     found.unmeasured.push(...missing.map((reason) => `parts.${name}: ${reason}`));
     if (!size || missing.length > 0) continue;
 
-    const plug = outOf(room, spot, size, 2 * Math.hypot(...caseSize(gadget)), k);
+    const plug = outOf(room, spot, size, pastTheCase(gadget), k);
     const gap = Math.min(...plastic.map(({ shape }) => plug.minGap(shape, searchFor)));
     if (gap < plugPlay - tiny)
       found.problems.push(
@@ -136,6 +137,25 @@ function checkPlugHoles(room: Room, gadget: Gadget, plastic: Box[], plugs: PlugS
       );
   }
   return found;
+}
+
+function leavesStraight(
+  room: Room,
+  socket: string,
+  rooms: Room[],
+  gadget: Gadget,
+  plastic: Box[],
+  plugs: PlugSizes,
+  k: Kit,
+) {
+  const { part, held } = room.one;
+  const [spot, size] = [held.sockets[socket], plugs[part.plugs[socket]?.fits ?? ""]];
+  if (!spot || !size || missingIn(size, "").length > 0) return false;
+  const plug = outOf(room, spot, size, pastTheCase(gadget), k);
+  return (
+    plastic.every(({ shape }) => plug.minGap(shape, searchFor) >= plugPlay - tiny) &&
+    rooms.every((other) => other === room || plug.intersect(other.whole).isEmpty())
+  );
 }
 
 function checkCables(
@@ -161,7 +181,8 @@ function checkCables(
       room && spot?.side !== room.one.held.outward ? [{ end, pin, room, spot }] : [],
     );
     if (inside.length === 0) continue;
-    if (inside.length === 1)
+    const [only, second] = inside;
+    if (only && !second && !leavesStraight(only.room, only.pin, rooms, gadget, plastic, plugs, k))
       unsure(`OpenOhm can't tell how the cable gets from "${from}" to "${to}" through the case.`);
 
     const wire = library[gadget.parts[cable ?? ""]?.library ?? ""];

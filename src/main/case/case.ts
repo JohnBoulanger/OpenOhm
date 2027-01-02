@@ -1,6 +1,6 @@
 import type { CrossSection, Manifold } from "manifold-3d";
 import type { Gadget } from "../../gadget/gadget";
-import type { Part, PlugSizes, Spot } from "../../gadget/part";
+import type { Part, PlugSizes } from "../../gadget/part";
 import {
   axisOf,
   caseSize,
@@ -21,6 +21,7 @@ import {
   standsOnEdge,
   wallBehind,
   wallThickness,
+  wayOut,
   type Placed,
   type Side,
   type Vec,
@@ -76,36 +77,35 @@ function slopeTop(hole: Manifold, printsUp: Vec, out: number, k: Kit) {
 }
 
 function drawOpenings(
-  { part, held }: Placed,
+  { part, held, plugHoles }: Placed,
   from: number,
-  to: number,
+  far: number,
   printsUp: Vec,
   plugs: PlugSizes,
   k: Kit,
 ) {
-  const out = axisOf(facing[held.outward].out);
-  const cut = (spot: Spot, width: number, height: number) =>
-    k.inFrontOf(spot, width, height, from, to);
+  const { axis: out, sign } = wayOut(part, { side: held.outward });
+  const to = sign * far;
 
   const openings = held.openings.map((opening) => {
     if (!("across" in opening))
-      return cut(opening.at, mm(opening.width) + play, mm(opening.height) + play);
+      return k.inFrontOf(opening.at, mm(opening.width) + play, mm(opening.height) + play, from, to);
     const at: Vec = [0, 0, 0];
     for (const one of readSpot(opening.at)) at[one.axis] = one.at;
     return k.rod(out, at, from, to, mm(opening.across) / 2 + play);
   });
-  const sockets = Object.entries(held.sockets).flatMap(([name, spot]) => {
+  const sockets = plugHoles.flatMap(([name, spot]) => {
     const size = plugs[part.plugs[name]?.fits ?? ""];
-    return spot.side === held.outward && size
-      ? [
-          slopeTop(
-            cut(spot, mm(size.width) + 2 * plugPlay, mm(size.height) + 2 * plugPlay),
-            printsUp,
-            out,
-            k,
-          ),
-        ]
-      : [];
+    if (!size) return [];
+    const { start, axis, sign } = wayOut(part, spot);
+    const hole = k.inFrontOf(
+      spot,
+      mm(size.width) + 2 * plugPlay,
+      mm(size.height) + 2 * plugPlay,
+      spot.side === held.outward ? from : start,
+      sign * far,
+    );
+    return [slopeTop(hole, printsUp, axis, k)];
   });
   return [...openings, ...sockets];
 }
@@ -220,7 +220,7 @@ function drawFlat(
       ...screws.map(({ at, across }) =>
         k.rod(2, at, board - out, wall + out * (behind - skin), holeFor(across)),
       ),
-      ...drawOpenings(one, board, out * far, printsUp, plugs, k),
+      ...drawOpenings(one, board, far, printsUp, plugs, k),
     ],
   };
 }
@@ -284,7 +284,7 @@ function drawOnEdge(
   return {
     pockets: [],
     holders: [],
-    cuts: drawOpenings(one, nearWall, sign * far, printsUp, plugs, k),
+    cuts: drawOpenings(one, nearWall, far, printsUp, plugs, k),
     fromOtherHalf: held.screwHoles.length > 0 ? posts() : edges(),
   };
 }

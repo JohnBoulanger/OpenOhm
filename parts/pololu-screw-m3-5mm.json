@@ -1,0 +1,34 @@
+{
+  "name": "M3 screws, 5 mm, pack of 25",
+  "maker": "Pololu",
+  "makerNumber": "1075",
+  "does": "Holds a board with bigger holes, like the beeper.",
+  "picture": {
+    "missing": "Nobody has drawn this part yet."
+  },
+  "shops": {
+    "Pololu": "https://www.pololu.com/product/1075",
+    "Core Electronics": "https://core-electronics.com.au/machine-screw-m3-5mm-length-phillips-25-pack.html"
+  },
+  "millimetres": {
+    "width": {
+      "value": null,
+      "missing": "Pololu's page gives the thread and the length, 5 mm, but not the size of the head."
+    },
+    "depth": {
+      "value": null,
+      "missing": "Pololu's page gives the thread and the length, 5 mm, but not the size of the head."
+    },
+    "height": {
+      "value": null,
+      "missing": "Pololu's page gives the thread and the length, 5 mm, but not the size of the head."
+    }
+  },
+  "model": {
+    "missing": "Pololu's page gives the thread and the length, 5 mm, but not the size of the head."
+  },
+  "inCase": "loose",
+  "pins": [],
+  "loosePins": [],
+  "plugs": {}
+}
