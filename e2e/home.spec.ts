@@ -1,4 +1,4 @@
-import { expect, test } from "./app";
+import { expect, setSize, test } from "./app";
 
 test("Home opens, takes an idea and fills the window", async ({ page, photo }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("What should we build?");
@@ -28,11 +28,14 @@ test("Home with the lights off", async ({ page, photo }) => {
 });
 
 test("Home in the smallest window", async ({ app, page, photo }) => {
-  const smallest = await app.evaluate(({ BrowserWindow }) =>
-    BrowserWindow.getAllWindows()[0]?.getMinimumSize(),
-  );
-  expect(smallest).toEqual([1100, 760]);
-  await page.setViewportSize({ width: 1100, height: 760 });
+  const shrink = () =>
+    app.evaluate(({ BrowserWindow }) => {
+      const window = BrowserWindow.getAllWindows()[0];
+      window?.setContentSize(1, 1);
+      return window?.getContentSize();
+    });
+  await expect.poll(shrink).toEqual([expect.closeTo(1100, -1), expect.closeTo(760, -1)]);
+  await setSize(page, 1100, 760);
   await page.reload();
   await expect(page.getByRole("button", { name: "Show the sidebar" })).toBeVisible();
   await photo("5-home-smallest-window");

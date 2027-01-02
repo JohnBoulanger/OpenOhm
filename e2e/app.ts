@@ -13,6 +13,16 @@ type Fixtures = {
   photo: (name: string) => Promise<void>;
 };
 
+export async function setSize(page: Page, width: number, height: number) {
+  const session = await page.context().newCDPSession(page);
+  await session.send("Emulation.setDeviceMetricsOverride", {
+    width,
+    height,
+    deviceScaleFactor: 0,
+    mobile: false,
+  });
+}
+
 export const test = base.extend<Fixtures>({
   app: async ({}, use, testInfo) => {
     const order = String(testInfo.line).padStart(4, "0");
@@ -39,7 +49,7 @@ export const test = base.extend<Fixtures>({
       Math.random = () => 0;
     });
     await page.waitForLoadState();
-    await page.setViewportSize({ width: 1440, height: 900 });
+    await setSize(page, 1440, 900);
     await page.reload();
     await use(page);
     expect(problems).toEqual([]);
