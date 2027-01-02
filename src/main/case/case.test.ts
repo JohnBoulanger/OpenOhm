@@ -1,39 +1,15 @@
 import { strFromU8, unzipSync } from "fflate";
 import load from "manifold-3d";
 import { expect, test } from "vitest";
-import cable from "../../../parts/adafruit-stemma-qt-cable.json";
-import keys from "../../../parts/adafruit-neokey-1x4.json";
-import board from "../../../parts/adafruit-qt-py-esp32-s3.json";
-import sizes from "../../../parts/plugs/sizes.json";
-import padFile from "../../gadget/examples/shortcut-pad/gadget.json";
-import { openGadget, type Gadget } from "../../gadget/gadget";
-import { partSchema, plugSizesSchema, type Part } from "../../gadget/part";
-import { makeCase, type Piece } from "./case";
+import type { Gadget } from "../../gadget/gadget";
+import type { Part } from "../../gadget/part";
+import { makeCase } from "./case";
 import { printFile } from "./print";
+import type { Piece } from "./shapes";
+import { changed, fact, library, neoKey, pad, plugSizes, qtPy, turnToFront } from "./testPad";
 
 const shapes = await load();
 shapes.setup();
-
-const plugSizes = plugSizesSchema.parse(sizes);
-const qtPy = partSchema.parse(board);
-const neoKey = partSchema.parse(keys);
-const library = {
-  "adafruit-qt-py-esp32-s3": qtPy,
-  "adafruit-neokey-1x4": neoKey,
-  "adafruit-stemma-qt-cable": partSchema.parse(cable),
-};
-
-const opened = openGadget({ "gadget.json": JSON.stringify(padFile) });
-if ("problems" in opened) throw new Error(opened.problems.join("\n"));
-const pad = opened.gadget;
-
-function changed(change: (gadget: Gadget) => void) {
-  const gadget = structuredClone(pad);
-  change(gadget);
-  return gadget;
-}
-
-const fact = (value: number) => ({ value, datasheet: "https://example.com", says: "a test" });
 
 const held = (part: Part) => {
   if (part.inCase === "loose") throw new Error(`The ${part.name} is loose.`);
@@ -149,20 +125,14 @@ test("a round case gets a flat inside where a part meets its side", async () => 
 });
 
 test("a case with its biggest part on the front opens at the back", async () => {
-  const sign = changed((gadget) => {
-    gadget.case = {
-      shape: "box",
-      colour: "white",
-      millimetres: { width: 120, depth: 50, height: 60 },
-    };
-    gadget.parts.keys!.place!.wall = "front";
-    gadget.parts.brain!.place = { wall: "left", right: 0, up: 0, turn: 90 };
-  });
+  const sign = changed(turnToFront);
   const { opens, inShell, inLid } = await made(sign);
   expect(opens).toBe("back");
   expect(inShell(9.525, -24, 0)).toBe(false);
   expect(inShell(-59, -4.5, 0)).toBe(false);
-  expect(inShell(-59, 3, 0)).toBe(true);
+  expect(inShell(-59, 5, 0)).toBe(true);
+  expect(inShell(-59, 3, 0)).toBe(false);
+  for (const z of [-6.4, 6.4]) expect(inShell(-59, 3, z)).toBe(true);
   expect(inShell(-59, 0, 8)).toBe(true);
   expect(inLid(-45, 15, 8.5) || inLid(-45, 15, -8.5)).toBe(true);
 });

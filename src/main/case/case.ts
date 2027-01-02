@@ -1,7 +1,6 @@
-import load, { type CrossSection, type Manifold } from "manifold-3d";
+import type { CrossSection, Manifold } from "manifold-3d";
 import type { Gadget } from "../../gadget/gadget";
-import { missingIn } from "../../gadget/library";
-import type { Part, PlugSizes } from "../../gadget/part";
+import type { Part, PlugSizes, Spot } from "../../gadget/part";
 import {
   axisOf,
   caseSize,
@@ -10,7 +9,10 @@ import {
   innerWall,
   mm,
   opensAt,
+  placedParts,
   play,
+  plugPlay,
+  postFor,
   putOnWall,
   readSpot,
   reasonsNot,
@@ -22,49 +24,25 @@ import {
   type Side,
   type Vec,
 } from "./place";
+import { kit, smooth, type Kit, type Piece } from "./shapes";
 
-export type Piece = { points: Float32Array; triangles: Uint32Array };
 export type Case = { opens: Side; shell: Piece; lid: Piece };
 
 const smallest = 20;
 const corner = 4;
 const skin = 0.8;
-const plugPlay = 0.5;
 const lip = { thick: 1.5, tall: 3 };
-const grip = { edge: 1, thick: 2, stop: 3 };
-const smooth = { minAngle: 4, minEdgeLength: 0.3 };
+// A flat top wider than 10 mm sags while it prints: https://ultimaker.com/learn/design-for-fff-3d-printing-maximize-your-success/
+const flatTop = 9;
+export const grip = { edge: 0.7, thick: 2, stop: 3 };
 
 // The head is at most 5 mm across and 2.12 mm tall: https://cdn.sparkfun.com/assets/8/c/f/c/d/metric-screws-machine-pan_PRT-28764.pdf
 const closing = { across: 2.5, head: 5.6, headDeep: 2.2, pad: 2, deep: 9, fromEdge: 5, post: 3.5 };
 
-// A plastic screw wants a hole 0.8 times its size and a post twice its size: https://www.bossard.com/es-es/-/media/bossard-group/website/documents/brochures/brochures-es/delta-pt-en.pdf
+// A plastic screw wants a hole 0.8 times its size: https://www.bossard.com/es-es/-/media/bossard-group/website/documents/brochures/brochures-es/delta-pt-en.pdf
 const holeFor = (screw: number) => 0.4 * screw;
-const postFor = (screw: number) => screw;
 
-type Frame = ReturnType<typeof putOnWall>;
 type Drawn = Record<"pockets" | "holders" | "cuts" | "lidHolders", Manifold[]>;
-
-const kit = async () => {
-  const shapes = await load();
-  shapes.setup();
-  const { Manifold, CrossSection } = shapes;
-  const box = (a: Vec, b: Vec) => {
-    const low = a.map((n, axis) => Math.min(n, b[axis] ?? n)) as Vec;
-    const size = a.map((n, axis) => Math.abs(n - (b[axis] ?? n))) as Vec;
-    return Manifold.cube(size).translate(low);
-  };
-  const rod = (axis: number, at: Vec, from: number, to: number, radius: number) => {
-    const upright = Manifold.cylinder(Math.abs(to - from), radius, radius, smooth);
-    const lying = axis === 2 ? upright : upright.rotate(axis === 0 ? [90, 0, 90] : [-90, 0, 0]);
-    const start: Vec = [...at];
-    start[axis] = Math.min(from, to);
-    return lying.translate(start);
-  };
-  const place = (shape: Manifold, { x, y, z, move }: Frame) =>
-    shape.transform([...x, 0, ...y, 0, ...z, 0, ...move, 1]);
-  return { Manifold, CrossSection, box, rod, place };
-};
-type Kit = Awaited<ReturnType<typeof kit>>;
 
 const withAxis = (at: Vec, changes: Record<number, number>) =>
   at.map((n, axis) => changes[axis] ?? n) as Vec;
@@ -75,18 +53,33 @@ const holesIn = ({ held }: Placed) =>
     across: mm(hole.across),
   }));
 
-function drawOpenings({ part, held }: Placed, from: number, to: number, plugs: PlugSizes, k: Kit) {
+function slopeTop(hole: Manifold, printsUp: Vec, out: number, k: Kit) {
+  const { min, max } = hole.boundingBox();
+  const up = axisOf(printsUp);
+  const across = 3 - up - out;
+  const slope = (max[across]! - min[across]! - flatTop) / 2;
+  if (up === out || slope <= 0) return hole;
+  const top = printsUp[up]! > 0 ? max[up]! + slope : min[up]! - slope;
+  return k.Manifold.hull([
+    hole,
+    k.box(
+      withAxis(min, { [up]: (min[up]! + max[up]!) / 2, [across]: min[across]! + slope }),
+      withAxis(max, { [up]: top, [across]: max[across]! - slope }),
+    ),
+  ]);
+}
+
+function drawOpenings(
+  { part, held }: Placed,
+  from: number,
+  to: number,
+  printsUp: Vec,
+  plugs: PlugSizes,
+  k: Kit,
+) {
   const out = axisOf(facing[held.outward].out);
-  const cut = (spot: Parameters<typeof readSpot>[0], width: number, height: number) => {
-    const low: Vec = [0, 0, 0];
-    const high: Vec = [0, 0, 0];
-    readSpot(spot).forEach(({ axis, at }, index) => {
-      const half = (index === 0 ? width : height) / 2;
-      low[axis] = at - half;
-      high[axis] = at + half;
-    });
-    return k.box(withAxis(low, { [out]: from }), withAxis(high, { [out]: to }));
-  };
+  const cut = (spot: Spot, width: number, height: number) =>
+    k.inFrontOf(spot, width, height, from, to);
 
   const openings = held.openings.map((opening) => {
     if (!("across" in opening))
@@ -98,13 +91,20 @@ function drawOpenings({ part, held }: Placed, from: number, to: number, plugs: P
   const sockets = Object.entries(held.sockets).flatMap(([name, spot]) => {
     const size = plugs[part.plugs[name]?.fits ?? ""];
     return spot.side === held.outward && size
-      ? [cut(spot, mm(size.width) + 2 * plugPlay, mm(size.height) + 2 * plugPlay)]
+      ? [
+          slopeTop(
+            cut(spot, mm(size.width) + 2 * plugPlay, mm(size.height) + 2 * plugPlay),
+            printsUp,
+            out,
+            k,
+          ),
+        ]
       : [];
   });
   return [...openings, ...sockets];
 }
 
-function drawFlat(one: Placed, far: number, plugs: PlugSizes, k: Kit): Drawn {
+function drawFlat(one: Placed, far: number, printsUp: Vec, plugs: PlugSizes, k: Kit): Drawn {
   const { part, held } = one;
   const size = sizeOf(part);
   const out = held.outward === "top" ? 1 : -1;
@@ -125,13 +125,20 @@ function drawFlat(one: Placed, far: number, plugs: PlugSizes, k: Kit): Drawn {
       ...holesIn(one).map(({ at, across }) =>
         k.rod(2, at, board - out, wall + out * (behind - skin), holeFor(across)),
       ),
-      ...drawOpenings(one, board, out * far, plugs, k),
+      ...drawOpenings(one, board, out * far, printsUp, plugs, k),
     ],
     lidHolders: [],
   };
 }
 
-function drawOnEdge(one: Placed, far: number, lid: number, plugs: PlugSizes, k: Kit): Drawn {
+function drawOnEdge(
+  one: Placed,
+  far: number,
+  lid: number,
+  printsUp: Vec,
+  plugs: PlugSizes,
+  k: Kit,
+): Drawn {
   const { part, held } = one;
   const size = sizeOf(part);
   const { out: outward, right } = facing[held.outward];
@@ -164,6 +171,7 @@ function drawOnEdge(one: Placed, far: number, lid: number, plugs: PlugSizes, k: 
         withAxis([0, 0, roof], { [beside]: to[0], [out]: to[1] }),
       );
     const end = farEnd - sign * thick;
+    const stop = farEnd - sign * play;
     const start = nearWall - sign * play;
     const board = k.box(
       withAxis([0, 0, near - up * play], { [beside]: -play, [out]: farEnd - sign * play }),
@@ -173,8 +181,8 @@ function drawOnEdge(one: Placed, far: number, lid: number, plugs: PlugSizes, k: 
       k.Manifold.union([
         block([-thick, end], [grip.edge, start]),
         block([width - grip.edge, end], [width + thick, start]),
-        block([-thick, end], [grip.stop, farEnd]),
-        block([width - grip.stop, end], [width + thick, farEnd]),
+        block([-thick, end], [grip.stop, stop]),
+        block([width - grip.stop, end], [width + thick, stop]),
       ]).subtract(board),
     ];
   };
@@ -182,7 +190,7 @@ function drawOnEdge(one: Placed, far: number, lid: number, plugs: PlugSizes, k: 
   return {
     pockets: [],
     holders: [],
-    cuts: drawOpenings(one, nearWall, sign * far, plugs, k),
+    cuts: drawOpenings(one, nearWall, sign * far, printsUp, plugs, k),
     lidHolders: held.screwHoles.length > 0 ? posts() : edges(),
   };
 }
@@ -241,15 +249,12 @@ function drawBlank(gadget: Gadget, placed: Placed[], opens: Side, k: Kit) {
     );
   const shellCuts = rods(meets - closing.deep, meets + 1, holeFor(closing.across));
 
+  const clear = hollow.offset(-play, "Round", 2, smooth);
   const plate = solid(outline(0), inside, end).add(
-    rods(meets, inside + wallThickness / 2, corner).intersect(
-      solid(hollow.offset(-play, "Round", 2, smooth), meets, end),
-    ),
+    rods(meets, inside + wallThickness / 2, corner).intersect(solid(clear, meets, end)),
   );
   const rim = solid(
-    hollow
-      .offset(-play, "Round", 2, smooth)
-      .subtract(hollow.offset(-play - lip.thick, "Round", 2, smooth)),
+    clear.subtract(hollow.offset(-play - lip.thick, "Round", 2, smooth)),
     inside - lip.tall,
     inside + wallThickness / 2,
   ).subtract(rods(-end, meets, closing.post + play));
@@ -262,6 +267,7 @@ function drawBlank(gadget: Gadget, placed: Placed[], opens: Side, k: Kit) {
     inside,
     shell: upright(shell),
     shellCuts: upright(shellCuts),
+    clear: upright(solid(clear, -end, end)),
     plate: upright(plate),
     rim: upright(rim),
     plateCuts: upright(plateCuts),
@@ -273,20 +279,7 @@ export async function makeCase(
   library: Partial<Record<string, Part>>,
   plugSizes: PlugSizes,
 ): Promise<{ made: Case } | { problems: string[] }> {
-  const problems: string[] = [];
-  const placed: Placed[] = [];
-  for (const [name, { library: id, place }] of Object.entries(gadget.parts)) {
-    if (!place) continue;
-    const part = library[id];
-    if (!part) problems.push(`parts.${name}: There is no part called "${id}" in the library.`);
-    else if (part.inCase === "loose")
-      problems.push(`parts.${name}: The ${part.name} is loose, so it can't sit on a wall.`);
-    else {
-      const reasons = missingIn({ size: part.millimetres, inCase: part.inCase }, part.name);
-      problems.push(...reasons.map((reason) => `parts.${name}: ${reason}`));
-      placed.push({ name, part, held: part.inCase, place });
-    }
-  }
+  const { placed, problems } = placedParts(gadget, library);
   if (Math.min(...caseSize(gadget)) < smallest)
     problems.push(`case: Make the case at least ${smallest} mm on every side.`);
   if (problems.length > 0) return { problems };
@@ -303,9 +296,10 @@ export async function makeCase(
   const drawn = placed.map((one) => {
     const frame = putOnWall(one, innerWall(gadget, placed, one.place.wall));
     const lidAt = (blank.inside - dot(lid.out, frame.move)) * Math.sign(dot(lid.out, frame.z));
+    const printsUp = [frame.x, frame.y, frame.z].map((axis) => dot(lid.out, axis)) as Vec;
     const shapes = standsOnEdge(one)
-      ? drawOnEdge(one, far, lidAt, plugSizes, k)
-      : drawFlat(one, far, plugSizes, k);
+      ? drawOnEdge(one, far, lidAt, printsUp, plugSizes, k)
+      : drawFlat(one, far, printsUp, plugSizes, k);
     const size = sizeOf(one.part);
     const room = k.box([-play, -play, -play], size.map((n) => n + play) as Vec);
     const put = (all: Manifold[]) => all.map((shape) => k.place(shape, frame));
@@ -330,7 +324,8 @@ export async function makeCase(
   const cover = blank.plate
     .subtract(all(({ onLid, pockets }) => (onLid ? pockets : [])))
     .add(blank.rim.subtract(all(({ room }) => room)))
-    .add(all(({ onLid, holders, lidHolders }) => (onLid ? holders : lidHolders)))
+    .add(all(({ onLid, holders }) => (onLid ? holders : [])))
+    .add(all(({ onLid, lidHolders }) => (onLid ? [] : lidHolders)).intersect(blank.clear))
     .subtract(cuts)
     .subtract(blank.plateCuts);
 

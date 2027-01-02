@@ -12,16 +12,19 @@
   },
   "millimetres": {
     "width": {
-      "value": null,
-      "missing": "Adafruit's page gives the length, \"a little over 100mm / 4\\\" long\", but not the size of the plugs or how thick the cable is."
+      "value": 90,
+      "datasheet": "https://cdn-shop.adafruit.com/product-files/4210/4210_Kaweei_CBH-100-04-100_cross_part_for_C13334-001.pdf",
+      "says": "100±10"
     },
     "depth": {
-      "value": null,
-      "missing": "Adafruit's page gives the length, \"a little over 100mm / 4\\\" long\", but not the size of the plugs or how thick the cable is."
+      "value": 0.8,
+      "datasheet": "https://cdn-shop.adafruit.com/product-files/4210/4210_Kaweei_CBH-100-04-100_cross_part_for_C13334-001.pdf",
+      "says": "UL1571 28AWG(7/0.127TS) WIRE OD:0.8mm"
     },
     "height": {
-      "value": null,
-      "missing": "Adafruit's page gives the length, \"a little over 100mm / 4\\\" long\", but not the size of the plugs or how thick the cable is."
+      "value": 0.8,
+      "datasheet": "https://cdn-shop.adafruit.com/product-files/4210/4210_Kaweei_CBH-100-04-100_cross_part_for_C13334-001.pdf",
+      "says": "UL1571 28AWG(7/0.127TS) WIRE OD:0.8mm"
     }
   },
   "inCase": "loose",

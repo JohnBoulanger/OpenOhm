@@ -16,6 +16,8 @@ Look down on the part with its top facing you. Every position is measured from t
 - `fromFront` from the edge nearest you
 - `fromBottom` from its lowest point
 
+A cable's `width` is the shortest it can be, and its `depth` and `height` are the thickness of one wire.
+
 `inCase` uses those to say how the case holds the part. Write `"loose"` for a cable, or anything else the case doesn't hold.
 
 - `outward` is the side that goes against the wall. Everything on that side gets a hole.
@@ -25,7 +27,7 @@ Look down on the part with its top facing you. Every position is measured from t
 - `sockets` gives the middle of each plug's socket, and the side it opens to.
 - `gap` is for a part that has to stay back from the wall, and `thickestWall` for one that only works with a thin wall.
 
-`plugs/sizes.json` has the biggest plug of each kind, because the plug needs a bigger hole than the socket.
+`plugs/sizes.json` has the biggest plug of each kind, because the plug needs a bigger hole than the socket. `length` is the whole plug, front to back. It is needed when a cable plugs in inside the case.
 
 ## Where a gadget puts a part
 
