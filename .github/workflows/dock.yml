@@ -14,11 +14,4 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: |
-          npx playwright test || true
-          (npx electron . > /tmp/dev.log 2>&1 &)
-          for t in 5 10 15; do sleep 5; screencapture -x /tmp/dev$t.png; done
-          cat /tmp/dev.log
-          for n in dev5 dev10 dev15; do
-            sips -Z 640 -s format jpeg -s formatOptions 50 /tmp/$n.png --out /tmp/$n.jpg
-            echo "BEGIN $n"; base64 -b 200 -i /tmp/$n.jpg; echo "END $n"
-          done
+          env -u CI npx playwright test
