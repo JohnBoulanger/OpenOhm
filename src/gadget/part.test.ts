@@ -74,6 +74,16 @@ test.each<[string, (part: Part) => void, string]>([
     (part) => (part.picture = "https://example.com/board.webp"),
     'Name a picture we made, like "pictures/knob.webp". If there isn\'t one yet, write {"missing": "why"}.',
   ],
+  [
+    "a part with no price",
+    (part) => Reflect.deleteProperty(part, "price"),
+    'Write the price as {"usDollars": 9.95, "shop": "one of the shops above", "read": "2027-01-02"}, for one of it or one pack. If no shop shows one in US dollars, write {"missing": "why"}.',
+  ],
+  [
+    "a price from a shop with no link",
+    (part) => (part.price = { usDollars: 5, shop: "Somewhere", read: "2027-01-02" }),
+    'There is no link for the shop "Somewhere".',
+  ],
   ["a pin described twice", (part) => part.pins[0]!.names.push("GND"), '"GND" is described twice.'],
   [
     "a plug with a pin nobody described",

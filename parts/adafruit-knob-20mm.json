@@ -10,6 +10,7 @@
     "Adafruit": "https://www.adafruit.com/product/5527",
     "Core Electronics": "https://core-electronics.com.au/anodized-aluminum-machined-knob-black-20mm-diameter.html"
   },
+  "price": { "usDollars": 2.95, "shop": "Adafruit", "read": "2026-10-26" },
   "millimetres": {
     "width": {
       "value": 20,

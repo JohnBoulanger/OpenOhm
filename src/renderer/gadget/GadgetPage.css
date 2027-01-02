@@ -7,7 +7,7 @@
 .gadget-page > .app-bar {
   grid-column: 1 / -1;
 }
-.gadget-page h1 {
+.app-bar h1 {
   font-size: 18px;
   font-weight: 600;
 }
@@ -42,4 +42,9 @@
 .gadget-chat .oo-chat {
   margin-top: auto;
   overflow-y: auto;
+}
+.app-bar .oo-steps {
+  position: absolute;
+  left: 50%;
+  translate: -50%;
 }

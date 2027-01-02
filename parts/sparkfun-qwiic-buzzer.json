@@ -10,6 +10,7 @@
     "SparkFun": "https://www.sparkfun.com/sparkfun-qwiic-buzzer.html",
     "The Pi Hut": "https://thepihut.com/products/sparkfun-qwiic-buzzer"
   },
+  "price": { "usDollars": 10.5, "shop": "SparkFun", "read": "2026-10-27" },
   "millimetres": {
     "width": {
       "value": 25.4,

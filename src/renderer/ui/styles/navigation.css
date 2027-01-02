@@ -5,7 +5,7 @@
   border-radius: 17px;
   background: var(--pressed);
 }
-.oo .oo-steps a {
+.oo .oo-steps button {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -15,7 +15,7 @@
   color: var(--soft-ground);
   font-weight: 500;
 }
-.oo .oo-steps a[aria-current] {
+.oo .oo-steps button[aria-current] {
   background: var(--pill);
   color: var(--ink);
   box-shadow: var(--shadow-low);

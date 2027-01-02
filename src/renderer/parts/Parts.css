@@ -1,0 +1,62 @@
+.parts-page {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 36px;
+  align-items: start;
+  padding: 24px max(40px, calc((100% - 1226px) / 2)) 48px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.parts-page h2 {
+  font-size: 42px;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.oo .parts-lead {
+  margin: 12px 0 24px;
+  color: var(--body);
+  font-size: 18px;
+}
+.parts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 28px 22px;
+}
+.parts-grid .oo-picture {
+  height: 148px;
+}
+.parts-choices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.oo .parts-swap {
+  display: none;
+  position-area: bottom span-right;
+  margin: 8px 0;
+  border: 0;
+  color: inherit;
+}
+.oo .parts-swap:popover-open {
+  display: flex;
+}
+.parts-page .oo-basket {
+  position: sticky;
+  top: 0;
+}
+.parts-page .oo-basket p {
+  font-size: 16px;
+}
+.parts-grid h3 {
+  margin-bottom: 4px;
+  text-wrap: pretty;
+}
+.parts-grid .top span {
+  line-height: 1.35;
+  white-space: nowrap;
+}

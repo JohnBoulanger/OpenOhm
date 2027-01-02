@@ -10,6 +10,7 @@
     "Adafruit": "https://www.adafruit.com/product/5036",
     "The Pi Hut": "https://thepihut.com/products/64x32-rgb-led-matrix-2-5mm-pitch"
   },
+  "price": { "usDollars": 44.95, "shop": "Adafruit", "read": "2026-10-24" },
   "millimetres": {
     "width": {
       "value": 160,

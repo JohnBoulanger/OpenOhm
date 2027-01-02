@@ -10,6 +10,7 @@
     "Adafruit": "https://www.adafruit.com/product/4336",
     "The Pi Hut": "https://thepihut.com/products/jst-ph-3-pin-plug-plug-cable-100mm-long"
   },
+  "price": { "usDollars": 0.75, "shop": "Adafruit", "read": "2026-10-20" },
   "millimetres": {
     "width": {
       "value": 100,

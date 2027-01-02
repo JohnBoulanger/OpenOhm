@@ -1,24 +1,16 @@
 import { readdirSync } from "node:fs";
 import { expect, test } from "vitest";
-import { checkGadget } from "../../gadget/check";
 import { openGadget } from "../../gadget/gadget";
 import { library, plugSizes } from "../../gadget/parts";
-import { makeCase } from "../case/case";
-import { checkCase } from "../case/check";
+import { everyCheck } from "../case/everyCheck";
 import { readFiles } from "./files";
 
-async function everyCheck(folder: string) {
+async function reasonsAgainst(folder: string) {
   const files = Object.entries(readFiles(`samples/${folder}`));
   const opened = openGadget(
     Object.fromEntries(files.map(([path, bytes]) => [path, Buffer.from(bytes).toString()])),
   );
-  if ("problems" in opened) return opened.problems;
-  const { gadget } = opened;
-  const problems = checkGadget(gadget, library);
-  const drawn = await makeCase(gadget, library, plugSizes);
-  if ("problems" in drawn) return [...problems, ...drawn.problems];
-  const fit = await checkCase(gadget, library, plugSizes, drawn.made);
-  return [...problems, ...fit.problems, ...fit.unmeasured];
+  return "problems" in opened ? opened.problems : everyCheck(opened.gadget, library, plugSizes);
 }
 
 const samples = {
@@ -45,7 +37,7 @@ test.each(Object.entries(samples))(
   "%s passes every check, and its broken copy says why it fails",
   { timeout: 60_000 },
   async (name, reasons) => {
-    expect(await everyCheck(name)).toEqual([]);
-    expect(await everyCheck(`broken/${name}`)).toEqual(reasons);
+    expect(await reasonsAgainst(name)).toEqual([]);
+    expect(await reasonsAgainst(`broken/${name}`)).toEqual(reasons);
   },
 );

@@ -10,6 +10,7 @@
     "Adafruit": "https://www.adafruit.com/product/6200",
     "The Pi Hut": "https://thepihut.com/products/adafruit-fruit-jam-mini-rp2350-computer"
   },
+  "price": { "usDollars": 39.95, "shop": "Adafruit", "read": "2026-10-22" },
   "millimetres": {
     "width": {
       "value": 87.645,
