@@ -28,8 +28,11 @@ const end = z.string().regex(/^[a-z][a-z0-9-]*\.\S.*$/, {
   error: 'Write the part, a dot, then the name printed on it, like "brain.A3".',
 });
 
+const fileName = "[\\w-]+(\\.[\\w-]+)+";
+export const gadgetFile = new RegExp(`^(gadget\\.json|(code|pictures)/${fileName})$`);
+
 const insideFolder = (folder: string, example: string) =>
-  z.string().regex(new RegExp(`^${folder}/[\\w-]+(\\.[\\w-]+)+$`), {
+  z.string().regex(new RegExp(`^${folder}/${fileName}$`), {
     error: `Name a file in this gadget's ${folder} folder, like "${folder}/${example}".`,
   });
 
