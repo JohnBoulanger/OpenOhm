@@ -1,0 +1,219 @@
+{
+  "format": 1,
+  "name": "Focus cube",
+  "about": "Press the knob, get 25 minutes, and hear a beep when they are up.",
+  "parts": {
+    "brain": {
+      "library": "adafruit-qt-py-rp2040",
+      "name": "The brain",
+      "does": "Counts down the minutes.",
+      "place": {
+        "wall": "left",
+        "right": 5,
+        "up": -12,
+        "turn": 90
+      }
+    },
+    "face": {
+      "library": "adafruit-oled-128x64",
+      "name": "The screen",
+      "does": "Shows how long is left.",
+      "place": {
+        "wall": "front",
+        "right": 0,
+        "up": 14,
+        "turn": 0
+      },
+      "shows": "pictures/timer.png"
+    },
+    "dial": {
+      "library": "adafruit-rotary-encoder-qt",
+      "name": "The dial",
+      "does": "Press it to start or stop. Turn it to change the minutes.",
+      "place": {
+        "wall": "front",
+        "right": 0,
+        "up": -18,
+        "turn": 0
+      }
+    },
+    "knob": {
+      "library": "adafruit-knob-20mm",
+      "name": "The knob",
+      "does": "Goes on the dial, so it is easy to turn and press."
+    },
+    "beeper": {
+      "library": "sparkfun-qwiic-buzzer",
+      "name": "The beeper",
+      "does": "Beeps three times when the time is up.",
+      "place": {
+        "wall": "back",
+        "right": -11,
+        "up": 0,
+        "turn": 0
+      }
+    },
+    "face-cable": {
+      "library": "adafruit-stemma-qt-cable",
+      "name": "First short cable",
+      "does": "Joins the brain to the screen. It only fits one way."
+    },
+    "beeper-cable": {
+      "library": "adafruit-stemma-qt-cable",
+      "name": "Second short cable",
+      "does": "Joins the screen to the beeper."
+    },
+    "power": {
+      "library": "raspberry-pi-15w-usb-c-supply",
+      "name": "Power supply",
+      "does": "Plugs into the wall, like a phone charger."
+    },
+    "short-screws": {
+      "library": "keystone-screw-m2-5-4mm",
+      "name": "Short screws",
+      "does": "Hold the screen in place.",
+      "count": 4
+    },
+    "long-screws": {
+      "library": "sparkfun-screw-m2-5-8mm",
+      "name": "Long screws",
+      "does": "Four hold the dial and four close the case.",
+      "count": 8
+    },
+    "beeper-screws": {
+      "library": "pololu-screw-m3-5mm",
+      "name": "Thicker screws",
+      "does": "Hold the beeper. The pack has twenty-five and you need four."
+    }
+  },
+  "connections": {
+    "brain-to-face": {
+      "from": "brain.STEMMA QT",
+      "to": "face.STEMMA QT left",
+      "cable": "face-cable"
+    },
+    "face-to-beeper": {
+      "from": "face.STEMMA QT right",
+      "to": "beeper.Qwiic left",
+      "cable": "beeper-cable"
+    },
+    "beeper-to-dial": {
+      "from": "beeper.Qwiic right",
+      "to": "dial.STEMMA QT left",
+      "cable": "beeper-cable"
+    },
+    "power-to-brain": {
+      "from": "power.USB-C",
+      "to": "brain.USB-C"
+    }
+  },
+  "case": {
+    "shape": "box",
+    "colour": "white",
+    "millimetres": {
+      "width": 76,
+      "depth": 60,
+      "height": 72
+    }
+  },
+  "settings": {
+    "minutes": {
+      "kind": "slider",
+      "name": "Minutes",
+      "value": 25,
+      "min": 1,
+      "max": 99,
+      "unit": "min"
+    },
+    "beep": {
+      "kind": "choice",
+      "name": "Beep",
+      "value": "Medium",
+      "choices": ["Quiet", "Medium", "Loud"]
+    }
+  },
+  "code": [
+    {
+      "title": "Draws the numbers",
+      "says": "Each number is made of up to seven bars, like an old alarm clock.",
+      "file": "code/code.py",
+      "lines": [47, 55]
+    },
+    {
+      "title": "Listens to the knob",
+      "says": "Turn it to change the minutes. Press it to start, and again to stop.",
+      "file": "code/code.py",
+      "lines": [72, 80]
+    },
+    {
+      "title": "Counts down",
+      "says": "Works out how many seconds are left and redraws them when they change.",
+      "file": "code/code.py",
+      "lines": [82, 87]
+    },
+    {
+      "title": "Beeps at the end",
+      "says": "Three beeps, then it is ready to go again.",
+      "file": "code/code.py",
+      "lines": [89, 93]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Screw in the screen",
+      "do": "From inside the case, put the screen against its window in the front. Hold it with the four short screws.",
+      "worked": "The screen fills the window and doesn’t move.",
+      "parts": ["face", "short-screws"],
+      "connections": []
+    },
+    {
+      "title": "Screw in the dial",
+      "do": "Push the dial’s shaft out through the round hole under the screen. Hold its board in place with four of the long screws.",
+      "worked": "The shaft turns and clicks when you press it.",
+      "parts": ["dial", "long-screws"],
+      "connections": []
+    },
+    {
+      "title": "Screw in the beeper",
+      "do": "Put the beeper against the round hole in the back piece of the case. Hold it with four of the thicker screws.",
+      "worked": "You can see the beeper through the hole.",
+      "parts": ["beeper", "beeper-screws"],
+      "connections": []
+    },
+    {
+      "title": "Plug in the screen",
+      "do": "Push one end of a short cable into the brain. Push the other end into the screen, in the socket nearest the big USB-C hole.",
+      "worked": "Both ends stay in when you tug the cable gently.",
+      "parts": ["brain", "face", "face-cable"],
+      "connections": ["brain-to-face"]
+    },
+    {
+      "title": "Plug in the beeper and the dial",
+      "do": "Stand the back piece behind the case, the way it will go on. Join the screen’s free socket to the beeper’s socket on the same side. Then join the beeper’s other socket to the dial’s socket on that side.",
+      "worked": "Both ends stay in when you tug the cable gently.",
+      "parts": ["beeper", "dial", "beeper-cable"],
+      "connections": ["face-to-beeper", "beeper-to-dial"]
+    },
+    {
+      "title": "Close the case",
+      "do": "Rest the brain on the rails on the back piece, with its USB-C socket facing the hole in the side. Put the back on and hold it with the other four long screws.",
+      "worked": "You can see the brain’s USB-C socket through the hole.",
+      "parts": ["brain", "long-screws"],
+      "connections": []
+    },
+    {
+      "title": "Put the knob on",
+      "do": "Slide the knob onto the shaft and tighten its tiny screw.",
+      "worked": "The knob turns without slipping.",
+      "parts": ["knob"],
+      "connections": []
+    },
+    {
+      "title": "Switch it on",
+      "do": "Push the power supply into the side of the case, then into the wall.",
+      "worked": "The screen shows 25:00.",
+      "parts": ["power"],
+      "connections": ["power-to-brain"]
+    }
+  ]
+}

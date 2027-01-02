@@ -37,6 +37,13 @@ export const sizeOf = ({ millimetres: { width, depth, height }, inCase }: Part):
   mm(height) - (inCase !== "loose" && inCase.sticksOut ? mm(inCase.sticksOut) : 0),
 ];
 
+export function wayOut(part: Part, { side }: Pick<Spot, "side">) {
+  const { out } = facing[side];
+  const axis = axisOf(out);
+  const sign = out[axis]!;
+  return { axis, sign, start: sign > 0 ? sizeOf(part)[axis]! : 0 };
+}
+
 export function readSpot(spot: Spot): { axis: number; at: number }[] {
   const from = (axis: number, fact: Fact) => ({ axis, at: mm(fact) });
   if ("fromBottom" in spot)
@@ -52,7 +59,20 @@ export type Placed = {
   part: Part;
   held: Exclude<Part["inCase"], "loose">;
   place: NonNullable<Gadget["parts"][string]["place"]>;
+  plugHoles: [name: string, spot: Spot][];
 };
+
+function socketsReachedFromOutside(name: string, held: Placed["held"], gadget: Gadget) {
+  const leavesTheCase = (socket: string) =>
+    Object.values(gadget.connections).some(({ from, to }) => {
+      const end = `${name}.${socket}`;
+      const other = from === end ? to : to === end ? from : undefined;
+      return other !== undefined && !gadget.parts[other.slice(0, other.indexOf("."))]?.place;
+    });
+  return Object.entries(held.sockets).filter(
+    ([socket, { side }]) => side === held.outward || leavesTheCase(socket),
+  );
+}
 
 export function placedParts(gadget: Gadget, library: Partial<Record<string, Part>>) {
   const problems: string[] = [];
@@ -66,7 +86,9 @@ export function placedParts(gadget: Gadget, library: Partial<Record<string, Part
     else {
       const reasons = missingIn({ size: part.millimetres, inCase: part.inCase }, part.name);
       problems.push(...reasons.map((reason) => `parts.${name}: ${reason}`));
-      if (reasons.length === 0) placed.push({ name, part, held: part.inCase, place });
+      const held = part.inCase;
+      const plugHoles = socketsReachedFromOutside(name, held, gadget);
+      if (reasons.length === 0) placed.push({ name, part, held, place, plugHoles });
     }
   }
   return { placed, problems };
@@ -155,12 +177,11 @@ export function reasonsNot(
   opens: Side,
   plugSizes: Partial<PlugSizes>,
 ) {
-  const { name, part, held, place } = one;
+  const { name, part, held, place, plugHoles } = one;
   const reasons: string[] = [];
   const say = (reason: string) => reasons.push(`parts.${name}: ${reason}`);
 
-  for (const [socket, { side }] of Object.entries(held.sockets)) {
-    if (side !== held.outward) continue;
+  for (const [socket] of plugHoles) {
     const fits = part.plugs[socket]?.fits ?? socket;
     const size = plugSizes[fits];
     if (size) missingIn(size, `"${fits}"`).forEach(say);

@@ -1,0 +1,175 @@
+{
+  "format": 1,
+  "name": "Thirsty plant pot",
+  "about": "A little face that stands beside your plant pot and smiles until the plant needs water.",
+  "parts": {
+    "brain": {
+      "library": "adafruit-qt-py-rp2040",
+      "name": "The brain",
+      "does": "Reads the soil and draws the face.",
+      "place": {
+        "wall": "left",
+        "right": 0,
+        "up": -10,
+        "turn": 90
+      }
+    },
+    "face": {
+      "library": "adafruit-oled-128x64",
+      "name": "The face",
+      "does": "A small, bright screen that smiles or frowns.",
+      "place": {
+        "wall": "front",
+        "right": 0,
+        "up": 5,
+        "turn": 0
+      },
+      "shows": "pictures/smile.png"
+    },
+    "probe": {
+      "library": "adafruit-stemma-soil-sensor",
+      "name": "The soil probe",
+      "does": "Stands in the soil and feels how wet it is."
+    },
+    "face-cable": {
+      "library": "adafruit-stemma-qt-cable",
+      "name": "Short cable",
+      "does": "Joins the brain to the face. It only fits one way."
+    },
+    "probe-cable": {
+      "library": "adafruit-stemma-to-qt-cable",
+      "name": "Probe cable",
+      "does": "Joins the face to the soil probe. Each end fits only one of them."
+    },
+    "power": {
+      "library": "raspberry-pi-15w-usb-c-supply",
+      "name": "Power supply",
+      "does": "Plugs into the wall, like a phone charger."
+    },
+    "short-screws": {
+      "library": "keystone-screw-m2-5-4mm",
+      "name": "Short screws",
+      "does": "Hold the face in place.",
+      "count": 4
+    },
+    "long-screws": {
+      "library": "sparkfun-screw-m2-5-8mm",
+      "name": "Long screws",
+      "does": "Close the case.",
+      "count": 4
+    }
+  },
+  "connections": {
+    "brain-to-face": {
+      "from": "brain.STEMMA QT",
+      "to": "face.STEMMA QT left",
+      "cable": "face-cable"
+    },
+    "face-to-probe": {
+      "from": "face.STEMMA QT right",
+      "to": "probe.STEMMA",
+      "cable": "probe-cable"
+    },
+    "power-to-brain": {
+      "from": "power.USB-C",
+      "to": "brain.USB-C"
+    }
+  },
+  "case": {
+    "shape": "box",
+    "colour": "cream",
+    "millimetres": {
+      "width": 64,
+      "depth": 50,
+      "height": 60
+    }
+  },
+  "settings": {
+    "thirsty-below": {
+      "kind": "slider",
+      "name": "Thirsty below",
+      "value": 30,
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    "brightness": {
+      "kind": "slider",
+      "name": "Brightness",
+      "value": 60,
+      "min": 5,
+      "max": 100,
+      "unit": "%"
+    }
+  },
+  "code": [
+    {
+      "title": "Feels the soil",
+      "says": "Takes ten readings and turns them into a percentage, from dry to wet.",
+      "file": "code/code.py",
+      "lines": [20, 23]
+    },
+    {
+      "title": "Draws a face",
+      "says": "Two eyes, and a mouth that curves up or down.",
+      "file": "code/code.py",
+      "lines": [26, 33]
+    },
+    {
+      "title": "Picks the face",
+      "says": "A smile, or a frown when the soil is too dry.",
+      "file": "code/code.py",
+      "lines": [37, 37]
+    },
+    {
+      "title": "Waits a minute",
+      "says": "Soil dries slowly, so it looks once a minute.",
+      "file": "code/code.py",
+      "lines": [38, 38]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Screw in the face",
+      "do": "From inside the case, put the screen against its window in the front. Hold it with the four short screws.",
+      "worked": "The screen fills the window and doesn’t move.",
+      "parts": ["face", "short-screws"],
+      "connections": []
+    },
+    {
+      "title": "Plug the face into the brain",
+      "do": "Push one end of the short cable into the brain. Push the other end into the screen, in the socket nearest the big USB-C hole.",
+      "worked": "Both ends stay in when you tug the cable gently.",
+      "parts": ["brain", "face", "face-cable"],
+      "connections": ["brain-to-face"]
+    },
+    {
+      "title": "Bring in the probe cable",
+      "do": "Feed the small end of the probe cable through the small hole in the side of the case, and push it into the screen’s other socket. Push the big end into the probe.",
+      "worked": "Both ends stay in when you tug the cable gently.",
+      "parts": ["probe", "probe-cable"],
+      "connections": ["face-to-probe"]
+    },
+    {
+      "title": "Close the case",
+      "do": "Rest the brain on the rails on the back piece, with its USB-C socket facing the big hole in the side. Put the back on and hold it with the four long screws.",
+      "worked": "You can see the brain’s USB-C socket through the hole.",
+      "parts": ["brain", "long-screws"],
+      "connections": []
+    },
+    {
+      "title": "Put the probe in the soil",
+      "do": "Push the probe into the soil and leave the end with the plug above it. Stand the case beside the pot, never under it, and keep water off both.",
+      "worked": "The probe stands up by itself.",
+      "parts": ["probe"],
+      "connections": []
+    },
+    {
+      "title": "Switch it on",
+      "do": "Push the power supply into the side of the case, then into the wall.",
+      "worked": "A face appears within a few seconds.",
+      "parts": ["power"],
+      "connections": ["power-to-brain"]
+    }
+  ]
+}

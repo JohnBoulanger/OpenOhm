@@ -1,0 +1,48 @@
+{
+  "name": "M2.5 screw, 8 mm",
+  "maker": "SparkFun",
+  "makerNumber": "PRT-28764",
+  "does": "Closes the case, and holds a board that sits back from the wall. It is sold one at a time.",
+  "picture": {
+    "missing": "Nobody has drawn this part yet."
+  },
+  "shops": {
+    "SparkFun": "https://www.sparkfun.com/m2-5-0-45x8mm-machine-screw-phillips-head.html",
+    "Little Bird": "https://littlebirdelectronics.com.au/products/phillips-machine-screw-m2-5-0-45x8mm"
+  },
+  "millimetres": {
+    "width": {
+      "value": 5,
+      "datasheet": "https://www.sparkfun.com/m2-5-0-45x8mm-machine-screw-phillips-head.html",
+      "says": "Head Diameter: 4.7 - 5.0"
+    },
+    "depth": {
+      "value": 5,
+      "datasheet": "https://www.sparkfun.com/m2-5-0-45x8mm-machine-screw-phillips-head.html",
+      "says": "Head Diameter: 4.7 - 5.0"
+    },
+    "height": {
+      "value": 10.12,
+      "datasheet": "https://www.sparkfun.com/m2-5-0-45x8mm-machine-screw-phillips-head.html",
+      "says": "Length: 8mm; Head Height: 1.88 - 2.12"
+    }
+  },
+  "model": [
+    {
+      "from": [0, 0, 8],
+      "to": [5, 5, 10.12],
+      "colour": "#b9bdc4",
+      "round": "z"
+    },
+    {
+      "from": [1.25, 1.25, 0],
+      "to": [3.75, 3.75, 8],
+      "colour": "#b9bdc4",
+      "round": "z"
+    }
+  ],
+  "inCase": "loose",
+  "pins": [],
+  "loosePins": [],
+  "plugs": {}
+}

@@ -1,0 +1,51 @@
+{
+  "name": "M2.5 screw, 4 mm",
+  "maker": "Keystone Electronics",
+  "makerNumber": "29300",
+  "does": "Holds a board against the wall of the case. It is sold one at a time and needs a flat screwdriver.",
+  "picture": {
+    "missing": "Nobody has drawn this part yet."
+  },
+  "shops": {
+    "DigiKey": "https://www.digikey.com/en/products/detail/keystone-electronics/29300/2746317",
+    "Mouser": "https://www.mouser.com/ProductDetail/Keystone-Electronics/29300?qs=H3YudI7YoxU32i5yvk535w%3D%3D"
+  },
+  "millimetres": {
+    "width": {
+      "value": 4.8,
+      "datasheet": "https://www.digikey.com/en/products/detail/keystone-electronics/29300/2746317",
+      "says": "Head Diameter 0.189\" (4.80mm)",
+      "insteadOf": "DigiKey's page for this screw. Keystone's own page doesn't give the head's size, and its drawing couldn't be opened."
+    },
+    "depth": {
+      "value": 4.8,
+      "datasheet": "https://www.digikey.com/en/products/detail/keystone-electronics/29300/2746317",
+      "says": "Head Diameter 0.189\" (4.80mm)",
+      "insteadOf": "DigiKey's page for this screw. Keystone's own page doesn't give the head's size, and its drawing couldn't be opened."
+    },
+    "height": {
+      "value": 5.4,
+      "datasheet": "https://www.digikey.com/en/products/detail/keystone-electronics/29300/2746317",
+      "says": "Length - Below Head 0.157\" (4.00mm); Head Height 0.055\" (1.40mm)",
+      "insteadOf": "DigiKey's page for this screw. Keystone's own page doesn't give the head's size, and its drawing couldn't be opened."
+    }
+  },
+  "model": [
+    {
+      "from": [0, 0, 4],
+      "to": [4.8, 4.8, 5.4],
+      "colour": "#b9bdc4",
+      "round": "z"
+    },
+    {
+      "from": [1.15, 1.15, 0],
+      "to": [3.65, 3.65, 4],
+      "colour": "#b9bdc4",
+      "round": "z"
+    }
+  ],
+  "inCase": "loose",
+  "pins": [],
+  "loosePins": [],
+  "plugs": {}
+}

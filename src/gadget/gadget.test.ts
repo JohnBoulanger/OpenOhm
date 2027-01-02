@@ -91,6 +91,11 @@ test.each<[string, (gadget: Gadget) => void, string]>([
     "parts.face.shows: The file \"pictures/wink.png\" isn't in this gadget's folder.",
   ],
   [
+    "one entry for two wired parts",
+    (gadget) => (gadget.parts["probe"]!.count = 2),
+    "parts.probe.count: Each part that is wired up or sits on a wall needs its own entry. Only loose things like screws can share one.",
+  ],
+  [
     "a wire to a part that isn't there",
     (gadget) => (gadget.connections["face-to-probe"]!.to = "prob.STEMMA"),
     'connections.face-to-probe.to: There is no part called "prob". The parts are "brain", "face", "probe", "face-cable", "probe-cable", "power".',
