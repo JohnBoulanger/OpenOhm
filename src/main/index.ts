@@ -5,6 +5,7 @@ import windowsIcon from "../../resources/icon.ico?asset";
 import { offerAI } from "./ai/actions";
 import { offerDrawing } from "./draw/actions";
 import { offerGadgets } from "./gadgets/actions";
+import { offerParts } from "./parts/actions";
 
 function openWindow() {
   const window = new BrowserWindow({
@@ -53,6 +54,7 @@ if (app.requestSingleInstanceLock())
     offerAI();
     offerGadgets();
     offerDrawing();
+    offerParts();
     return openWindow();
   });
 else app.quit();

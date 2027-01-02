@@ -64,7 +64,7 @@ export function App() {
       )}
       <div className={sidebarOpen ? "app-page beside" : "app-page"}>
         {opened ? (
-          <GadgetPage key={opened.id} lead={lead} opened={opened} />
+          <GadgetPage key={opened.id} lead={lead} opened={opened} onChange={setOpened} />
         ) : (
           <>
             {lead && <header className="app-bar">{lead}</header>}

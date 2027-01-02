@@ -10,6 +10,7 @@
     "SparkFun": "https://www.sparkfun.com/cherry-mx2a-keyswitch-red.html",
     "RobotShop": "https://www.robotshop.com/products/cherry-mx2a-red-keyswitch"
   },
+  "price": { "usDollars": 1.95, "shop": "SparkFun", "read": "2027-01-02" },
   "millimetres": {
     "width": {
       "value": 15.63,

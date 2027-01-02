@@ -1,0 +1,72 @@
+{
+  "name": "JST SH cable, 10 cm",
+  "maker": "Pololu",
+  "makerNumber": "5523",
+  "does": "Joins two boards with a small plug at each end. It only fits one way.",
+  "picture": {
+    "missing": "Nobody has drawn this part yet."
+  },
+  "shops": {
+    "Pololu": "https://www.pololu.com/product/5523",
+    "Botland": "https://botland.com.pl/przewody-polaczeniowe-qwiic/30274-przewod-zensko-zenski-jst-sh-4-pin-10cm-pololu-5523-5904422390136.html"
+  },
+  "price": {
+    "usDollars": 2.31,
+    "shop": "Pololu",
+    "read": "2026-12-31"
+  },
+  "job": "short cable with a small plug at each end",
+  "millimetres": {
+    "width": {
+      "value": 90,
+      "datasheet": "https://cdn-shop.adafruit.com/product-files/4210/4210_Kaweei_CBH-100-04-100_cross_part_for_C13334-001.pdf",
+      "says": "100±10",
+      "insteadOf": "Pololu says \"10 cm\" and doesn't say how much shorter it can be. This is the shortest Adafruit's cable of the same length can be."
+    },
+    "depth": {
+      "value": 0.8,
+      "datasheet": "https://cdn-shop.adafruit.com/product-files/4210/4210_Kaweei_CBH-100-04-100_cross_part_for_C13334-001.pdf",
+      "says": "UL1571 28AWG(7/0.127TS) WIRE OD:0.8mm",
+      "insteadOf": "Pololu says \"28 AWG wires that conform to UL 1571\" and gives no thickness. This is the same kind of wire in Adafruit's cable."
+    },
+    "height": {
+      "value": 0.8,
+      "datasheet": "https://cdn-shop.adafruit.com/product-files/4210/4210_Kaweei_CBH-100-04-100_cross_part_for_C13334-001.pdf",
+      "says": "UL1571 28AWG(7/0.127TS) WIRE OD:0.8mm",
+      "insteadOf": "Pololu says \"28 AWG wires that conform to UL 1571\" and gives no thickness. This is the same kind of wire in Adafruit's cable."
+    }
+  },
+  "model": [
+    {
+      "from": [0, 0, 0],
+      "to": [90, 0.8, 0.8],
+      "colour": "#2c2e33",
+      "round": "x"
+    }
+  ],
+  "inCase": "loose",
+  "pins": [
+    {
+      "names": ["ground wire", "power wire", "data wire", "clock wire"],
+      "does": "carries",
+      "maxAmps": {
+        "value": 1,
+        "datasheet": "https://www.pololu.com/product/5523",
+        "says": "They are rated for 1 A and 50 V."
+      }
+    }
+  ],
+  "loosePins": [],
+  "plugs": {
+    "one end": {
+      "fits": "JST SH 4-pin",
+      "is": "plug",
+      "pins": ["ground wire", "power wire", "data wire", "clock wire"]
+    },
+    "other end": {
+      "fits": "JST SH 4-pin",
+      "is": "plug",
+      "pins": ["ground wire", "power wire", "data wire", "clock wire"]
+    }
+  }
+}

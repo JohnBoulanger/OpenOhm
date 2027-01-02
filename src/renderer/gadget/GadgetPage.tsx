@@ -1,17 +1,43 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import type { OpenedGadget } from "../../preload";
 import { Stage } from "./Stage";
+import { Parts } from "../parts/Parts";
+import { Steps, type Step } from "./Steps";
 import "./GadgetPage.css";
 
-export function GadgetPage({ lead, opened }: { lead: ReactNode; opened: OpenedGadget }) {
+type Props = {
+  lead: ReactNode;
+  opened: OpenedGadget;
+  onChange: (opened: OpenedGadget) => void;
+};
+
+export function GadgetPage({ lead, opened, onChange }: Props) {
+  const [step, setStep] = useState<Step>("Design");
   const gadget = "gadget" in opened ? opened.gadget : undefined;
+
+  const bar = (
+    <header className="app-bar">
+      {lead}
+      <h1>{gadget?.name ?? opened.id}</h1>
+      {gadget && <Steps at={step} onPick={setStep} />}
+    </header>
+  );
+
+  if (gadget && step === "Parts")
+    return (
+      <>
+        {bar}
+        <Parts
+          id={opened.id}
+          gadget={gadget}
+          onChange={(changed) => onChange({ ...opened, gadget: changed })}
+        />
+      </>
+    );
 
   return (
     <div className="gadget-page oo-stage">
-      <header className="app-bar">
-        {lead}
-        <h1>{gadget?.name ?? opened.id}</h1>
-      </header>
+      {bar}
       <main className="gadget-stage">
         {"gadget" in opened && <Stage gadget={opened.gadget} pictures={opened.pictures} />}
       </main>

@@ -133,6 +133,17 @@ const shops = z
   .record(words, z.url({ protocol: /^https$/, error: "Add the https link to the part." }))
   .refine((list) => Object.keys(list).length >= 2, "List at least two shops that sell this part.");
 
+const howToWriteAPrice =
+  'Write the price as {"usDollars": 9.95, "shop": "one of the shops above", "read": "2027-01-02"}, for one of it or one pack. If no shop shows one in US dollars, write {"missing": "why"}.';
+
+const price = z.union(
+  [
+    z.strictObject({ usDollars: z.number().positive(), shop: words, read: z.iso.date() }),
+    z.strictObject({ missing: words }),
+  ],
+  { error: () => howToWriteAPrice },
+);
+
 const closeEnough = 0.1;
 
 const repeated = (list: string[]) => list.filter((name, index) => list.indexOf(name) !== index);
@@ -145,6 +156,8 @@ export const partSchema = z
     does: words,
     picture,
     shops,
+    price,
+    job: words.optional(),
     millimetres: z.strictObject({ width: fact, depth: fact, height: fact }),
     model,
     goesOn: z.record(words, z.number()).optional(),
@@ -166,6 +179,8 @@ export const partSchema = z
     const problem = (path: string, message: string) =>
       context.addIssue({ code: "custom", path: [path], message });
 
+    if ("shop" in part.price && !part.shops[part.price.shop])
+      problem("price", `There is no link for the shop "${part.price.shop}".`);
     for (const name of repeated(described)) problem("pins", `"${name}" is described twice.`);
     for (const name of new Set(reachable))
       if (!described.includes(name)) problem("pins", `Nothing here says what "${name}" does.`);

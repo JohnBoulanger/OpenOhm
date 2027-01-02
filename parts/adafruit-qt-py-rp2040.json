@@ -10,6 +10,7 @@
     "Adafruit": "https://www.adafruit.com/product/4900",
     "DigiKey": "https://www.digikey.com/en/products/detail/adafruit-industries-llc/4900/16680568"
   },
+  "price": { "usDollars": 9.95, "shop": "Adafruit", "read": "2026-10-27" },
   "millimetres": {
     "width": {
       "value": 17.8,

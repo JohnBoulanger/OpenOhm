@@ -10,6 +10,7 @@
     "DigiKey": "https://www.digikey.com/en/products/detail/keystone-electronics/29300/2746317",
     "Mouser": "https://www.mouser.com/ProductDetail/Keystone-Electronics/29300?qs=H3YudI7YoxU32i5yvk535w%3D%3D"
   },
+  "price": { "usDollars": 0.21, "shop": "DigiKey", "read": "2026-10-13" },
   "millimetres": {
     "width": {
       "value": 4.8,

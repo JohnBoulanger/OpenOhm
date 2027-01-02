@@ -2,6 +2,11 @@
 
 Each part is one file, named after its `library` id in `gadget.json`. Every number has the maker's link and the words on that page. A number nobody could find is `null`, with what was missing.
 
+## Price and job
+
+- `price` is what one of it costs, or one pack, in US dollars without tax or shipping. `shop` is the shop from `shops` that showed it, and `read` is the day that page was read.
+- `job` is only for parts that can take each other's place. Two parts with the same `job` do the same thing and work with the same code, so the app can offer one when the other is sold out. The checks still have to pass.
+
 ## Power and plugs
 
 - `is` says whether a plug is a `"plug"` or a `"socket"`. Two sockets need a cable between them.

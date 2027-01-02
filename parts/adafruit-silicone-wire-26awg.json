@@ -10,6 +10,7 @@
     "Adafruit": "https://www.adafruit.com/products/1881",
     "The Pi Hut": "https://thepihut.com/products/silicone-cover-stranded-core-wire-2m-26awg-black"
   },
+  "price": { "usDollars": 0.95, "shop": "Adafruit", "read": "2027-01-02" },
   "millimetres": {
     "width": {
       "value": 2000,

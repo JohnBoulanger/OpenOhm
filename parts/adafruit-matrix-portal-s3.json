@@ -10,6 +10,7 @@
     "Adafruit": "https://www.adafruit.com/product/5778",
     "Pimoroni": "https://shop.pimoroni.com/en-us/products/adafruit-matrix-portal-s3-circuitpython-powered-internet-display"
   },
+  "price": { "usDollars": 19.95, "shop": "Adafruit", "read": "2026-10-26" },
   "millimetres": {
     "width": {
       "value": 64.57,
