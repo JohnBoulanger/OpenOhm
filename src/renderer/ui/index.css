@@ -1,0 +1,11 @@
+@import "./tokens.css";
+@import "./styles/base.css";
+@import "./styles/buttons.css";
+@import "./styles/signs.css";
+@import "./styles/choosing.css";
+@import "./styles/navigation.css";
+@import "./styles/progress.css";
+@import "./styles/greeting.css";
+@import "./styles/talking.css";
+@import "./styles/cards.css";
+@import "./styles/messages.css";

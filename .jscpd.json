@@ -1,0 +1,8 @@
+{
+  "threshold": 0,
+  "reporters": ["console", "threshold"],
+  "gitignore": true,
+  "minTokens": 50,
+  "format": ["typescript", "tsx", "javascript"],
+  "ignore": ["website/**", "docs/**"]
+}

@@ -1,0 +1,94 @@
+.oo-steps {
+  display: inline-flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 17px;
+  background: var(--pressed);
+}
+.oo .oo-steps a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: var(--control-small);
+  padding: 0 20px;
+  border-radius: var(--radius-tab);
+  color: var(--soft-ground);
+  font-weight: 500;
+}
+.oo .oo-steps a[aria-current] {
+  background: var(--pill);
+  color: var(--ink);
+  box-shadow: var(--shadow-low);
+}
+.oo-viewbar {
+  display: inline-flex;
+  gap: 3px;
+  padding: 6px;
+  border-radius: 21px;
+  background: var(--paper);
+  box-shadow: var(--shadow-lift);
+}
+.oo .oo-viewbar button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--control);
+  padding: 0 20px;
+  border-radius: var(--radius-small);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.oo .oo-viewbar button[aria-pressed="true"] {
+  background: var(--deep);
+}
+.oo-viewbar i {
+  width: 1px;
+  margin: 9px 5px;
+  background: var(--rule);
+}
+.oo-sidebar {
+  display: flex;
+  flex-direction: column;
+  width: var(--sidebar-width);
+  padding: 10px 10px 12px 14px;
+  background: var(--ground);
+}
+.oo .oo-nav {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: var(--control-nav);
+  padding: 0 14px;
+  border-radius: var(--radius-small);
+  color: var(--body);
+  font-weight: 500;
+}
+.oo .oo-nav[aria-current] {
+  background: var(--pressed);
+  color: var(--ink);
+}
+.oo .oo-bench {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 64px;
+  padding: 0 10px;
+  border-radius: var(--radius-small);
+  line-height: 1.32;
+  white-space: nowrap;
+}
+.oo .oo-bench img {
+  width: 54px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--picture);
+}
+.oo .oo-bench b {
+  display: block;
+  font-weight: 500;
+  font-size: 16px;
+}
+.oo .oo-bench span span {
+  color: var(--soft-ground);
+  font-size: 14.5px;
+}

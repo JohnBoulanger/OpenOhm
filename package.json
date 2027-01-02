@@ -1,0 +1,49 @@
+{
+  "name": "openohm",
+  "version": "0.0.0",
+  "private": true,
+  "description": "An AI app that takes beginners from an idea to a finished gadget.",
+  "license": "AGPL-3.0-only",
+  "repository": "github:JohnBoulanger/OpenOhm",
+  "type": "module",
+  "main": "out/main/index.js",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "postinstall": "install-electron",
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "typecheck": "tsc -p . && tsc -p src/renderer",
+    "lint": "eslint --max-warnings 0 . && prettier --check . && knip && jscpd .",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "test:app": "playwright test",
+    "approve": "playwright test --update-snapshots",
+    "check:code": "npm run typecheck && npm run lint && npm test",
+    "check:app": "npm run build && npm run test:app",
+    "check": "npm run check:code && npm run check:app"
+  },
+  "devDependencies": {
+    "@eslint/css": "2.0.1",
+    "@playwright/test": "1.63.0",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "electron": "45.8.3",
+    "electron-vite": "6.0.0",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "jscpd": "5.5.0",
+    "knip": "6.59.0",
+    "prettier": "3.10.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.79.0",
+    "vite": "8.4.6",
+    "vitest": "5.1.2",
+    "zod": "4.6.7"
+  }
+}
