@@ -2,7 +2,7 @@ name: Build
 
 on:
   push:
-    branches: [main]
+    branches: [main, claude/project-thread-uzcvux]
   pull_request:
     paths: [.github/workflows/build.yml, electron-builder.yml]
 
