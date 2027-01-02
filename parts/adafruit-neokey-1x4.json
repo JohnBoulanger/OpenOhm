@@ -1,0 +1,346 @@
+{
+  "name": "NeoKey 1x4 QT",
+  "maker": "Adafruit",
+  "makerNumber": "4980",
+  "does": "Holds four keys, each with its own light. The switches and keycaps are bought separately.",
+  "picture": {
+    "missing": "Nobody has drawn this part yet."
+  },
+  "shops": {
+    "Adafruit": "https://www.adafruit.com/product/4980",
+    "Pimoroni": "https://shop.pimoroni.com/products/neokey-1x4-qt-i2c-four-mechanical-key-switches-with-neopixels-stemma-qt-qwiic"
+  },
+  "millimetres": {
+    "width": {
+      "value": 76.2,
+      "datasheet": "https://github.com/adafruit/Adafruit-NeoKey-1x4-PCB/blob/54262bcfc402392ed569482824f7cf7e87473f18/Adafruit%20NeoKey%201x4%20QT%20I2C.brd",
+      "says": "Board outline (layer 20): x=\"0\" to x=\"76.2\""
+    },
+    "depth": {
+      "value": 21.59,
+      "datasheet": "https://github.com/adafruit/Adafruit-NeoKey-1x4-PCB/blob/54262bcfc402392ed569482824f7cf7e87473f18/Adafruit%20NeoKey%201x4%20QT%20I2C.brd",
+      "says": "Board outline (layer 20): y=\"0\" to y=\"21.59\""
+    },
+    "height": {
+      "value": 4.53,
+      "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/4980%20NeoKey%201x4%20QT/4980%20NeoKey%201x4%20QT.stl",
+      "says": "Measured in the 3D model: z 0.00 to 4.53"
+    }
+  },
+  "inCase": {
+    "outward": "top",
+    "board": {
+      "bottom": {
+        "value": 2.96,
+        "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/4980%20NeoKey%201x4%20QT/4980%20NeoKey%201x4%20QT.stl",
+        "says": "Measured in the 3D model, which lies keys down: underside of the board z 1.57, lowest point z 4.53"
+      },
+      "top": {
+        "value": 4.53,
+        "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/4980%20NeoKey%201x4%20QT/4980%20NeoKey%201x4%20QT.stl",
+        "says": "Measured in the 3D model, which lies keys down: key side of the board z 0.00, lowest point z 4.53"
+      }
+    },
+    "gap": {
+      "value": 3.5,
+      "datasheet": "https://cdn.sparkfun.com/datasheets/Components/Switches/MX%20Series.pdf",
+      "says": "PCB (with pins) to Metal Frame: 0.197 +0.012; Metal Frame (without pins): 0.06 ± 0.006 (inches, page 10-3). That is 5.0 mm less the 1.5 mm frame."
+    },
+    "thickestWall": {
+      "value": 1.5,
+      "datasheet": "https://cdn.sparkfun.com/datasheets/Components/Switches/MX%20Series.pdf",
+      "says": "Metal Frame (without pins) 0.06 ± 0.006 (inches, page 10-3)"
+    },
+    "screwHoles": [
+      {
+        "fromLeft": {
+          "value": 19.05,
+          "datasheet": "https://github.com/adafruit/Adafruit-NeoKey-1x4-PCB/blob/54262bcfc402392ed569482824f7cf7e87473f18/Adafruit%20NeoKey%201x4%20QT%20I2C.brd",
+          "says": "element name=\"U$19\" x=\"57.15\" y=\"2.54\"; the board is x=\"0\" to x=\"76.2\", drawn from underneath"
+        },
+        "fromFront": {
+          "value": 2.54,
+          "datasheet": "https://github.com/adafruit/Adafruit-NeoKey-1x4-PCB/blob/54262bcfc402392ed569482824f7cf7e87473f18/Adafruit%20NeoKey%201x4%20QT%20I2C.brd",
+          "says": "element name=\"U$19\" x=\"57.15\" y=\"2.54\"; the board's front edge is at y=\"0\""
+        },
+        "across": {
+          "value": 2.5,
+          "datasheet": "https://github.com/adafruit/Adafruit-NeoKey-1x4-PCB/blob/54262bcfc402392ed569482824f7cf7e87473f18/Adafruit%20NeoKey%201x4%20QT%20I2C.brd",
+          "says": "package name=\"MOUNTINGHOLE_2.5_PLATED\": pad drill=\"2.5\""
+        }
+      },
+      {
+        "fromLeft": {
+          "value": 57.15,
+          "datasheet": "https://github.com/adafruit/Adafruit-NeoKey-1x4-PCB/blob/54262bcfc402392ed569482824f7cf7e87473f18/Adafruit%20NeoKey%201x4%20QT%20I2C.brd",
+          "says": "element name=\"U$21\" x=\"19.05\" y=\"2.54\"; the board is x=\"0\" to x=\"76.2\", drawn from underneath"
+        },
+        "fromFront": {
+          "value": 2.54,
+          "datasheet": "https://github.com/adafruit/Adafruit-NeoKey-1x4-PCB/blob/54262bcfc402392ed569482824f7cf7e87473f18/Adafruit%20NeoKey%201x4%20QT%20I2C.brd",
+          "says": "element name=\"U$21\" x=\"19.05\" y=\"2.54\"; the board's front edge is at y=\"0\""
+        },
+        "across": {
+          "value": 2.5,
+          "datasheet": "https://github.com/adafruit/Adafruit-NeoKey-1x4-PCB/blob/54262bcfc402392ed569482824f7cf7e87473f18/Adafruit%20NeoKey%201x4%20QT%20I2C.brd",
+          "says": "package name=\"MOUNTINGHOLE_2.5_PLATED\": pad drill=\"2.5\""
+        }
+      },
+      {
+        "fromLeft": {
+          "value": 19.05,
+          "datasheet": "https://github.com/adafruit/Adafruit-NeoKey-1x4-PCB/blob/54262bcfc402392ed569482824f7cf7e87473f18/Adafruit%20NeoKey%201x4%20QT%20I2C.brd",
+          "says": "element name=\"U$3\" x=\"57.15\" y=\"19.05\"; the board is x=\"0\" to x=\"76.2\", drawn from underneath"
+        },
+        "fromFront": {
+          "value": 19.05,
+          "datasheet": "https://github.com/adafruit/Adafruit-NeoKey-1x4-PCB/blob/54262bcfc402392ed569482824f7cf7e87473f18/Adafruit%20NeoKey%201x4%20QT%20I2C.brd",
+          "says": "element name=\"U$3\" x=\"57.15\" y=\"19.05\"; the board's front edge is at y=\"0\""
+        },
+        "across": {
+          "value": 2.5,
+          "datasheet": "https://github.com/adafruit/Adafruit-NeoKey-1x4-PCB/blob/54262bcfc402392ed569482824f7cf7e87473f18/Adafruit%20NeoKey%201x4%20QT%20I2C.brd",
+          "says": "package name=\"MOUNTINGHOLE_2.5_PLATED\": pad drill=\"2.5\""
+        }
+      },
+      {
+        "fromLeft": {
+          "value": 57.15,
+          "datasheet": "https://github.com/adafruit/Adafruit-NeoKey-1x4-PCB/blob/54262bcfc402392ed569482824f7cf7e87473f18/Adafruit%20NeoKey%201x4%20QT%20I2C.brd",
+          "says": "element name=\"U$17\" x=\"19.05\" y=\"19.05\"; the board is x=\"0\" to x=\"76.2\", drawn from underneath"
+        },
+        "fromFront": {
+          "value": 19.05,
+          "datasheet": "https://github.com/adafruit/Adafruit-NeoKey-1x4-PCB/blob/54262bcfc402392ed569482824f7cf7e87473f18/Adafruit%20NeoKey%201x4%20QT%20I2C.brd",
+          "says": "element name=\"U$17\" x=\"19.05\" y=\"19.05\"; the board's front edge is at y=\"0\""
+        },
+        "across": {
+          "value": 2.5,
+          "datasheet": "https://github.com/adafruit/Adafruit-NeoKey-1x4-PCB/blob/54262bcfc402392ed569482824f7cf7e87473f18/Adafruit%20NeoKey%201x4%20QT%20I2C.brd",
+          "says": "package name=\"MOUNTINGHOLE_2.5_PLATED\": pad drill=\"2.5\""
+        }
+      }
+    ],
+    "openings": [
+      {
+        "at": {
+          "side": "top",
+          "fromLeft": {
+            "value": 9.525,
+            "datasheet": "https://github.com/adafruit/Adafruit-NeoKey-1x4-PCB/blob/54262bcfc402392ed569482824f7cf7e87473f18/Adafruit%20NeoKey%201x4%20QT%20I2C.brd",
+            "says": "element name=\"SW4\" x=\"66.675\" y=\"10.795\"; the board is x=\"0\" to x=\"76.2\", drawn from underneath"
+          },
+          "fromFront": {
+            "value": 10.795,
+            "datasheet": "https://github.com/adafruit/Adafruit-NeoKey-1x4-PCB/blob/54262bcfc402392ed569482824f7cf7e87473f18/Adafruit%20NeoKey%201x4%20QT%20I2C.brd",
+            "says": "element name=\"SW4\" x=\"66.675\" y=\"10.795\"; the board's front edge is at y=\"0\""
+          }
+        },
+        "width": {
+          "value": 14,
+          "datasheet": "https://cdn.sparkfun.com/datasheets/Components/Switches/MX%20Series.pdf",
+          "says": "Metal Frame Cutout Dimensions: 0.551 ± 0.002 (inches, page 10-4)"
+        },
+        "height": {
+          "value": 14,
+          "datasheet": "https://cdn.sparkfun.com/datasheets/Components/Switches/MX%20Series.pdf",
+          "says": "Metal Frame Cutout Dimensions: 0.551 ± 0.002 (inches, page 10-4)"
+        }
+      },
+      {
+        "at": {
+          "side": "top",
+          "fromLeft": {
+            "value": 28.575,
+            "datasheet": "https://github.com/adafruit/Adafruit-NeoKey-1x4-PCB/blob/54262bcfc402392ed569482824f7cf7e87473f18/Adafruit%20NeoKey%201x4%20QT%20I2C.brd",
+            "says": "element name=\"SW3\" x=\"47.625\" y=\"10.795\"; the board is x=\"0\" to x=\"76.2\", drawn from underneath"
+          },
+          "fromFront": {
+            "value": 10.795,
+            "datasheet": "https://github.com/adafruit/Adafruit-NeoKey-1x4-PCB/blob/54262bcfc402392ed569482824f7cf7e87473f18/Adafruit%20NeoKey%201x4%20QT%20I2C.brd",
+            "says": "element name=\"SW3\" x=\"47.625\" y=\"10.795\"; the board's front edge is at y=\"0\""
+          }
+        },
+        "width": {
+          "value": 14,
+          "datasheet": "https://cdn.sparkfun.com/datasheets/Components/Switches/MX%20Series.pdf",
+          "says": "Metal Frame Cutout Dimensions: 0.551 ± 0.002 (inches, page 10-4)"
+        },
+        "height": {
+          "value": 14,
+          "datasheet": "https://cdn.sparkfun.com/datasheets/Components/Switches/MX%20Series.pdf",
+          "says": "Metal Frame Cutout Dimensions: 0.551 ± 0.002 (inches, page 10-4)"
+        }
+      },
+      {
+        "at": {
+          "side": "top",
+          "fromLeft": {
+            "value": 47.625,
+            "datasheet": "https://github.com/adafruit/Adafruit-NeoKey-1x4-PCB/blob/54262bcfc402392ed569482824f7cf7e87473f18/Adafruit%20NeoKey%201x4%20QT%20I2C.brd",
+            "says": "element name=\"SW2\" x=\"28.575\" y=\"10.795\"; the board is x=\"0\" to x=\"76.2\", drawn from underneath"
+          },
+          "fromFront": {
+            "value": 10.795,
+            "datasheet": "https://github.com/adafruit/Adafruit-NeoKey-1x4-PCB/blob/54262bcfc402392ed569482824f7cf7e87473f18/Adafruit%20NeoKey%201x4%20QT%20I2C.brd",
+            "says": "element name=\"SW2\" x=\"28.575\" y=\"10.795\"; the board's front edge is at y=\"0\""
+          }
+        },
+        "width": {
+          "value": 14,
+          "datasheet": "https://cdn.sparkfun.com/datasheets/Components/Switches/MX%20Series.pdf",
+          "says": "Metal Frame Cutout Dimensions: 0.551 ± 0.002 (inches, page 10-4)"
+        },
+        "height": {
+          "value": 14,
+          "datasheet": "https://cdn.sparkfun.com/datasheets/Components/Switches/MX%20Series.pdf",
+          "says": "Metal Frame Cutout Dimensions: 0.551 ± 0.002 (inches, page 10-4)"
+        }
+      },
+      {
+        "at": {
+          "side": "top",
+          "fromLeft": {
+            "value": 66.675,
+            "datasheet": "https://github.com/adafruit/Adafruit-NeoKey-1x4-PCB/blob/54262bcfc402392ed569482824f7cf7e87473f18/Adafruit%20NeoKey%201x4%20QT%20I2C.brd",
+            "says": "element name=\"SW1\" x=\"9.525\" y=\"10.795\"; the board is x=\"0\" to x=\"76.2\", drawn from underneath"
+          },
+          "fromFront": {
+            "value": 10.795,
+            "datasheet": "https://github.com/adafruit/Adafruit-NeoKey-1x4-PCB/blob/54262bcfc402392ed569482824f7cf7e87473f18/Adafruit%20NeoKey%201x4%20QT%20I2C.brd",
+            "says": "element name=\"SW1\" x=\"9.525\" y=\"10.795\"; the board's front edge is at y=\"0\""
+          }
+        },
+        "width": {
+          "value": 14,
+          "datasheet": "https://cdn.sparkfun.com/datasheets/Components/Switches/MX%20Series.pdf",
+          "says": "Metal Frame Cutout Dimensions: 0.551 ± 0.002 (inches, page 10-4)"
+        },
+        "height": {
+          "value": 14,
+          "datasheet": "https://cdn.sparkfun.com/datasheets/Components/Switches/MX%20Series.pdf",
+          "says": "Metal Frame Cutout Dimensions: 0.551 ± 0.002 (inches, page 10-4)"
+        }
+      }
+    ],
+    "sockets": {
+      "STEMMA QT left": {
+        "side": "left",
+        "fromFront": {
+          "value": 7.62,
+          "datasheet": "https://github.com/adafruit/Adafruit-NeoKey-1x4-PCB/blob/54262bcfc402392ed569482824f7cf7e87473f18/Adafruit%20NeoKey%201x4%20QT%20I2C.brd",
+          "says": "element name=\"CONN4\" x=\"73.66\" y=\"7.62\"; the board's front edge is at y=\"0\""
+        },
+        "fromBottom": {
+          "value": 1.48,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/4980%20NeoKey%201x4%20QT/4980%20NeoKey%201x4%20QT.stl",
+          "says": "Measured in the 3D model, which lies keys down: lowest point z 4.53, STEMMA QT socket z 1.57 to 4.53"
+        }
+      },
+      "STEMMA QT right": {
+        "side": "right",
+        "fromFront": {
+          "value": 7.62,
+          "datasheet": "https://github.com/adafruit/Adafruit-NeoKey-1x4-PCB/blob/54262bcfc402392ed569482824f7cf7e87473f18/Adafruit%20NeoKey%201x4%20QT%20I2C.brd",
+          "says": "element name=\"CONN3\" x=\"2.54\" y=\"7.62\"; the board's front edge is at y=\"0\""
+        },
+        "fromBottom": {
+          "value": 1.48,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/4980%20NeoKey%201x4%20QT/4980%20NeoKey%201x4%20QT.stl",
+          "says": "Measured in the 3D model, which lies keys down: lowest point z 4.53, STEMMA QT socket z 1.57 to 4.53"
+        }
+      }
+    }
+  },
+  "pins": [
+    {
+      "names": ["VIN"],
+      "does": "power in",
+      "volts": {
+        "min": {
+          "value": 3,
+          "datasheet": "https://learn.adafruit.com/neokey-1x4-qt-i2c/pinouts",
+          "says": "will take 3-5VDC and safely convert it down"
+        },
+        "max": {
+          "value": 5,
+          "datasheet": "https://learn.adafruit.com/neokey-1x4-qt-i2c/pinouts",
+          "says": "will take 3-5VDC and safely convert it down"
+        }
+      },
+      "maxAmps": {
+        "value": null,
+        "missing": "Adafruit's pages don't give the most the board draws with its four lights on."
+      }
+    },
+    {
+      "names": ["3"],
+      "does": "power out",
+      "volts": {
+        "value": 3.3,
+        "datasheet": "https://learn.adafruit.com/neokey-1x4-qt-i2c/pinouts",
+        "says": "This is the 3.3V output from the voltage regulator."
+      },
+      "maxAmps": {
+        "value": 0.1,
+        "datasheet": "https://learn.adafruit.com/neokey-1x4-qt-i2c/pinouts",
+        "says": "You can grab up to 100mA from this if you like."
+      }
+    },
+    {
+      "names": ["-"],
+      "does": "ground"
+    },
+    {
+      "names": ["C", "D"],
+      "does": "signal",
+      "sends": {
+        "min": {
+          "value": null,
+          "missing": "Adafruit's page doesn't give the lowest voltage these pins send."
+        },
+        "max": {
+          "value": 5,
+          "datasheet": "https://learn.adafruit.com/neokey-1x4-qt-i2c/pinouts",
+          "says": "This pin is level shifted so you can use 3-5V logic, and there's a 10K pullup on this pin."
+        }
+      },
+      "reads": {
+        "onFrom": {
+          "value": null,
+          "missing": "Adafruit's page doesn't give the voltage these pins read as on."
+        },
+        "max": {
+          "value": 5,
+          "datasheet": "https://learn.adafruit.com/neokey-1x4-qt-i2c/pinouts",
+          "says": "This pin is level shifted so you can use 3-5V logic, and there's a 10K pullup on this pin."
+        }
+      }
+    },
+    {
+      "names": ["INT"],
+      "does": "signal",
+      "sends": {
+        "min": {
+          "value": null,
+          "missing": "Adafruit's page doesn't give this pin's voltage."
+        },
+        "max": {
+          "value": null,
+          "missing": "Adafruit's page doesn't give this pin's voltage."
+        }
+      }
+    }
+  ],
+  "loosePins": ["VIN", "3", "-", "C", "D", "INT"],
+  "plugs": {
+    "STEMMA QT left": {
+      "fits": "JST SH 4-pin",
+      "pins": ["-", "VIN", "D", "C"]
+    },
+    "STEMMA QT right": {
+      "fits": "JST SH 4-pin",
+      "pins": ["-", "VIN", "D", "C"]
+    }
+  }
+}

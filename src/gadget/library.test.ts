@@ -39,6 +39,31 @@ test("a missing size matters only for a part inside the case", () => {
   ]);
 });
 
+test("a missing socket position matters only for a part inside the case", () => {
+  if (brain.inCase === "loose") throw new Error("The board is loose.");
+  const unmeasured: Part = {
+    ...ring,
+    inCase: {
+      ...brain.inCase,
+      board: { ...brain.inCase.board, top: { value: null, missing: "No drawing." } },
+    },
+  };
+  expect(
+    checkParts(lamp, { ...library, "jumper-wires": { ...wires, inCase: unmeasured.inCase } }),
+  ).toEqual([]);
+  expect(checkParts(lamp, { ...library, "adafruit-neopixel-ring-16": unmeasured })).toEqual([
+    "parts.ring: inCase.board.top is missing. No drawing.",
+  ]);
+});
+
+test("a loose part on a wall", () => {
+  expect(
+    checkParts(lamp, { ...library, "adafruit-neopixel-ring-16": { ...ring, inCase: "loose" } }),
+  ).toEqual([
+    "parts.ring.place: The Test ring is loose, so it can't sit on a wall. Take out its place.",
+  ]);
+});
+
 test("a missing number on a pin nobody uses doesn't matter", () => {
   const without5V = structuredClone(lamp);
   without5V.connections["ring-power"]!.from = "brain.3V";

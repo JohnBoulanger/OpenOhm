@@ -22,9 +22,54 @@
       "says": "Product Dimensions: 21.7mm x 17.8mm x 5.7mm"
     },
     "height": {
-      "value": 5.7,
-      "datasheet": "https://www.adafruit.com/product/5426",
-      "says": "Product Dimensions: 21.7mm x 17.8mm x 5.7mm"
+      "value": 5.87,
+      "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5426%20QT%20Py%20ESP32-S3/5426%20QT%20Py%20ESP32-S3.stl",
+      "says": "Measured in the 3D model: lowest point z -1.10, highest point z 4.77"
+    }
+  },
+  "inCase": {
+    "outward": "back",
+    "board": {
+      "bottom": {
+        "value": 1.1,
+        "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5426%20QT%20Py%20ESP32-S3/5426%20QT%20Py%20ESP32-S3.stl",
+        "says": "Measured in the 3D model: lowest point z -1.10, underside of the board z 0.00"
+      },
+      "top": {
+        "value": 2.67,
+        "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5426%20QT%20Py%20ESP32-S3/5426%20QT%20Py%20ESP32-S3.stl",
+        "says": "Measured in the 3D model: lowest point z -1.10, top of the board z 1.57"
+      }
+    },
+    "screwHoles": [],
+    "openings": [],
+    "sockets": {
+      "USB-C": {
+        "side": "back",
+        "fromLeft": {
+          "value": 8.89,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-ESP32-S3-PCB/blob/333b35f9c77338d69816e542e7c6aa4db271d432/Adafruit%20QT%20Py%20ESP32-S3.brd",
+          "says": "element name=\"X6\" x=\"-1.9685\"; the board's left edge is at x=\"-10.8585\""
+        },
+        "fromBottom": {
+          "value": 4.27,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5426%20QT%20Py%20ESP32-S3/5426%20QT%20Py%20ESP32-S3.stl",
+          "says": "Measured in the 3D model: lowest point z -1.10, mouth of the USB socket z 1.56 to 4.77"
+        }
+      },
+      "STEMMA QT": {
+        "side": "front",
+        "fromLeft": {
+          "value": 11.07,
+          "datasheet": "https://github.com/adafruit/Adafruit-QT-Py-ESP32-S3-PCB/blob/333b35f9c77338d69816e542e7c6aa4db271d432/Adafruit%20QT%20Py%20ESP32-S3.brd",
+          "says": "element name=\"CONN1\" x=\"0.2159\"; the board's left edge is at x=\"-10.8585\""
+        },
+        "fromBottom": {
+          "value": 4.15,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5426%20QT%20Py%20ESP32-S3/5426%20QT%20Py%20ESP32-S3.stl",
+          "says": "Measured in the 3D model: lowest point z -1.10, STEMMA QT socket z 1.57 to 4.53"
+        }
+      }
     }
   },
   "pins": [
