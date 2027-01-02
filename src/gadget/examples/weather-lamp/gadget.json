@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "name": "Weather lamp",
+  "about": "A lamp that turns blue when it is going to rain.",
+  "parts": {
+    "brain": {
+      "library": "adafruit-qt-py-esp32-s3",
+      "name": "The brain",
+      "does": "Joins your Wi-Fi and asks for the weather.",
+      "place": { "wall": "back", "right": 0, "up": 0, "turn": 0 }
+    },
+    "ring": {
+      "library": "adafruit-neopixel-ring-16",
+      "name": "Light ring",
+      "does": "Sixteen lights that can be any colour.",
+      "place": { "wall": "top", "right": 0, "up": 0, "turn": 0 }
+    },
+    "wires": {
+      "library": "jumper-wires",
+      "name": "Jumper wires",
+      "does": "They push on."
+    }
+  },
+  "connections": {
+    "ring-power": { "from": "brain.5V", "to": "ring.5V", "cable": "wires", "colour": "red" },
+    "ring-ground": { "from": "brain.GND", "to": "ring.GND", "cable": "wires", "colour": "black" },
+    "ring-data": { "from": "brain.A3", "to": "ring.DIN", "cable": "wires", "colour": "green" }
+  },
+  "case": {
+    "shape": "box",
+    "colour": "white",
+    "millimetres": { "width": 90, "depth": 90, "height": 60 }
+  },
+  "settings": {
+    "town": { "kind": "text", "name": "My town", "value": "Calgary" },
+    "units": {
+      "kind": "choice",
+      "name": "Temperature in",
+      "value": "Celsius",
+      "choices": ["Celsius", "Fahrenheit"]
+    },
+    "night-light": { "kind": "switch", "name": "Stay on at night", "value": false },
+    "wifi-password": { "kind": "secret", "name": "Wi-Fi password" }
+  },
+  "code": [],
+  "steps": []
+}

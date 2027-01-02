@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "name": "Shortcut pad",
+  "about": "Four keys that mute calls and open things on your computer.",
+  "parts": {
+    "brain": {
+      "library": "adafruit-qt-py-esp32-s3",
+      "name": "The brain",
+      "does": "Tells your computer which key you pressed.",
+      "place": { "wall": "back", "right": 0, "up": 0, "turn": 0 }
+    },
+    "keys": {
+      "library": "adafruit-neokey-1x4",
+      "name": "The keys",
+      "does": "Four keys, each with its own light.",
+      "place": { "wall": "top", "right": 0, "up": 0, "turn": 0 }
+    },
+    "cable": {
+      "library": "adafruit-stemma-qt-cable",
+      "name": "Short cable",
+      "does": "Joins the keys to the brain. It only fits one way."
+    }
+  },
+  "connections": {
+    "keys-to-brain": {
+      "from": "brain.STEMMA QT",
+      "to": "keys.STEMMA QT left",
+      "cable": "cable"
+    }
+  },
+  "case": {
+    "shape": "box",
+    "colour": "sky",
+    "millimetres": { "width": 100, "depth": 50, "height": 35 }
+  },
+  "settings": {},
+  "code": [],
+  "steps": [
+    {
+      "title": "Plug the keys into the brain",
+      "do": "Push one end of the short cable into the brain and the other into the keys.",
+      "worked": "Both ends stay in when you tug the cable gently.",
+      "parts": ["brain", "keys", "cable"],
+      "connections": ["keys-to-brain"]
+    }
+  ]
+}
