@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Icon } from "../ui/Icon";
-import { SleepingBulb } from "../ui/Logo";
+import { Bulb } from "../ui/Logo";
 import { Cord, Plug } from "../ui/Wire";
 import { ideas } from "./ideas";
 import "./Home.css";
@@ -18,8 +18,8 @@ const headlines = [
   "Back for\nanother one?",
 ];
 
-export function Home() {
-  const [headline] = useState(() => headlines[Math.floor(Math.random() * headlines.length)]);
+export function Home({ isOn, onPlugIn }: { isOn: boolean; onPlugIn: () => void }) {
+  const [line, setLine] = useState(() => Math.floor(Math.random() * headlines.length));
   const [request, setRequest] = useState("");
   const box = useRef<HTMLTextAreaElement>(null);
 
@@ -27,12 +27,34 @@ export function Home() {
     <main className="home-page">
       <div className="home-ask">
         <svg className="home-wire" aria-hidden="true" width="860" height="420" fill="none">
-          <Cord path="M-1400 706 L-250 706 C -130 706 -110 680 -110 600 L -110 470 C -110 420 -104 400 -84 384" />
-          <Plug transform="translate(-84 384) rotate(-38)" />
+          {isOn ? (
+            <>
+              <Cord
+                on
+                path="M-1400 706 L-250 706 C -130 706 -96 660 -96 560 L -96 440 C -96 372 -80 342 -40 342"
+              />
+              <Plug transform="translate(-40 342)" />
+            </>
+          ) : (
+            <>
+              <Cord path="M-1400 706 L-250 706 C -130 706 -110 680 -110 600 L -110 470 C -110 420 -104 400 -84 384" />
+              <Plug transform="translate(-84 384) rotate(-38)" />
+            </>
+          )}
         </svg>
         <div className="oo-greeting">
-          <h1>{headline}</h1>
-          <SleepingBulb height={214} />
+          <h1 key={line}>{headlines[line]}</h1>
+          {isOn ? (
+            <button
+              type="button"
+              aria-label="Say something else"
+              onClick={() => setLine((line + 1) % headlines.length)}
+            >
+              <Bulb lit height={214} />
+            </button>
+          ) : (
+            <Bulb lit={false} height={214} />
+          )}
         </div>
         <div className="oo-prompt">
           <label>
@@ -45,6 +67,16 @@ export function Home() {
             />
           </label>
           <div>
+            {isOn ? (
+              <span className="home-ai">
+                <i className="oo-lamp" />
+                Claude
+              </span>
+            ) : (
+              <button type="button" className="oo-button quiet" onClick={onPlugIn}>
+                Plug in your AI
+              </button>
+            )}
             <button type="button" className="oo-icon-button send" aria-label="Start" disabled>
               <Icon name="send" size={28} weight={2.2} />
             </button>

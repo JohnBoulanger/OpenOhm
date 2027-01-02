@@ -1,16 +1,34 @@
 import { useState } from "react";
 import { Home } from "./home/Home";
+import { useAI } from "./hooks/useAI";
+import { PlugIn } from "./plug-in/PlugIn";
 import { Sidebar } from "./Sidebar";
 import { Icon } from "./ui/Icon";
 import { SmallSymbol } from "./ui/Logo";
 import "./App.css";
 
 export function App() {
+  const [ai, setAI] = useAI();
+  const [pluggingIn, setPluggingIn] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(() => matchMedia("(min-width: 1280px)").matches);
+
+  if (!ai) return <div className="app" />;
+
+  if (ai === "first-time" || pluggingIn)
+    return (
+      <PlugIn
+        onLeave={(chosen) => {
+          setAI(chosen);
+          setPluggingIn(false);
+        }}
+      />
+    );
+
+  const isOn = ai === "claude";
 
   return (
     <div className="app">
-      {sidebarOpen && <Sidebar onHide={() => setSidebarOpen(false)} />}
+      {sidebarOpen && <Sidebar isOn={isOn} onHide={() => setSidebarOpen(false)} />}
       <div className={sidebarOpen ? "app-page beside" : "app-page"}>
         {!sidebarOpen && (
           <header className="app-bar">
@@ -25,7 +43,7 @@ export function App() {
             <SmallSymbol height={28} />
           </header>
         )}
-        <Home />
+        <Home isOn={isOn} onPlugIn={() => setPluggingIn(true)} />
       </div>
     </div>
   );

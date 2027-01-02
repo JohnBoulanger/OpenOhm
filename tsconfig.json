@@ -9,5 +9,5 @@
     "skipLibCheck": true,
     "types": ["node", "electron-vite/node"]
   },
-  "include": ["*.ts", "src/main", "src/gadget", "e2e"]
+  "include": ["*.ts", "src/main", "src/preload", "src/gadget", "e2e"]
 }

@@ -2,6 +2,7 @@ import { join } from "node:path";
 import { app, BrowserWindow } from "electron";
 import icon from "../../resources/icon.png?asset";
 import windowsIcon from "../../resources/icon.ico?asset";
+import { offerAI } from "./ai/actions";
 
 function openWindow() {
   const window = new BrowserWindow({
@@ -18,7 +19,7 @@ function openWindow() {
       titleBarStyle: "hiddenInset",
       titleBarOverlay: true,
     }),
-    webPreferences: { sandbox: true },
+    webPreferences: { sandbox: true, preload: join(import.meta.dirname, "../preload/index.cjs") },
   });
 
   window.once("ready-to-show", () => window.show());
@@ -40,5 +41,6 @@ app.on("activate", () => {
 
 void app.whenReady().then(() => {
   if (!app.isPackaged) app.dock?.setIcon(icon);
+  offerAI();
   return openWindow();
 });

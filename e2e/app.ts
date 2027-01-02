@@ -1,4 +1,6 @@
-import { basename } from "node:path";
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { basename, join } from "node:path";
 import {
   _electron,
   expect,
@@ -8,6 +10,9 @@ import {
 } from "@playwright/test";
 
 type Fixtures = {
+  saved: "claude" | "none" | undefined;
+  claudeCode: "missing" | "signed out" | "signed in";
+  computer: { installClaudeCode: () => void; signIn: () => void; folder: string };
   app: ElectronApplication;
   page: Page;
   photo: (name: string) => Promise<void>;
@@ -24,11 +29,50 @@ export async function setSize(page: Page, width: number, height: number) {
 }
 
 export const test = base.extend<Fixtures>({
-  app: async ({}, use, testInfo) => {
+  saved: [undefined, { option: true }],
+  claudeCode: ["missing", { option: true }],
+  computer: async ({ saved, claudeCode }, use) => {
+    const folder = mkdtempSync(join(tmpdir(), "openohm-"));
+    const programs = join(folder, ".local", "bin");
+    const computer = {
+      folder,
+      installClaudeCode() {
+        mkdirSync(programs, { recursive: true });
+        writeFileSync(
+          join(folder, "auth.js"),
+          'process.exit(require("node:fs").existsSync("signed-in") ? 0 : 1);',
+        );
+        const program = process.platform === "win32" ? "claude.exe" : "claude";
+        copyFileSync(process.execPath, join(programs, program));
+      },
+      signIn: () => writeFileSync(join(folder, "signed-in"), ""),
+    };
+    mkdirSync(join(folder, "openohm"));
+    if (saved) writeFileSync(join(folder, "openohm", "ai.json"), JSON.stringify({ ai: saved }));
+    if (claudeCode !== "missing") computer.installClaudeCode();
+    if (claudeCode === "signed in") computer.signIn();
+    await use(computer);
+    rmSync(folder, { recursive: true, force: true, maxRetries: 10 });
+  },
+  app: async ({ computer }, use, testInfo) => {
     const order = String(testInfo.line).padStart(4, "0");
     const app = await _electron.launch({
       executablePath: process.env.PACKAGED_APP,
-      args: [...(process.env.PACKAGED_APP ? [] : ["."]), "--force-device-scale-factor=2"],
+      args: [
+        ...(process.env.PACKAGED_APP ? [] : ["."]),
+        "--force-device-scale-factor=2",
+        `--user-data-dir=${join(computer.folder, "openohm")}`,
+      ],
+      env: {
+        ...Object.fromEntries(
+          Object.entries(process.env).filter(([name]) => name.toUpperCase() !== "PATH"),
+        ),
+        PATH: "",
+        HOME: computer.folder,
+        USERPROFILE: computer.folder,
+        APPDATA: computer.folder,
+        LOCALAPPDATA: computer.folder,
+      },
       recordVideo: process.env.CI
         ? {
             dir: `evidence/video/${basename(testInfo.file)}-${order}`,

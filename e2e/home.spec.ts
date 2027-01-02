@@ -1,5 +1,7 @@
 import { expect, setSize, test } from "./app";
 
+test.use({ saved: "none" });
+
 test("Home opens, takes an idea and fills the window", async ({ page, photo }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("What should we build?");
   await photo("1-home");
