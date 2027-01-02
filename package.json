@@ -37,6 +37,7 @@
     "electron-vite": "6.0.0",
     "eslint": "10.17.0",
     "eslint-plugin-react-hooks": "7.1.1",
+    "fflate": "0.8.4",
     "jscpd": "5.5.0",
     "knip": "6.59.0",
     "prettier": "3.10.3",
@@ -47,5 +48,8 @@
     "vite": "8.4.6",
     "vitest": "5.1.2",
     "zod": "4.6.7"
+  },
+  "dependencies": {
+    "manifold-3d": "4.0.0"
   }
 }

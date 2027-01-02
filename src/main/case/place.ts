@@ -1,0 +1,171 @@
+import type { Gadget } from "../../gadget/gadget";
+import { missingIn } from "../../gadget/library";
+import type { Fact, Part, PlugSizes, Spot, sides } from "../../gadget/part";
+
+export type Side = (typeof sides)[number];
+export type Vec = [number, number, number];
+
+export const wallThickness = 2;
+export const play = 0.2;
+
+export const facing: Record<Side, { right: Vec; up: Vec; out: Vec; opposite: Side }> = {
+  front: { right: [1, 0, 0], up: [0, 0, 1], out: [0, -1, 0], opposite: "back" },
+  back: { right: [-1, 0, 0], up: [0, 0, 1], out: [0, 1, 0], opposite: "front" },
+  left: { right: [0, -1, 0], up: [0, 0, 1], out: [-1, 0, 0], opposite: "right" },
+  right: { right: [0, 1, 0], up: [0, 0, 1], out: [1, 0, 0], opposite: "left" },
+  top: { right: [1, 0, 0], up: [0, 1, 0], out: [0, 0, 1], opposite: "bottom" },
+  bottom: { right: [-1, 0, 0], up: [0, 1, 0], out: [0, 0, -1], opposite: "top" },
+};
+
+export const dot = (a: Vec, b: Vec) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const scale = (a: Vec, by: number): Vec => [a[0] * by, a[1] * by, a[2] * by];
+const add = (a: Vec, b: Vec): Vec => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+export const axisOf = (direction: Vec) => direction.findIndex((n) => Math.abs(n) > 0.5);
+
+export const mm = (fact: Fact) => {
+  if (fact.value === null) throw new Error(fact.missing);
+  return fact.value;
+};
+
+export const sizeOf = ({ millimetres: { width, depth, height } }: Part): Vec => [
+  mm(width),
+  mm(depth),
+  mm(height),
+];
+
+export function readSpot(spot: Spot): { axis: number; at: number }[] {
+  const from = (axis: number, fact: Fact) => ({ axis, at: mm(fact) });
+  if ("fromBottom" in spot)
+    return [
+      "fromLeft" in spot ? from(0, spot.fromLeft) : from(1, spot.fromFront),
+      from(2, spot.fromBottom),
+    ];
+  return [from(0, spot.fromLeft), from(1, spot.fromFront)];
+}
+
+export type Placed = {
+  name: string;
+  part: Part;
+  held: Exclude<Part["inCase"], "loose">;
+  place: NonNullable<Gadget["parts"][string]["place"]>;
+};
+
+export const standsOnEdge = ({ held: { outward } }: Placed) =>
+  outward !== "top" && outward !== "bottom";
+
+const onRoundSide = (gadget: Gadget, wall: Side) =>
+  gadget.case.shape === "round" && wall !== "top" && wall !== "bottom";
+
+export function caseSize({ case: { shape, millimetres } }: Gadget): Vec {
+  return shape === "round"
+    ? [millimetres.across, millimetres.across, millimetres.height]
+    : [millimetres.width, millimetres.depth, millimetres.height];
+}
+
+export function opensAt(gadget: Gadget, placed: Placed[]): Side {
+  if (gadget.case.shape === "round") return "bottom";
+  const area = ({ part }: Placed) => mm(part.millimetres.width) * mm(part.millimetres.depth);
+  const [biggest] = placed.filter((one) => !standsOnEdge(one)).sort((a, b) => area(b) - area(a));
+  return biggest ? facing[biggest.place.wall].opposite : "bottom";
+}
+
+function turned({ wall, turn }: Placed["place"]) {
+  const { right, up, out } = facing[wall];
+  const cos = Math.round(Math.cos((turn * Math.PI) / 180));
+  const sin = Math.round(Math.sin((turn * Math.PI) / 180));
+  return {
+    right: add(scale(right, cos), scale(up, -sin)),
+    up: add(scale(right, sin), scale(up, cos)),
+    out,
+  };
+}
+
+function reach({ part, held, place }: Placed) {
+  const { right, up } = facing[held.outward];
+  const across = sizeOf(part)[axisOf(place.turn % 180 === 0 ? right : up)] ?? 0;
+  return Math.abs(place.right) + across / 2 + play;
+}
+
+export function innerWall(gadget: Gadget, placed: Placed[], wall: Side) {
+  const half = (caseSize(gadget)[axisOf(facing[wall].out)] ?? 0) / 2 - wallThickness;
+  if (!onRoundSide(gadget, wall)) return half;
+  const widest = Math.max(0, ...placed.filter(({ place }) => place.wall === wall).map(reach));
+  return Math.sqrt(half ** 2 - widest ** 2);
+}
+
+export const wallBehind = ({ held: { thickestWall } }: Placed) =>
+  Math.min(wallThickness, thickestWall ? mm(thickestWall) : wallThickness);
+
+export function putOnWall(one: Placed, inner: number) {
+  const from = facing[one.held.outward];
+  const to = turned(one.place);
+  const turn = (v: Vec) =>
+    add(
+      add(scale(to.right, dot(v, from.right)), scale(to.up, dot(v, from.up))),
+      scale(to.out, dot(v, from.out)),
+    );
+  const size = sizeOf(one.part);
+  const gap = one.held.gap ? mm(one.held.gap) : 0;
+  const middle = add(scale(size, 0.5), scale(from.out, (size[axisOf(from.out)] ?? 0) / 2 + gap));
+  const { right, up, out } = facing[one.place.wall];
+  const onWall = add(
+    add(scale(right, one.place.right), scale(up, one.place.up)),
+    scale(out, inner + wallThickness - wallBehind(one)),
+  );
+  return {
+    x: turn([1, 0, 0]),
+    y: turn([0, 1, 0]),
+    z: turn([0, 0, 1]),
+    move: add(onWall, scale(turn(middle), -1)),
+  };
+}
+
+export function reasonsNot(
+  one: Placed,
+  gadget: Gadget,
+  opens: Side,
+  plugSizes: Partial<PlugSizes>,
+) {
+  const { name, part, held, place } = one;
+  const reasons: string[] = [];
+  const say = (reason: string) => reasons.push(`parts.${name}: ${reason}`);
+
+  for (const [socket, { side }] of Object.entries(held.sockets)) {
+    if (side !== held.outward) continue;
+    const fits = part.plugs[socket]?.fits ?? socket;
+    const size = plugSizes[fits];
+    if (size) missingIn(size, `"${fits}"`).forEach(say);
+    else say(`OpenOhm doesn't know how big a hole a ${fits} plug needs.`);
+  }
+
+  if (onRoundSide(gadget, place.wall)) {
+    if (held.thickestWall)
+      say(`The ${part.name} needs a flat wall, so it can't go on the side of a round case.`);
+    if (reach(one) >= caseSize(gadget)[0] / 2 - wallThickness)
+      say(`The ${part.name} is too wide for this case.`);
+  }
+
+  if (!standsOnEdge(one)) {
+    if (held.screwHoles.length < 2)
+      say(`The ${part.name} has no screw holes, so OpenOhm can't hold it against a wall yet.`);
+    return reasons;
+  }
+
+  const lid = facing[opens];
+  if (place.wall === opens || place.wall === lid.opposite)
+    say(
+      `The case opens at the ${opens}, so the ${part.name} can't stand on the ${place.wall}. Put it on another wall.`,
+    );
+  else if (axisOf(turned(place).up) !== axisOf(lid.out))
+    say(`Turn the ${part.name} a quarter, so it lies flat when the case is open.`);
+
+  const beside = axisOf(facing[held.outward].right);
+  const blocked = Object.entries(held.sockets).find(
+    ([, { side }]) => axisOf(facing[side].out) === beside,
+  );
+  if (held.screwHoles.length === 0 && blocked)
+    say(
+      `The ${part.name} has no screw holes, and holding its edges would cover its "${blocked[0]}" socket.`,
+    );
+  return reasons;
+}
