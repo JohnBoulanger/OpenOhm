@@ -18,10 +18,12 @@ export const test = base.extend<Fixtures>({
     const order = String(testInfo.line).padStart(4, "0");
     const app = await _electron.launch({
       args: [".", "--force-device-scale-factor=2"],
-      recordVideo: {
-        dir: `evidence/video/${basename(testInfo.file)}-${order}`,
-        size: { width: 1440, height: 900 },
-      },
+      recordVideo: process.env.CI
+        ? {
+            dir: `evidence/video/${basename(testInfo.file)}-${order}`,
+            size: { width: 1440, height: 900 },
+          }
+        : undefined,
     });
     await use(app);
     await app.close();

@@ -11,6 +11,7 @@
     "node": ">=22.12"
   },
   "scripts": {
+    "postinstall": "install-electron",
     "dev": "electron-vite dev",
     "build": "electron-vite build",
     "typecheck": "tsc -p . && tsc -p src/renderer",
