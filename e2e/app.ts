@@ -39,6 +39,7 @@ export const test = base.extend<Fixtures>({
       Math.random = () => 0;
     });
     await page.waitForLoadState();
+    await page.setViewportSize({ width: 1440, height: 900 });
     await page.reload();
     await use(page);
     expect(problems).toEqual([]);

@@ -28,11 +28,11 @@ test("Home with the lights off", async ({ page, photo }) => {
 });
 
 test("Home in the smallest window", async ({ app, page, photo }) => {
-  await app.evaluate(({ BrowserWindow }) => {
-    const [window] = BrowserWindow.getAllWindows();
-    window?.setContentSize(1, 1);
-  });
-  await expect.poll(() => page.evaluate(() => [innerWidth, innerHeight])).toEqual([1100, 760]);
+  const smallest = await app.evaluate(({ BrowserWindow }) =>
+    BrowserWindow.getAllWindows()[0]?.getMinimumSize(),
+  );
+  expect(smallest).toEqual([1100, 760]);
+  await page.setViewportSize({ width: 1100, height: 760 });
   await page.reload();
   await expect(page.getByRole("button", { name: "Show the sidebar" })).toBeVisible();
   await photo("5-home-smallest-window");

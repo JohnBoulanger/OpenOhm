@@ -1,9 +1,12 @@
 import { join } from "node:path";
 import { app, BrowserWindow } from "electron";
+import icon from "../../resources/icon.png?asset";
+import windowsIcon from "../../resources/icon.ico?asset";
 
 function openWindow() {
   const window = new BrowserWindow({
     title: "OpenOhm",
+    icon: process.platform === "win32" ? windowsIcon : icon,
     width: 1440,
     height: 900,
     minWidth: 1100,
@@ -35,4 +38,7 @@ app.on("activate", () => {
   if (BrowserWindow.getAllWindows().length === 0) void openWindow();
 });
 
-void app.whenReady().then(openWindow);
+void app.whenReady().then(() => {
+  if (!app.isPackaged) app.dock?.setIcon(icon);
+  return openWindow();
+});

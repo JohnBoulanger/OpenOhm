@@ -7,7 +7,7 @@
     "noUncheckedIndexedAccess": true,
     "noEmit": true,
     "skipLibCheck": true,
-    "types": ["node", "vite/client"]
+    "types": ["node", "electron-vite/node"]
   },
   "include": ["*.ts", "src/main", "src/gadget", "e2e"]
 }
