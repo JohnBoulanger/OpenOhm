@@ -12,7 +12,7 @@ type Bench = {
   feeds: Feed[];
 };
 
-const shareToUse = 0.8;
+export const shareToUse = 0.8;
 
 const spare = (limit: number) =>
   `${shown(limit, "A")}. A fifth of that stays spare, which leaves ${shown(limit * shareToUse, "A")}`;

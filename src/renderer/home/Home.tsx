@@ -18,10 +18,19 @@ const headlines = [
   "Back for\nanother one?",
 ];
 
-export function Home({ isOn, onPlugIn }: { isOn: boolean; onPlugIn: () => void }) {
+type Props = {
+  isOn: boolean;
+  isMaking: boolean;
+  request: string;
+  onRequest: (request: string) => void;
+  onStart: (request: string) => void;
+  onPlugIn: () => void;
+};
+
+export function Home({ isOn, isMaking, request, onRequest, onStart, onPlugIn }: Props) {
   const [line, setLine] = useState(() => Math.floor(Math.random() * headlines.length));
-  const [request, setRequest] = useState("");
   const box = useRef<HTMLTextAreaElement>(null);
+  const canStart = isOn && !isMaking && request.trim() !== "";
 
   return (
     <main className="home-page">
@@ -56,14 +65,20 @@ export function Home({ isOn, onPlugIn }: { isOn: boolean; onPlugIn: () => void }
             <Bulb lit={false} height={214} />
           )}
         </div>
-        <form className="oo-prompt" onSubmit={(event) => event.preventDefault()}>
+        <form
+          className="oo-prompt"
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (canStart) onStart(request.trim());
+          }}
+        >
           <label>
             <span className="oo-hidden">Describe your gadget</span>
             <textarea
               ref={box}
               placeholder={ideas[0]?.request}
               value={request}
-              onChange={(event) => setRequest(event.target.value)}
+              onChange={(event) => onRequest(event.target.value)}
               onKeyDown={(event) => {
                 if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing)
                   return;
@@ -76,14 +91,19 @@ export function Home({ isOn, onPlugIn }: { isOn: boolean; onPlugIn: () => void }
             {isOn ? (
               <span className="home-ai">
                 <Icon name="plug" />
-                Claude
+                {isMaking ? "Claude is still making your last one" : "Claude"}
               </span>
             ) : (
               <button type="button" className="oo-button quiet" onClick={onPlugIn}>
                 Plug in your AI
               </button>
             )}
-            <button type="submit" className="oo-icon-button send" aria-label="Start" disabled>
+            <button
+              type="submit"
+              className="oo-icon-button send"
+              aria-label="Start"
+              disabled={!canStart}
+            >
               <Icon name="send" size={28} weight={2.2} />
             </button>
           </div>
@@ -95,7 +115,7 @@ export function Home({ isOn, onPlugIn }: { isOn: boolean; onPlugIn: () => void }
             key={idea.name}
             type="button"
             onClick={() => {
-              setRequest(idea.request);
+              onRequest(idea.request);
               box.current?.focus();
             }}
           >

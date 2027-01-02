@@ -45,6 +45,18 @@
       "round": "z"
     }
   ],
+  "screw": {
+    "across": {
+      "value": 2.5,
+      "datasheet": "https://www.digikey.com/en/products/detail/keystone-electronics/29300/2746317",
+      "says": "Thread Size M2.5x0.45"
+    },
+    "long": {
+      "value": 4,
+      "datasheet": "https://www.digikey.com/en/products/detail/keystone-electronics/29300/2746317",
+      "says": "Length - Below Head 0.157\" (4.00mm)"
+    }
+  },
   "inCase": "loose",
   "pins": [],
   "loosePins": [],

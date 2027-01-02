@@ -7,6 +7,7 @@ import { sendToClaude } from "./claude";
 
 const lamp = {
   instructions: "Name this gadget.",
+  background: "The parts are a bulb and a shade.",
   question: "A lamp that’s “warm”",
   shape: z.strictObject({ name: z.string() }),
 };
@@ -41,7 +42,7 @@ describe.skipIf(process.platform === "win32")("With a stand-in for Claude Code",
       given: string[];
     };
     const after = (name: string) => given[given.indexOf(name) + 1];
-    expect(question).toBe(lamp.question);
+    expect(question).toBe(`${lamp.background}\n\n${lamp.question}`);
     expect(after("--system-prompt")).toBe(lamp.instructions);
     expect(after("--tools")).toBe("");
     expect(JSON.parse(after("--json-schema") ?? "")).toMatchObject({

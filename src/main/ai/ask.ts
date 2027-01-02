@@ -2,6 +2,7 @@ import { z } from "zod";
 
 export type Question<Answer = unknown> = {
   instructions: string;
+  background?: string;
   question: string;
   shape: z.ZodType<Answer>;
 };
@@ -26,9 +27,9 @@ export async function ask<Answer>(
   send: Send,
   question: Question<Answer>,
   stop?: AbortSignal,
-): Promise<{ answer: Answer } | { problem: string }> {
+): Promise<{ answer: Answer } | { problem: string } | { stopped: string }> {
   const { is_error, result = "", structured_output } = readReply(await send(question, stop));
-  if (is_error) return { problem: result };
+  if (is_error) return { stopped: result };
   const { data, error } = question.shape.safeParse(structured_output);
   return error ? { problem: z.prettifyError(error) } : { answer: data };
 }

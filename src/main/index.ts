@@ -3,6 +3,7 @@ import { app, BrowserWindow } from "electron";
 import icon from "../../resources/icon.png?asset";
 import windowsIcon from "../../resources/icon.ico?asset";
 import { offerAI } from "./ai/actions";
+import { offerDesign } from "./design/actions";
 import { offerDrawing } from "./draw/actions";
 import { offerGadgets } from "./gadgets/actions";
 import { offerParts } from "./parts/actions";
@@ -53,6 +54,7 @@ if (app.requestSingleInstanceLock())
     if (!app.isPackaged) app.dock?.setIcon(icon);
     offerAI();
     offerGadgets();
+    offerDesign();
     offerDrawing();
     offerParts();
     return openWindow();

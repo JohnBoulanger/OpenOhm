@@ -30,7 +30,7 @@ const tiny = 0.02;
 const searchFor = 5;
 
 // A wire runs straight for twice its thickness, then bends no tighter than twice its thickness: https://workmanship.nasa.gov/lib/insp/2%20books/links/sections/Appendix.html
-const roomToTurn = (wire: number) => 5 * wire;
+export const roomToTurn = (wire: number) => 5 * wire;
 
 const shown = (millimetres: number) => `${Math.round(millimetres * 10) / 10} mm`;
 const exact = (millimetres: number) => `${Math.round(millimetres * 100) / 100} mm`;

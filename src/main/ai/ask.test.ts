@@ -32,14 +32,14 @@ test("Words with no answer in them are a problem", async () => {
 
 test("When Claude can't answer, its reason comes back", async () => {
   const send = says({ is_error: true, result: "Not logged in · Please run /login" });
-  expect(await ask(send, nameIt)).toEqual({ problem: "Not logged in · Please run /login" });
+  expect(await ask(send, nameIt)).toEqual({ stopped: "Not logged in · Please run /login" });
 });
 
 test.each(["error: unknown option '--safe-mode'", "{}"])(
   "Output that isn't a reply is a problem: %j",
   async (output) => {
     expect(await ask(() => Promise.resolve(output), nameIt)).toEqual({
-      problem: `Claude didn’t answer. ${output}`,
+      stopped: `Claude didn’t answer. ${output}`,
     });
   },
 );
