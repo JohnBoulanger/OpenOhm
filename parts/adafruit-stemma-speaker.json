@@ -10,6 +10,7 @@
     "Adafruit": "https://www.adafruit.com/product/3885",
     "The Pi Hut": "https://thepihut.com/products/adafruit-stemma-speaker-plug-and-play-audio-amplifier-ada3885"
   },
+  "price": { "usDollars": 5.95, "shop": "Adafruit", "read": "2026-10-24" },
   "millimetres": {
     "width": {
       "value": 30.48,

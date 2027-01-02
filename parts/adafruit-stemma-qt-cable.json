@@ -10,6 +10,8 @@
     "Adafruit": "https://www.adafruit.com/product/4210",
     "DigiKey": "https://www.digikey.ca/en/products/detail/adafruit-industries-llc/4210/10230021"
   },
+  "price": { "usDollars": 0.95, "shop": "Adafruit", "read": "2026-10-27" },
+  "job": "short cable with a small plug at each end",
   "millimetres": {
     "width": {
       "value": 90,

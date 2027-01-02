@@ -11,7 +11,7 @@ export type OpenedGadget = { id: string } & Opened;
 const libraryFolder = () =>
   process.env.OPENOHM_GADGETS ?? join(app.getPath("documents"), "OpenOhm");
 
-function folderOf(id: string) {
+export function folderOf(id: string) {
   if (!savedGadgets(libraryFolder()).some((saved) => saved.id === id))
     throw new Error(`There is no saved gadget called "${id}".`);
   return join(libraryFolder(), id);

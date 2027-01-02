@@ -10,6 +10,7 @@
     "SparkFun": "https://www.sparkfun.com/m2-5-0-45x8mm-machine-screw-phillips-head.html",
     "Little Bird": "https://littlebirdelectronics.com.au/products/phillips-machine-screw-m2-5-0-45x8mm"
   },
+  "price": { "usDollars": 0.15, "shop": "SparkFun", "read": "2027-01-02" },
   "millimetres": {
     "width": {
       "value": 5,

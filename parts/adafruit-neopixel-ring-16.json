@@ -10,6 +10,7 @@
     "Adafruit": "https://www.adafruit.com/product/1463",
     "The Pi Hut": "https://thepihut.com/products/adafruit-neopixel-ring-16-x-5050-rgb-led-with-integrated-drivers"
   },
+  "price": { "usDollars": 9.95, "shop": "Adafruit", "read": "2026-10-26" },
   "millimetres": {
     "width": {
       "value": 44.45,

@@ -10,6 +10,7 @@
     "Adafruit": "https://www.adafruit.com/product/5880",
     "The Pi Hut": "https://thepihut.com/products/adafruit-i2c-stemma-qt-rotary-encoder-breakout-with-encoder-stemma-qt-qwiic"
   },
+  "price": { "usDollars": 7.95, "shop": "Adafruit", "read": "2026-10-25" },
   "millimetres": {
     "width": {
       "value": 25.4,

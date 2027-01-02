@@ -10,6 +10,7 @@
     "Pololu": "https://www.pololu.com/product/1075",
     "Core Electronics": "https://core-electronics.com.au/machine-screw-m3-5mm-length-phillips-25-pack.html"
   },
+  "price": { "usDollars": 1.85, "shop": "Pololu", "read": "2026-12-02" },
   "millimetres": {
     "width": {
       "value": null,

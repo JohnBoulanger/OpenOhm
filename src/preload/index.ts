@@ -1,10 +1,13 @@
 import { contextBridge, ipcRenderer } from "electron";
+import type { Gadget } from "../gadget/gadget";
+import type { Drawer } from "../gadget/shoppingList";
 import type { Choice } from "../main/ai/choice";
 import type { Claude } from "../main/ai/claude";
 import type { OpenedGadget } from "../main/gadgets/actions";
 import type { SavedGadget } from "../main/gadgets/library";
+import type { Swaps } from "../main/parts/swap";
 
-export type { Claude, OpenedGadget, SavedGadget };
+export type { Claude, OpenedGadget, SavedGadget, Swaps };
 
 const actions = {
   savedAI: () => ipcRenderer.invoke("saved-ai") as Promise<Choice | "first-time">,
@@ -14,6 +17,12 @@ const actions = {
   getClaudeCode: () => ipcRenderer.invoke("get-claude-code") as Promise<void>,
   savedGadgets: () => ipcRenderer.invoke("saved-gadgets") as Promise<SavedGadget[]>,
   openGadget: (id: string) => ipcRenderer.invoke("open-gadget", id) as Promise<OpenedGadget>,
+  drawer: () => ipcRenderer.invoke("drawer") as Promise<Drawer>,
+  putInDrawer: (part: string, count: number) =>
+    ipcRenderer.invoke("put-in-drawer", part, count) as Promise<Drawer>,
+  swaps: (gadget: Gadget) => ipcRenderer.invoke("swaps", gadget) as Promise<Swaps>,
+  swapPart: (id: string, from: string, to: string) =>
+    ipcRenderer.invoke("swap-part", id, from, to) as Promise<Gadget | undefined>,
 };
 
 declare global {

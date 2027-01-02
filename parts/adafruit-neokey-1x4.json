@@ -10,6 +10,7 @@
     "Adafruit": "https://www.adafruit.com/product/4980",
     "Pimoroni": "https://shop.pimoroni.com/products/neokey-1x4-qt-i2c-four-mechanical-key-switches-with-neopixels-stemma-qt-qwiic"
   },
+  "price": { "usDollars": 9.95, "shop": "Adafruit", "read": "2026-10-26" },
   "millimetres": {
     "width": {
       "value": 76.2,

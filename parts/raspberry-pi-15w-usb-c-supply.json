@@ -10,6 +10,7 @@
     "Adafruit": "https://www.adafruit.com/product/4298",
     "DigiKey": "https://www.digikey.com/es/products/detail/raspberry-pi/SC0218/10258759"
   },
+  "price": { "usDollars": 8.74, "shop": "Adafruit", "read": "2026-10-26" },
   "millimetres": {
     "width": {
       "value": 45,

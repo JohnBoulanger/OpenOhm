@@ -10,6 +10,9 @@
     "Pimoroni": "https://shop.pimoroni.com/en-us/products/keycaps-for-kailh-mechanical-keyboard-switches-pack-of-16",
     "Core Electronics": "https://core-electronics.com.au/keycaps-for-mx-mechanical-keyboard-switches-pack-of-16-kit17-white.html"
   },
+  "price": {
+    "missing": "Pimoroni has retired these keycaps, and its page no longer shows a price."
+  },
   "millimetres": {
     "width": {
       "value": 18.5,
