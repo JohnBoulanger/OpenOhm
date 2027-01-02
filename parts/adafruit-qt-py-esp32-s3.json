@@ -1,0 +1,149 @@
+{
+  "name": "QT Py ESP32-S3",
+  "maker": "Adafruit",
+  "makerNumber": "5426",
+  "does": "A tiny board that runs your code and joins your Wi-Fi.",
+  "picture": {
+    "missing": "Nobody has drawn this board yet."
+  },
+  "shops": {
+    "Adafruit": "https://www.adafruit.com/product/5426",
+    "DigiKey": "https://www.digikey.ca/en/products/detail/adafruit-industries-llc/5426/21283802"
+  },
+  "millimetres": {
+    "width": {
+      "value": 17.8,
+      "datasheet": "https://www.adafruit.com/product/5426",
+      "says": "Product Dimensions: 21.7mm x 17.8mm x 5.7mm"
+    },
+    "depth": {
+      "value": 21.7,
+      "datasheet": "https://www.adafruit.com/product/5426",
+      "says": "Product Dimensions: 21.7mm x 17.8mm x 5.7mm"
+    },
+    "height": {
+      "value": 5.7,
+      "datasheet": "https://www.adafruit.com/product/5426",
+      "says": "Product Dimensions: 21.7mm x 17.8mm x 5.7mm"
+    }
+  },
+  "pins": [
+    {
+      "names": ["VBUS"],
+      "does": "power in",
+      "volts": {
+        "min": {
+          "value": null,
+          "missing": "Adafruit's pages don't give the lowest USB voltage the board works from."
+        },
+        "max": {
+          "value": null,
+          "missing": "Adafruit's pages don't give the highest USB voltage the board can take."
+        }
+      },
+      "maxAmps": {
+        "value": null,
+        "missing": "Adafruit's pages give the sleep current, but not the most the board draws."
+      }
+    },
+    {
+      "names": ["5V"],
+      "does": "power out",
+      "volts": {
+        "value": 5,
+        "datasheet": "https://learn.adafruit.com/adafruit-qt-py-esp32-s3/pinouts",
+        "says": "This is 5V out from the USB port."
+      },
+      "maxAmps": {
+        "value": null,
+        "missing": "Adafruit's page mentions 1A peak and about 500mA next to this pin, but it isn't clear whether that is for power going out of it or into it."
+      }
+    },
+    {
+      "names": ["3V"],
+      "does": "power out",
+      "volts": {
+        "value": 3.3,
+        "datasheet": "https://learn.adafruit.com/adafruit-qt-py-esp32-s3/pinouts",
+        "says": "These pins are the output from the 3.3V regulator, they can supply 600mA peak."
+      },
+      "maxAmps": {
+        "value": 0.6,
+        "datasheet": "https://learn.adafruit.com/adafruit-qt-py-esp32-s3/pinouts",
+        "says": "These pins are the output from the 3.3V regulator, they can supply 600mA peak."
+      }
+    },
+    {
+      "names": ["GND"],
+      "does": "ground"
+    },
+    {
+      "names": [
+        "A0",
+        "A1",
+        "A2",
+        "A3",
+        "SDA",
+        "SCL",
+        "TX",
+        "RX",
+        "SCK",
+        "MI",
+        "MO",
+        "SDA1",
+        "SCL1"
+      ],
+      "does": "signal",
+      "sends": {
+        "min": {
+          "value": 2.64,
+          "datasheet": "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf#page=65",
+          "says": "High-level output voltage 0.8 × VDD"
+        },
+        "max": {
+          "value": 3.3,
+          "datasheet": "https://learn.adafruit.com/adafruit-qt-py-esp32-s3/pinouts",
+          "says": "These pins are the output from the 3.3V regulator, they can supply 600mA peak."
+        }
+      },
+      "reads": {
+        "onFrom": {
+          "value": 2.475,
+          "datasheet": "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf#page=65",
+          "says": "High-level input voltage 0.75 × VDD"
+        },
+        "max": {
+          "value": 3.6,
+          "datasheet": "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf#page=65",
+          "says": "High-level input voltage 0.75 × VDD — VDD + 0.3 V"
+        }
+      }
+    }
+  ],
+  "loosePins": [
+    "5V",
+    "GND",
+    "3V",
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "SDA",
+    "SCL",
+    "TX",
+    "RX",
+    "SCK",
+    "MI",
+    "MO"
+  ],
+  "plugs": {
+    "USB-C": {
+      "fits": "USB-C",
+      "pins": ["VBUS", "GND"]
+    },
+    "STEMMA QT": {
+      "fits": "JST SH 4-pin",
+      "pins": ["GND", "3V", "SDA1", "SCL1"]
+    }
+  }
+}

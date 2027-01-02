@@ -1,8 +1,16 @@
 import { expect, test } from "vitest";
 import { z } from "zod";
-import { partSchema } from "./part";
+import { partSchema, type Part } from "./part";
 
 const parts = import.meta.glob("../../parts/*.json", { eager: true, import: "default" });
+const pictures = import.meta.glob("../../parts/pictures/*.webp", { query: "?url" });
+const board = parts["../../parts/adafruit-qt-py-esp32-s3.json"] as Part;
+
+function problemsAfter(change: (part: Part) => void) {
+  const part = structuredClone(board);
+  change(part);
+  return partSchema.safeParse(part).error?.issues.map(({ message }) => message) ?? [];
+}
 
 test("every number in parts/ has a link to the maker's datasheet", () => {
   const problems = Object.entries(parts).flatMap(([file, part]) => {
@@ -10,4 +18,62 @@ test("every number in parts/ has a link to the maker's datasheet", () => {
     return error ? [`${file}\n${z.prettifyError(error)}`] : [];
   });
   expect(problems.join("\n\n")).toBe("");
+});
+
+test("every picture a part names is in parts/pictures/", () => {
+  const named = Object.values(parts as Record<string, Part>).flatMap(({ picture }) =>
+    typeof picture === "string" ? [`../../parts/${picture}`] : [],
+  );
+  expect(named.filter((file) => !(file in pictures))).toEqual([]);
+});
+
+const howToWriteANumber =
+  'Write this number as {"value": 5, "datasheet": "https://…", "says": "the datasheet\'s own words"}. If the datasheet doesn\'t say, write {"value": null, "missing": "what you couldn\'t find"}.';
+
+test.each<[string, (part: Part) => void, string]>([
+  [
+    "a number with no datasheet link",
+    (part) => Reflect.deleteProperty(part.millimetres.width, "datasheet"),
+    howToWriteANumber,
+  ],
+  [
+    "a link that isn't https",
+    (part) =>
+      Object.assign(part.millimetres.width, { datasheet: "http://example.com/datasheet.pdf" }),
+    "Add the https link to the page of the maker's datasheet that gives this number.",
+  ],
+  [
+    "a number without the datasheet's words",
+    (part) => Object.assign(part.millimetres.width, { says: " " }),
+    "Copy the words from the datasheet that give this number.",
+  ],
+  ["a bare number", (part) => Object.assign(part.millimetres, { width: 17.8 }), howToWriteANumber],
+  [
+    "an empty number with no reason",
+    (part) => Object.assign(part.millimetres, { width: { value: null } }),
+    howToWriteANumber,
+  ],
+  [
+    "a part with one shop",
+    (part) => Reflect.deleteProperty(part.shops, "DigiKey"),
+    "List at least two shops that sell this part.",
+  ],
+  [
+    "a picture from somewhere else",
+    (part) => (part.picture = "https://example.com/board.webp"),
+    'Name a picture we made, like "pictures/knob.webp". If there isn\'t one yet, write {"missing": "why"}.',
+  ],
+  ["a pin described twice", (part) => part.pins[0]!.names.push("GND"), '"GND" is described twice.'],
+  [
+    "a plug with a pin nobody described",
+    (part) => part.plugs["USB-C"]!.pins.push("D+"),
+    'Nothing here says what "D+" does.',
+  ],
+  [
+    "a pin nothing can reach",
+    (part) => part.loosePins.splice(part.loosePins.indexOf("A3"), 1),
+    '"A3" isn\'t a loose pin or in a plug, so nothing can reach it.',
+  ],
+])("says what is wrong with %s", (_, change, reason) => {
+  expect(problemsAfter(change)).toEqual([reason]);
 });
