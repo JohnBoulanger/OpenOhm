@@ -6,3 +6,4 @@ website/
 docs/
 *.md
 package-lock.json
+src/main/ai/recordings/

@@ -1,0 +1,13 @@
+[
+  {
+    "question": "A cloud lamp that rains when it’s going to rain",
+    "reply": {
+      "is_error": false,
+      "result": "{\"name\":\"Drizzle Cloud\",\"about\":\"A fluffy cloud lamp that checks the weather forecast and drips real water or lights up with falling raindrops when rain is on the way.\"}",
+      "structured_output": {
+        "name": "Drizzle Cloud",
+        "about": "A fluffy cloud lamp that checks the weather forecast and drips real water or lights up with falling raindrops when rain is on the way."
+      }
+    }
+  }
+]

@@ -19,6 +19,7 @@
     "lint": "eslint --max-warnings 0 . && prettier --check . && knip && jscpd .",
     "format": "prettier --write .",
     "test": "vitest run",
+    "record": "vitest run --mode record",
     "test:app": "playwright test",
     "approve": "playwright test --update-snapshots",
     "check:code": "npm run typecheck && npm run lint && npm test",
