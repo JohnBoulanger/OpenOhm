@@ -8,7 +8,6 @@ import type { OpenedGadget } from "../main/gadgets/actions";
 import type { SavedGadget } from "../main/gadgets/library";
 import type { Swaps } from "../main/parts/swap";
 
-export type { Claude, Drawing, OpenedGadget, SavedGadget };
 export type { Claude, OpenedGadget, SavedGadget, Swaps };
 
 const actions = {
