@@ -250,6 +250,86 @@
           "says": "Measured in the 3D model, which lies keys down: lowest point z 4.53, STEMMA QT socket z 1.57 to 4.53"
         }
       }
+    },
+    "loosePins": {
+      "VIN": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": 31.75,
+          "datasheet": "https://github.com/adafruit/Adafruit-NeoKey-1x4-PCB/blob/54262bcfc402392ed569482824f7cf7e87473f18/Adafruit%20NeoKey%201x4%20QT%20I2C.brd",
+          "says": "element name=\"JP5\" x=\"38.1\" y=\"1.905\" rot=\"MR0\", pad name=\"1\" x=\"-6.35\"; the board is x=\"0\" to x=\"76.2\", drawn from underneath"
+        },
+        "fromFront": {
+          "value": 1.905,
+          "datasheet": "https://github.com/adafruit/Adafruit-NeoKey-1x4-PCB/blob/54262bcfc402392ed569482824f7cf7e87473f18/Adafruit%20NeoKey%201x4%20QT%20I2C.brd",
+          "says": "element name=\"JP5\" x=\"38.1\" y=\"1.905\" rot=\"MR0\", pad name=\"1\" x=\"-6.35\"; the board's front edge is at y=\"0\""
+        }
+      },
+      "3": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": 34.29,
+          "datasheet": "https://github.com/adafruit/Adafruit-NeoKey-1x4-PCB/blob/54262bcfc402392ed569482824f7cf7e87473f18/Adafruit%20NeoKey%201x4%20QT%20I2C.brd",
+          "says": "element name=\"JP5\" x=\"38.1\" y=\"1.905\" rot=\"MR0\", pad name=\"2\" x=\"-3.81\"; the board is x=\"0\" to x=\"76.2\", drawn from underneath"
+        },
+        "fromFront": {
+          "value": 1.905,
+          "datasheet": "https://github.com/adafruit/Adafruit-NeoKey-1x4-PCB/blob/54262bcfc402392ed569482824f7cf7e87473f18/Adafruit%20NeoKey%201x4%20QT%20I2C.brd",
+          "says": "element name=\"JP5\" x=\"38.1\" y=\"1.905\" rot=\"MR0\", pad name=\"2\" x=\"-3.81\"; the board's front edge is at y=\"0\""
+        }
+      },
+      "-": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": 36.83,
+          "datasheet": "https://github.com/adafruit/Adafruit-NeoKey-1x4-PCB/blob/54262bcfc402392ed569482824f7cf7e87473f18/Adafruit%20NeoKey%201x4%20QT%20I2C.brd",
+          "says": "element name=\"JP5\" x=\"38.1\" y=\"1.905\" rot=\"MR0\", pad name=\"3\" x=\"-1.27\"; the board is x=\"0\" to x=\"76.2\", drawn from underneath"
+        },
+        "fromFront": {
+          "value": 1.905,
+          "datasheet": "https://github.com/adafruit/Adafruit-NeoKey-1x4-PCB/blob/54262bcfc402392ed569482824f7cf7e87473f18/Adafruit%20NeoKey%201x4%20QT%20I2C.brd",
+          "says": "element name=\"JP5\" x=\"38.1\" y=\"1.905\" rot=\"MR0\", pad name=\"3\" x=\"-1.27\"; the board's front edge is at y=\"0\""
+        }
+      },
+      "C": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": 39.37,
+          "datasheet": "https://github.com/adafruit/Adafruit-NeoKey-1x4-PCB/blob/54262bcfc402392ed569482824f7cf7e87473f18/Adafruit%20NeoKey%201x4%20QT%20I2C.brd",
+          "says": "element name=\"JP5\" x=\"38.1\" y=\"1.905\" rot=\"MR0\", pad name=\"4\" x=\"1.27\"; the board is x=\"0\" to x=\"76.2\", drawn from underneath"
+        },
+        "fromFront": {
+          "value": 1.905,
+          "datasheet": "https://github.com/adafruit/Adafruit-NeoKey-1x4-PCB/blob/54262bcfc402392ed569482824f7cf7e87473f18/Adafruit%20NeoKey%201x4%20QT%20I2C.brd",
+          "says": "element name=\"JP5\" x=\"38.1\" y=\"1.905\" rot=\"MR0\", pad name=\"4\" x=\"1.27\"; the board's front edge is at y=\"0\""
+        }
+      },
+      "D": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": 41.91,
+          "datasheet": "https://github.com/adafruit/Adafruit-NeoKey-1x4-PCB/blob/54262bcfc402392ed569482824f7cf7e87473f18/Adafruit%20NeoKey%201x4%20QT%20I2C.brd",
+          "says": "element name=\"JP5\" x=\"38.1\" y=\"1.905\" rot=\"MR0\", pad name=\"5\" x=\"3.81\"; the board is x=\"0\" to x=\"76.2\", drawn from underneath"
+        },
+        "fromFront": {
+          "value": 1.905,
+          "datasheet": "https://github.com/adafruit/Adafruit-NeoKey-1x4-PCB/blob/54262bcfc402392ed569482824f7cf7e87473f18/Adafruit%20NeoKey%201x4%20QT%20I2C.brd",
+          "says": "element name=\"JP5\" x=\"38.1\" y=\"1.905\" rot=\"MR0\", pad name=\"5\" x=\"3.81\"; the board's front edge is at y=\"0\""
+        }
+      },
+      "INT": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": 44.45,
+          "datasheet": "https://github.com/adafruit/Adafruit-NeoKey-1x4-PCB/blob/54262bcfc402392ed569482824f7cf7e87473f18/Adafruit%20NeoKey%201x4%20QT%20I2C.brd",
+          "says": "element name=\"JP5\" x=\"38.1\" y=\"1.905\" rot=\"MR0\", pad name=\"6\" x=\"6.35\"; the board is x=\"0\" to x=\"76.2\", drawn from underneath"
+        },
+        "fromFront": {
+          "value": 1.905,
+          "datasheet": "https://github.com/adafruit/Adafruit-NeoKey-1x4-PCB/blob/54262bcfc402392ed569482824f7cf7e87473f18/Adafruit%20NeoKey%201x4%20QT%20I2C.brd",
+          "says": "element name=\"JP5\" x=\"38.1\" y=\"1.905\" rot=\"MR0\", pad name=\"6\" x=\"6.35\"; the board's front edge is at y=\"0\""
+        }
+      }
     }
   },
   "pins": [

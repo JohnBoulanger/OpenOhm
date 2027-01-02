@@ -75,6 +75,8 @@ export function placedParts(gadget: Gadget, library: Partial<Record<string, Part
 export const standsOnEdge = ({ held: { outward } }: Placed) =>
   outward !== "top" && outward !== "bottom";
 
+export const gripped = (one: Placed) => one.held.screwHoles.length < (standsOnEdge(one) ? 1 : 2);
+
 const onRoundSide = (gadget: Gadget, wall: Side) =>
   gadget.case.shape === "round" && wall !== "top" && wall !== "bottom";
 
@@ -144,6 +146,9 @@ export function putOnWall(one: Placed, inner: number) {
 
 export type Frame = ReturnType<typeof putOnWall>;
 
+const facesLid = (wall: Side, opens: Side) =>
+  axisOf(facing[wall].out) === axisOf(facing[opens].out);
+
 export function reasonsNot(
   one: Placed,
   gadget: Gadget,
@@ -169,14 +174,31 @@ export function reasonsNot(
       say(`The ${part.name} is too wide for this case.`);
   }
 
+  const lid = facing[opens];
+  const coversSocket = (covered: (axis: number) => boolean) => {
+    const blocked = Object.entries(held.sockets).find(([, { side }]) =>
+      covered(axisOf(facing[side].out)),
+    );
+    if (gripped(one) && blocked)
+      say(
+        `The ${part.name} has no screw holes, and holding its edges would cover its "${blocked[0]}" socket.`,
+      );
+  };
+
   if (!standsOnEdge(one)) {
-    if (held.screwHoles.length < 2)
-      say(`The ${part.name} has no screw holes, so OpenOhm can't hold it against a wall yet.`);
+    coversSocket((axis) => axis !== 2);
+    if (gripped(one) && held.gap && mm(held.gap) > 0)
+      say(
+        `The ${part.name} has to stay back from the wall, and it has no screw holes to hold it there.`,
+      );
+    if (gripped(one) && wallBehind(one) < wallThickness && !facesLid(place.wall, opens))
+      say(
+        `The ${part.name} sits in a thin part of the wall, so it can't slide in. Put it on the ${lid.opposite}.`,
+      );
     return reasons;
   }
 
-  const lid = facing[opens];
-  if (place.wall === opens || place.wall === lid.opposite)
+  if (facesLid(place.wall, opens))
     say(
       `The case opens at the ${opens}, so the ${part.name} can't stand on the ${place.wall}. Put it on another wall.`,
     );
@@ -184,12 +206,6 @@ export function reasonsNot(
     say(`Turn the ${part.name} a quarter, so it lies flat when the case is open.`);
 
   const beside = axisOf(facing[held.outward].right);
-  const blocked = Object.entries(held.sockets).find(
-    ([, { side }]) => axisOf(facing[side].out) === beside,
-  );
-  if (held.screwHoles.length === 0 && blocked)
-    say(
-      `The ${part.name} has no screw holes, and holding its edges would cover its "${blocked[0]}" socket.`,
-    );
+  coversSocket((axis) => axis === beside);
   return reasons;
 }

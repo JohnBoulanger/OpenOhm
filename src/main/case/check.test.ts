@@ -7,7 +7,18 @@ import { checkCase } from "./check";
 import { checkFit } from "./fits";
 import { checkPrint } from "./printable";
 import { kit } from "./shapes";
-import { changed, fact, library, pad, plugSizes, qtPy, turnToFront, wire } from "./testPad";
+import {
+  changed,
+  fact,
+  lamp,
+  library,
+  pad,
+  plugSizes,
+  qtPy,
+  turnToFront,
+  wire,
+  withSecondRing,
+} from "./testPad";
 
 vi.setConfig({ testTimeout: 30_000 });
 
@@ -53,16 +64,19 @@ test("the shortcut pad's case passes", async () => {
   });
 });
 
-test.each<[string, (gadget: Gadget) => void]>([
+test.each<[string, Gadget]>([
   [
     "a round case",
-    (gadget) => {
+    changed((gadget) => {
       gadget.case = { shape: "round", colour: "cream", millimetres: { across: 100, height: 42 } };
-    },
+    }),
   ],
-  ["a case that opens at the back", turnToFront],
-])("%s passes", async (_, change) => {
-  const gadget = changed(change);
+  ["a case that opens at the back", changed(turnToFront)],
+  ["the weather lamp, with wires soldered on", lamp],
+  ["a light ring on the front", withSecondRing({ wall: "front", right: 0, up: 0, turn: 0 })],
+  ["a light ring on its side", withSecondRing({ wall: "left", right: 20, up: -3, turn: 90 })],
+  ["a light ring that comes off", withSecondRing({ wall: "bottom", right: 0, up: -25, turn: 0 })],
+])("%s passes", async (_, gadget) => {
   const { problems, unmeasured } = await checkCase(gadget, library, plugSizes, await draw(gadget));
   expect([...problems, ...unmeasured]).toEqual([]);
 });
@@ -162,11 +176,18 @@ test.each<[string, (gadget: Gadget) => void, Partial<Record<string, Part>>, Plug
     "connections.keys-to-brain: OpenOhm doesn't know which cable this is.",
   ],
   [
-    "a wire on a loose pin",
+    "a pin the part doesn't have",
+    (gadget) => (gadget.connections["keys-to-brain"]!.from = "brain.A9"),
+    {},
+    plugSizes,
+    'connections.keys-to-brain: OpenOhm doesn\'t know where "brain.A9" is on the QT Py ESP32-S3.',
+  ],
+  [
+    "a cable with plugs on a loose pin",
     (gadget) => (gadget.connections["keys-to-brain"]!.from = "brain.A3"),
     {},
     plugSizes,
-    'connections.keys-to-brain: OpenOhm doesn\'t know where "brain.A3" is on the QT Py ESP32-S3.',
+    "connections.keys-to-brain: OpenOhm doesn't know what is on the ends of the STEMMA QT cable, 100 mm.",
   ],
   [
     "a cable that leaves the case",
@@ -177,6 +198,18 @@ test.each<[string, (gadget: Gadget) => void, Partial<Record<string, Part>>, Plug
   ],
 ])("says it couldn't measure %s", (_, change, parts, plugs, reason) => {
   expect(fit(changed(change), made, parts, plugs).unmeasured).toContain(reason);
+});
+
+test("finds a push-on wire that the board's rails are in the way of", async () => {
+  const pushOn = { ...library["jumper-wires"]!, wireEnds: "test" };
+  const plugs = {
+    ...plugSizes,
+    test: { width: fact(2.5), height: fact(2.5), length: fact(14) },
+  };
+  const { problems } = fit(lamp, await draw(lamp), { "jumper-wires": pushOn }, plugs);
+  expect(problems).toContain(
+    'connections.ring-data: The cable needs 18 mm of room at "brain.A3", and the bottom of the case leaves 0 mm.',
+  );
 });
 
 test("something it couldn't measure never passes", async () => {

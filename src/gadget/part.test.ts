@@ -82,7 +82,10 @@ test.each<[string, (part: Part) => void, string]>([
   ],
   [
     "a pin nothing can reach",
-    (part) => part.loosePins.splice(part.loosePins.indexOf("A3"), 1),
+    (part) => {
+      part.loosePins.splice(part.loosePins.indexOf("A3"), 1);
+      Reflect.deleteProperty(held(part).loosePins, "A3");
+    },
     '"A3" isn\'t a loose pin or in a plug, so nothing can reach it.',
   ],
   [
@@ -99,6 +102,25 @@ test.each<[string, (part: Part) => void, string]>([
     "a position for a plug the part doesn't have",
     (part) => (held(part).sockets.HDMI = held(part).sockets["USB-C"]!),
     'There is no plug called "HDMI".',
+  ],
+  [
+    "a loose pin with no position",
+    (part) => Reflect.deleteProperty(held(part).loosePins, "A3"),
+    'Say where the loose pin "A3" sits.',
+  ],
+  [
+    "a position for a loose pin the part doesn't have",
+    (part) => (held(part).loosePins.A9 = held(part).loosePins.A3!),
+    'There is no loose pin called "A9".',
+  ],
+  [
+    "a wire that doesn't say what is on its ends",
+    (part) => {
+      part.pins.push({ does: "carries", names: ["wire"], maxAmps: part.millimetres.width });
+      part.loosePins.push("wire");
+      held(part).loosePins.wire = held(part).loosePins.A3!;
+    },
+    'Name what is on the wire\'s ends, from plugs/sizes.json. Write "bare" for a wire you solder.',
   ],
   [
     "an opening on a side that faces in",

@@ -1,0 +1,485 @@
+{
+  "name": "NeoPixel Ring 16",
+  "maker": "Adafruit",
+  "makerNumber": "1463",
+  "does": "Sixteen lights in a circle that can each be any colour. Its wires have to be soldered on.",
+  "picture": {
+    "missing": "Nobody has drawn this part yet."
+  },
+  "shops": {
+    "Adafruit": "https://www.adafruit.com/product/1463",
+    "The Pi Hut": "https://thepihut.com/products/adafruit-neopixel-ring-16-x-5050-rgb-led-with-integrated-drivers"
+  },
+  "millimetres": {
+    "width": {
+      "value": 44.45,
+      "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+      "says": "Board outline (layer 20): circle x=\"0\" y=\"0\" radius=\"22.225\""
+    },
+    "depth": {
+      "value": 44.45,
+      "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+      "says": "Board outline (layer 20): circle x=\"0\" y=\"0\" radius=\"22.225\""
+    },
+    "height": {
+      "value": 2.97,
+      "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/1463%2016x%20NeoPixel%20Ring/Adafruit%20NeoPixel%20Ring%2016%20B.stl",
+      "says": "Measured in the 3D model: z 0.00 to 2.97"
+    }
+  },
+  "inCase": {
+    "outward": "top",
+    "board": {
+      "bottom": {
+        "value": 0,
+        "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/1463%2016x%20NeoPixel%20Ring/Adafruit%20NeoPixel%20Ring%2016%20B.stl",
+        "says": "Measured in the 3D model: lowest point and underside of the board z 0.00"
+      },
+      "top": {
+        "value": 1.57,
+        "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/1463%2016x%20NeoPixel%20Ring/Adafruit%20NeoPixel%20Ring%2016%20B.stl",
+        "says": "Measured in the 3D model: top of the board z 1.57"
+      }
+    },
+    "screwHoles": [],
+    "openings": [
+      {
+        "at": {
+          "side": "top",
+          "fromLeft": {
+            "value": 22.225,
+            "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+            "says": "element name=\"LED1\" x=\"0\"; the ring's left edge is at x=\"-22.225\""
+          },
+          "fromFront": {
+            "value": 41.021,
+            "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+            "says": "element name=\"LED1\" y=\"18.796\"; the ring's front edge is at y=\"-22.225\""
+          }
+        },
+        "across": {
+          "value": 3.5,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/1463%2016x%20NeoPixel%20Ring/Adafruit%20NeoPixel%20Ring%2016%20B.stl",
+          "says": "Measured in the 3D model: the clear window on each light is 3.50 across"
+        }
+      },
+      {
+        "at": {
+          "side": "top",
+          "fromLeft": {
+            "value": 15.0876,
+            "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+            "says": "element name=\"LED2\" x=\"-7.1374\"; the ring's left edge is at x=\"-22.225\""
+          },
+          "fromFront": {
+            "value": 39.6494,
+            "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+            "says": "element name=\"LED2\" y=\"17.4244\"; the ring's front edge is at y=\"-22.225\""
+          }
+        },
+        "across": {
+          "value": 3.5,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/1463%2016x%20NeoPixel%20Ring/Adafruit%20NeoPixel%20Ring%2016%20B.stl",
+          "says": "Measured in the 3D model: the clear window on each light is 3.50 across"
+        }
+      },
+      {
+        "at": {
+          "side": "top",
+          "fromLeft": {
+            "value": 8.89,
+            "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+            "says": "element name=\"LED3\" x=\"-13.335\"; the ring's left edge is at x=\"-22.225\""
+          },
+          "fromFront": {
+            "value": 35.687,
+            "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+            "says": "element name=\"LED3\" y=\"13.462\"; the ring's front edge is at y=\"-22.225\""
+          }
+        },
+        "across": {
+          "value": 3.5,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/1463%2016x%20NeoPixel%20Ring/Adafruit%20NeoPixel%20Ring%2016%20B.stl",
+          "says": "Measured in the 3D model: the clear window on each light is 3.50 across"
+        }
+      },
+      {
+        "at": {
+          "side": "top",
+          "fromLeft": {
+            "value": 4.699,
+            "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+            "says": "element name=\"LED4\" x=\"-17.526\"; the ring's left edge is at x=\"-22.225\""
+          },
+          "fromFront": {
+            "value": 29.337,
+            "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+            "says": "element name=\"LED4\" y=\"7.112\"; the ring's front edge is at y=\"-22.225\""
+          }
+        },
+        "across": {
+          "value": 3.5,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/1463%2016x%20NeoPixel%20Ring/Adafruit%20NeoPixel%20Ring%2016%20B.stl",
+          "says": "Measured in the 3D model: the clear window on each light is 3.50 across"
+        }
+      },
+      {
+        "at": {
+          "side": "top",
+          "fromLeft": {
+            "value": 3.302,
+            "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+            "says": "element name=\"LED5\" x=\"-18.923\"; the ring's left edge is at x=\"-22.225\""
+          },
+          "fromFront": {
+            "value": 22.352,
+            "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+            "says": "element name=\"LED5\" y=\"0.127\"; the ring's front edge is at y=\"-22.225\""
+          }
+        },
+        "across": {
+          "value": 3.5,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/1463%2016x%20NeoPixel%20Ring/Adafruit%20NeoPixel%20Ring%2016%20B.stl",
+          "says": "Measured in the 3D model: the clear window on each light is 3.50 across"
+        }
+      },
+      {
+        "at": {
+          "side": "top",
+          "fromLeft": {
+            "value": 4.826,
+            "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+            "says": "element name=\"LED6\" x=\"-17.399\"; the ring's left edge is at x=\"-22.225\""
+          },
+          "fromFront": {
+            "value": 15.113,
+            "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+            "says": "element name=\"LED6\" y=\"-7.112\"; the ring's front edge is at y=\"-22.225\""
+          }
+        },
+        "across": {
+          "value": 3.5,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/1463%2016x%20NeoPixel%20Ring/Adafruit%20NeoPixel%20Ring%2016%20B.stl",
+          "says": "Measured in the 3D model: the clear window on each light is 3.50 across"
+        }
+      },
+      {
+        "at": {
+          "side": "top",
+          "fromLeft": {
+            "value": 8.8646,
+            "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+            "says": "element name=\"LED7\" x=\"-13.3604\"; the ring's left edge is at x=\"-22.225\""
+          },
+          "fromFront": {
+            "value": 8.9662,
+            "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+            "says": "element name=\"LED7\" y=\"-13.2588\"; the ring's front edge is at y=\"-22.225\""
+          }
+        },
+        "across": {
+          "value": 3.5,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/1463%2016x%20NeoPixel%20Ring/Adafruit%20NeoPixel%20Ring%2016%20B.stl",
+          "says": "Measured in the 3D model: the clear window on each light is 3.50 across"
+        }
+      },
+      {
+        "at": {
+          "side": "top",
+          "fromLeft": {
+            "value": 15.0876,
+            "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+            "says": "element name=\"LED8\" x=\"-7.1374\"; the ring's left edge is at x=\"-22.225\""
+          },
+          "fromFront": {
+            "value": 4.6736,
+            "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+            "says": "element name=\"LED8\" y=\"-17.5514\"; the ring's front edge is at y=\"-22.225\""
+          }
+        },
+        "across": {
+          "value": 3.5,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/1463%2016x%20NeoPixel%20Ring/Adafruit%20NeoPixel%20Ring%2016%20B.stl",
+          "says": "Measured in the 3D model: the clear window on each light is 3.50 across"
+        }
+      },
+      {
+        "at": {
+          "side": "top",
+          "fromLeft": {
+            "value": 22.098,
+            "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+            "says": "element name=\"LED9\" x=\"-0.127\"; the ring's left edge is at x=\"-22.225\""
+          },
+          "fromFront": {
+            "value": 3.175,
+            "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+            "says": "element name=\"LED9\" y=\"-19.05\"; the ring's front edge is at y=\"-22.225\""
+          }
+        },
+        "across": {
+          "value": 3.5,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/1463%2016x%20NeoPixel%20Ring/Adafruit%20NeoPixel%20Ring%2016%20B.stl",
+          "says": "Measured in the 3D model: the clear window on each light is 3.50 across"
+        }
+      },
+      {
+        "at": {
+          "side": "top",
+          "fromLeft": {
+            "value": 29.464,
+            "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+            "says": "element name=\"LED10\" x=\"7.239\"; the ring's left edge is at x=\"-22.225\""
+          },
+          "fromFront": {
+            "value": 4.572,
+            "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+            "says": "element name=\"LED10\" y=\"-17.653\"; the ring's front edge is at y=\"-22.225\""
+          }
+        },
+        "across": {
+          "value": 3.5,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/1463%2016x%20NeoPixel%20Ring/Adafruit%20NeoPixel%20Ring%2016%20B.stl",
+          "says": "Measured in the 3D model: the clear window on each light is 3.50 across"
+        }
+      },
+      {
+        "at": {
+          "side": "top",
+          "fromLeft": {
+            "value": 35.687,
+            "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+            "says": "element name=\"LED11\" x=\"13.462\"; the ring's left edge is at x=\"-22.225\""
+          },
+          "fromFront": {
+            "value": 8.763,
+            "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+            "says": "element name=\"LED11\" y=\"-13.462\"; the ring's front edge is at y=\"-22.225\""
+          }
+        },
+        "across": {
+          "value": 3.5,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/1463%2016x%20NeoPixel%20Ring/Adafruit%20NeoPixel%20Ring%2016%20B.stl",
+          "says": "Measured in the 3D model: the clear window on each light is 3.50 across"
+        }
+      },
+      {
+        "at": {
+          "side": "top",
+          "fromLeft": {
+            "value": 39.878,
+            "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+            "says": "element name=\"LED12\" x=\"17.653\"; the ring's left edge is at x=\"-22.225\""
+          },
+          "fromFront": {
+            "value": 14.986,
+            "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+            "says": "element name=\"LED12\" y=\"-7.239\"; the ring's front edge is at y=\"-22.225\""
+          }
+        },
+        "across": {
+          "value": 3.5,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/1463%2016x%20NeoPixel%20Ring/Adafruit%20NeoPixel%20Ring%2016%20B.stl",
+          "says": "Measured in the 3D model: the clear window on each light is 3.50 across"
+        }
+      },
+      {
+        "at": {
+          "side": "top",
+          "fromLeft": {
+            "value": 41.275,
+            "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+            "says": "element name=\"LED13\" x=\"19.05\"; the ring's left edge is at x=\"-22.225\""
+          },
+          "fromFront": {
+            "value": 21.971,
+            "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+            "says": "element name=\"LED13\" y=\"-0.254\"; the ring's front edge is at y=\"-22.225\""
+          }
+        },
+        "across": {
+          "value": 3.5,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/1463%2016x%20NeoPixel%20Ring/Adafruit%20NeoPixel%20Ring%2016%20B.stl",
+          "says": "Measured in the 3D model: the clear window on each light is 3.50 across"
+        }
+      },
+      {
+        "at": {
+          "side": "top",
+          "fromLeft": {
+            "value": 39.878,
+            "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+            "says": "element name=\"LED14\" x=\"17.653\"; the ring's left edge is at x=\"-22.225\""
+          },
+          "fromFront": {
+            "value": 29.464,
+            "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+            "says": "element name=\"LED14\" y=\"7.239\"; the ring's front edge is at y=\"-22.225\""
+          }
+        },
+        "across": {
+          "value": 3.5,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/1463%2016x%20NeoPixel%20Ring/Adafruit%20NeoPixel%20Ring%2016%20B.stl",
+          "says": "Measured in the 3D model: the clear window on each light is 3.50 across"
+        }
+      },
+      {
+        "at": {
+          "side": "top",
+          "fromLeft": {
+            "value": 35.814,
+            "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+            "says": "element name=\"LED15\" x=\"13.589\"; the ring's left edge is at x=\"-22.225\""
+          },
+          "fromFront": {
+            "value": 35.56,
+            "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+            "says": "element name=\"LED15\" y=\"13.335\"; the ring's front edge is at y=\"-22.225\""
+          }
+        },
+        "across": {
+          "value": 3.5,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/1463%2016x%20NeoPixel%20Ring/Adafruit%20NeoPixel%20Ring%2016%20B.stl",
+          "says": "Measured in the 3D model: the clear window on each light is 3.50 across"
+        }
+      },
+      {
+        "at": {
+          "side": "top",
+          "fromLeft": {
+            "value": 29.464,
+            "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+            "says": "element name=\"LED16\" x=\"7.239\"; the ring's left edge is at x=\"-22.225\""
+          },
+          "fromFront": {
+            "value": 39.7256,
+            "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+            "says": "element name=\"LED16\" y=\"17.5006\"; the ring's front edge is at y=\"-22.225\""
+          }
+        },
+        "across": {
+          "value": 3.5,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/1463%2016x%20NeoPixel%20Ring/Adafruit%20NeoPixel%20Ring%2016%20B.stl",
+          "says": "Measured in the 3D model: the clear window on each light is 3.50 across"
+        }
+      }
+    ],
+    "sockets": {},
+    "loosePins": {
+      "V+": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": 4.6736,
+          "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+          "says": "element name=\"JP3\" x=\"-17.5514\"; the ring's left edge is at x=\"-22.225\""
+        },
+        "fromFront": {
+          "value": 10.5918,
+          "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+          "says": "element name=\"JP3\" y=\"-11.6332\"; the ring's front edge is at y=\"-22.225\""
+        }
+      },
+      "G": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": 33.909,
+          "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+          "says": "element name=\"JP4\" x=\"11.684\"; the ring's left edge is at x=\"-22.225\""
+        },
+        "fromFront": {
+          "value": 4.699,
+          "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+          "says": "element name=\"JP4\" y=\"-17.526\"; the ring's front edge is at y=\"-22.225\""
+        }
+      },
+      "IN": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": 10.5918,
+          "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+          "says": "element name=\"JP1\" x=\"-11.6332\"; the ring's left edge is at x=\"-22.225\""
+        },
+        "fromFront": {
+          "value": 39.7764,
+          "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+          "says": "element name=\"JP1\" y=\"17.5514\"; the ring's front edge is at y=\"-22.225\""
+        }
+      },
+      "OUT": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": 26.3398,
+          "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+          "says": "element name=\"JP2\" x=\"4.1148\"; the ring's left edge is at x=\"-22.225\""
+        },
+        "fromFront": {
+          "value": 42.8752,
+          "datasheet": "https://github.com/adafruit/Adafruit-NeoPixel-Ring/blob/3d43edf8f1828cdbbd85560876027ded6257eae3/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd",
+          "says": "element name=\"JP2\" y=\"20.6502\"; the ring's front edge is at y=\"-22.225\""
+        }
+      }
+    }
+  },
+  "pins": [
+    {
+      "names": ["V+"],
+      "does": "power in",
+      "volts": {
+        "min": {
+          "value": 4,
+          "datasheet": "https://www.adafruit.com/product/1463",
+          "says": "Power the whole thing with 5VDC (4-7V works)"
+        },
+        "max": {
+          "value": 5.5,
+          "datasheet": "https://cdn-shop.adafruit.com/product-files/3094/Datasheet.pdf",
+          "says": "Power supply voltage VDD +3.7～+5.5 V",
+          "insteadOf": "Adafruit's page says 4-7V works, but its datasheet for the lights it fits now stops at 5.5 V."
+        }
+      },
+      "maxAmps": {
+        "value": 0.96,
+        "datasheet": "https://learn.adafruit.com/adafruit-neopixel-uberguide/power.md",
+        "says": "Each individual NeoPixel draws up to 60 milliamps at maximum brightness white (red + green + blue). That is 16 × 0.06 A."
+      }
+    },
+    {
+      "names": ["G"],
+      "does": "ground"
+    },
+    {
+      "names": ["IN"],
+      "does": "signal",
+      "reads": {
+        "onFrom": {
+          "value": 3.85,
+          "datasheet": "https://cdn-shop.adafruit.com/product-files/3094/Datasheet.pdf",
+          "says": "VIH 0.7*VDD, at the highest VDD of 5.5 V",
+          "insteadOf": "Adafruit's pages don't give signal levels for the ring. This is from the datasheet for its lights."
+        },
+        "max": {
+          "value": 4.5,
+          "datasheet": "https://cdn-shop.adafruit.com/product-files/3094/Datasheet.pdf",
+          "says": "Logic input voltage VIN -0.5～VDD+0.5 V, at the lowest VDD of 4 V",
+          "insteadOf": "Adafruit's pages don't give signal levels for the ring. This is from the datasheet for its lights."
+        }
+      }
+    },
+    {
+      "names": ["OUT"],
+      "does": "signal",
+      "sends": {
+        "min": {
+          "value": null,
+          "missing": "The light's datasheet gives the timing of its data output, but not its voltage."
+        },
+        "max": {
+          "value": null,
+          "missing": "The light's datasheet gives the timing of its data output, but not its voltage."
+        }
+      }
+    }
+  ],
+  "loosePins": ["V+", "G", "IN", "OUT"],
+  "plugs": {}
+}
