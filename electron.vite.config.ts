@@ -3,5 +3,10 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   main: {},
+  preload: {
+    build: {
+      rolldownOptions: { output: { format: "cjs", entryFileNames: "[name].cjs" } },
+    },
+  },
   renderer: { plugins: [react()] },
 });

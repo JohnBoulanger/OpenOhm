@@ -1,7 +1,7 @@
 import { Icon } from "./ui/Icon";
 import { Logo } from "./ui/Logo";
 
-export function Sidebar({ onHide }: { onHide: () => void }) {
+export function Sidebar({ isOn, onHide }: { isOn: boolean; onHide: () => void }) {
   return (
     <aside className="oo-sidebar" aria-label="Sidebar">
       <div className="sidebar-top">
@@ -27,7 +27,7 @@ export function Sidebar({ onHide }: { onHide: () => void }) {
         <h2>On the bench</h2>
         <p>Your gadgets will wait here.</p>
       </section>
-      <div className="sidebar-ai">No AI plugged in</div>
+      {!isOn && <div className="sidebar-ai">No AI plugged in</div>}
     </aside>
   );
 }

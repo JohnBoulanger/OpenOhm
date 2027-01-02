@@ -1,20 +1,27 @@
-export function Cord({ path }: { path: string }) {
+type CordProps = { path: string; on?: boolean; width?: number };
+
+export function Cord({ path, on = false, width = 7 }: CordProps) {
   return (
     <>
-      <path d={path} stroke="var(--ink)" strokeWidth="7" strokeLinecap="round" />
+      <path
+        d={path}
+        stroke={on ? "var(--on)" : "var(--ink)"}
+        strokeWidth={width}
+        strokeLinecap="round"
+      />
       <path
         d={path}
         stroke="var(--paper)"
-        strokeOpacity="0.24"
-        strokeWidth="1.4"
+        strokeOpacity={on ? 0.5 : 0.24}
+        strokeWidth={width * 0.2}
         strokeLinecap="round"
-        transform="translate(-0.9 -1.1)"
+        transform={`translate(${width * -0.13} ${width * -0.15})`}
       />
     </>
   );
 }
 
-export function Plug({ transform }: { transform: string }) {
+export function Plug({ transform, mains = false }: { transform: string; mains?: boolean }) {
   return (
     <g transform={transform}>
       <g fill="var(--ink)">
@@ -34,6 +41,7 @@ export function Plug({ transform }: { transform: string }) {
         fillOpacity="0.28"
       />
       <rect x="32.6" y="-5.5" width="4.6" height="11" rx="1.2" fill="var(--steel)" />
+      {mains && <path d="M37 -5h9v2.6h-9zM37 2.4h9v2.6h-9z" fill="var(--steel)" />}
     </g>
   );
 }

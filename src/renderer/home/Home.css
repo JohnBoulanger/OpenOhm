@@ -35,6 +35,17 @@
 .home-page .oo-chips button:hover {
   background: var(--deep);
 }
-.home-ask .oo-greeting img {
+.home-ask .oo-greeting > picture {
   margin-bottom: -3px;
+}
+.oo .home-ask .oo-button {
+  min-height: 56px;
+  border-radius: var(--radius-round);
+}
+.home-ai {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 14px;
+  color: var(--body);
 }

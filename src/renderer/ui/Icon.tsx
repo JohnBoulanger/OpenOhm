@@ -102,6 +102,11 @@ const shapes = {
       <path d="M5 8h14l-1 12H6zM9 8V7a3 3 0 016 0v1" />
     </>
   ),
+  plug: (
+    <>
+      <path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 01-12 0zM12 17v4" />
+    </>
+  ),
   usb: (
     <>
       <path d="M12 21V4M9 7l3-3 3 3M12 17l-5-3v-3M12 14l5-3V8" />
