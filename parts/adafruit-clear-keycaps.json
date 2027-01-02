@@ -32,18 +32,8 @@
       "says": "Height: 0.9cm"
     }
   },
-  "model": [
-    {
-      "from": [0, 0, 0],
-      "to": [18, 18, 4.5],
-      "colour": "#eef1f3"
-    },
-    {
-      "from": [3.1, 2, 4.5],
-      "to": [14.9, 16, 9],
-      "colour": "#eef1f3"
-    }
-  ],
+  "model": [{ "from": [0, 0, 0], "to": [18, 18, 9], "colour": "#eef1f3", "narrows": 2.5 }],
+  "goesOn": { "cherry-mx2a-red": 14.9 },
   "inCase": "loose",
   "pins": [],
   "loosePins": [],

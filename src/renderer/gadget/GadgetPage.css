@@ -13,24 +13,8 @@
 }
 .gadget-stage {
   display: grid;
-  place-items: center;
   min-width: 0;
   min-height: 0;
-  padding: 18px;
-}
-.oo .gadget-parts {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  width: 560px;
-  max-width: 100%;
-  max-height: 100%;
-  padding: 24px 28px;
-  overflow-y: auto;
-  scrollbar-width: thin;
-}
-.gadget-parts b {
-  display: block;
 }
 .gadget-chat {
   display: flex;

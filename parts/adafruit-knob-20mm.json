@@ -36,6 +36,7 @@
       "round": "z"
     }
   ],
+  "goesOn": { "adafruit-rotary-encoder-qt": 13.5 },
   "inCase": "loose",
   "pins": [],
   "loosePins": [],

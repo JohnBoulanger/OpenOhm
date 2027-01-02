@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from "react";
 import type { OpenedGadget } from "../../preload";
+import { Stage } from "./Stage";
 import { Parts } from "../parts/Parts";
 import { Steps, type Step } from "./Steps";
 import "./GadgetPage.css";
@@ -38,16 +39,7 @@ export function GadgetPage({ lead, opened, onChange }: Props) {
     <div className="gadget-page oo-stage">
       {bar}
       <main className="gadget-stage">
-        {gadget && (
-          <ul className="gadget-parts oo-panel" aria-label="Parts">
-            {Object.entries(gadget.parts).map(([id, { name, does }]) => (
-              <li key={id}>
-                <b>{name}</b>
-                <span className="oo-soft">{does}</span>
-              </li>
-            ))}
-          </ul>
-        )}
+        {"gadget" in opened && <Stage gadget={opened.gadget} pictures={opened.pictures} />}
       </main>
       <aside className="gadget-chat oo-panel" aria-label="Chat">
         <div className="oo-chat">

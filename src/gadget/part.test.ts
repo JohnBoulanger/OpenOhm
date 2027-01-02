@@ -33,6 +33,14 @@ test("every picture a part names is in parts/pictures/", () => {
   expect(named.filter((file) => !(file in pictures))).toEqual([]);
 });
 
+test("a part that goes on another one names a real part", () => {
+  const named = Object.values(parts as Record<string, Part>).flatMap(({ goesOn }) =>
+    Object.keys(goesOn ?? {}).map((id) => `../../parts/${id}.json`),
+  );
+  expect(named).not.toEqual([]);
+  expect(named.filter((file) => !(file in parts))).toEqual([]);
+});
+
 function held(part: Part) {
   if (part.inCase === "loose") throw new Error("This part is loose.");
   return part.inCase;
@@ -46,6 +54,11 @@ test.each<[string, (part: Part) => void, string]>([
     "a number with no datasheet link",
     (part) => Reflect.deleteProperty(part.millimetres.width, "datasheet"),
     howToWriteANumber,
+  ],
+  [
+    "a held part that also goes on another one",
+    (part) => Object.assign(part, { goesOn: { "adafruit-neokey-1x4": 1 } }),
+    "Only a loose part can go on another one. The case holds this one.",
   ],
   [
     "a link that isn't https",

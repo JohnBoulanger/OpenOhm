@@ -10,7 +10,7 @@ test("Saved gadgets wait on the bench, and open", async ({ page, computer, photo
   await bench.getByRole("button", { name: "Focus cube" }).click();
   await expect(page.getByRole("heading", { name: "Focus cube" })).toBeVisible();
   await expect(page.getByText("Press the knob, get 25 minutes")).toBeVisible();
-  await expect(page.getByRole("list", { name: "Parts" })).toContainText("The beeper");
+  await expect(page.getByRole("img", { name: "Focus cube in 3D" })).toBeVisible();
   await photo("1-a-saved-gadget");
 
   writeFileSync(
