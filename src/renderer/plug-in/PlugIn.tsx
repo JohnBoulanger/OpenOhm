@@ -111,8 +111,8 @@ export function PlugIn({ onLeave }: { onLeave: (ai: "claude" | "none") => void }
               <div className="oo-plug-in">
                 {socket}
                 <b className="words">Claude</b>
-                <span className="oo-status">
-                  <i className="oo-lamp" />
+                <span className="oo-tick">
+                  <Icon name="check" size={18} weight={2.6} />
                   On
                 </span>
               </div>

@@ -18,7 +18,7 @@ test.describe("With Claude Code signed in", () => {
     await expect(page).toHaveScreenshot("plugged-in.png");
 
     await page.getByRole("button", { name: "Make my first gadget" }).click();
-    await expect(page.getByText("Claude is on")).toBeVisible();
+    await expect(page.getByAltText("The OpenOhm bulb, lit and awake")).toBeVisible();
     await photo("3-home-lit");
     await expect(page).toHaveScreenshot("home-lit.png");
 
@@ -26,7 +26,7 @@ test.describe("With Claude Code signed in", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("What does your desk need?");
 
     await page.reload();
-    await expect(page.getByText("Claude is on")).toBeVisible();
+    await expect(page.getByAltText("The OpenOhm bulb, lit and awake")).toBeVisible();
   });
 });
 

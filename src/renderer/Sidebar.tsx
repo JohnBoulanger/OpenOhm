@@ -27,16 +27,7 @@ export function Sidebar({ isOn, onHide }: { isOn: boolean; onHide: () => void })
         <h2>On the bench</h2>
         <p>Your gadgets will wait here.</p>
       </section>
-      <div className="sidebar-ai">
-        {isOn ? (
-          <span className="oo-status">
-            <i className="oo-lamp" />
-            Claude is on
-          </span>
-        ) : (
-          "No AI plugged in"
-        )}
-      </div>
+      {!isOn && <div className="sidebar-ai">No AI plugged in</div>}
     </aside>
   );
 }

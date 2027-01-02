@@ -45,7 +45,7 @@
 .home-ai {
   display: flex;
   align-items: center;
-  gap: 13px;
+  gap: 9px;
   padding: 0 14px;
   color: var(--body);
 }

@@ -14,6 +14,13 @@ test("Home opens, takes an idea and fills the window", async ({ page, photo }) =
   await expect(page.getByRole("button", { name: "Start" })).toBeDisabled();
   await photo("2-idea-picked");
 
+  await request.press("Enter");
+  await expect(request).toHaveValue("A plant pot with a face that smiles until it needs water");
+  await request.fill("A lamp");
+  await request.press("Shift+Enter");
+  await expect(request).toHaveValue("A lamp\n");
+  await page.getByRole("button", { name: "A plant pot that gets thirsty" }).click();
+
   await page.getByRole("button", { name: "Hide the sidebar" }).click();
   await expect(page.getByRole("complementary")).toBeHidden();
   await expect(request).toHaveValue("A plant pot with a face that smiles until it needs water");

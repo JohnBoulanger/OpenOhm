@@ -56,7 +56,7 @@ export function Home({ isOn, onPlugIn }: { isOn: boolean; onPlugIn: () => void }
             <Bulb lit={false} height={214} />
           )}
         </div>
-        <div className="oo-prompt">
+        <form className="oo-prompt" onSubmit={(event) => event.preventDefault()}>
           <label>
             <span className="oo-hidden">Describe your gadget</span>
             <textarea
@@ -64,12 +64,18 @@ export function Home({ isOn, onPlugIn }: { isOn: boolean; onPlugIn: () => void }
               placeholder={ideas[0]?.request}
               value={request}
               onChange={(event) => setRequest(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing)
+                  return;
+                event.preventDefault();
+                event.currentTarget.form?.requestSubmit();
+              }}
             />
           </label>
           <div>
             {isOn ? (
               <span className="home-ai">
-                <i className="oo-lamp" />
+                <Icon name="plug" />
                 Claude
               </span>
             ) : (
@@ -77,11 +83,11 @@ export function Home({ isOn, onPlugIn }: { isOn: boolean; onPlugIn: () => void }
                 Plug in your AI
               </button>
             )}
-            <button type="button" className="oo-icon-button send" aria-label="Start" disabled>
+            <button type="submit" className="oo-icon-button send" aria-label="Start" disabled>
               <Icon name="send" size={28} weight={2.2} />
             </button>
           </div>
-        </div>
+        </form>
       </div>
       <div className="oo-chips">
         {ideas.map((idea) => (
