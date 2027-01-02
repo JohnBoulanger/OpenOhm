@@ -40,6 +40,8 @@ npm run dev
 
 `npm run check` runs every check that a pull request has to pass.
 
+The tests use saved replies from Claude, so they need no AI and no internet. `npm run record` asks Claude again and saves the new replies, using the Claude Code you are signed in to. Add part of a test file's name to record only that one, like `npm run record -- ask`.
+
 ## Questions and ideas
 
 Post them in [Discussions](https://github.com/JohnBoulanger/OpenOhm/discussions).

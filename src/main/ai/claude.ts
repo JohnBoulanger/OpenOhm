@@ -1,7 +1,9 @@
-import { spawn } from "node:child_process";
+import { execFile, spawn } from "node:child_process";
 import { accessSync, constants } from "node:fs";
 import { homedir } from "node:os";
 import { delimiter, isAbsolute, join } from "node:path";
+import { z } from "zod";
+import type { Send } from "./ask";
 
 export type Claude = "missing" | "signed-out" | "ready";
 
@@ -29,11 +31,14 @@ function canRun(path: string) {
   }
 }
 
-export async function lookForClaude(): Promise<Claude> {
-  const claude = places()
+const findClaude = () =>
+  places()
     .filter((folder) => isAbsolute(folder))
     .map((folder) => join(folder, program))
     .find(canRun);
+
+export async function lookForClaude(): Promise<Claude> {
+  const claude = findClaude();
   if (!claude) return "missing";
   return new Promise((resolve) => {
     spawn(claude, ["auth", "status", "--json"], {
@@ -46,3 +51,25 @@ export async function lookForClaude(): Promise<Claude> {
       .on("close", (code) => resolve(code === 0 ? "ready" : "signed-out"));
   });
 }
+
+export const sendToClaude: Send = async ({ instructions, question, shape }, stop) => {
+  const claude = findClaude();
+  if (!claude) return "Claude Code isn’t on this computer.";
+  const given = {
+    "--tools": "",
+    "--system-prompt": instructions,
+    "--output-format": "json",
+    "--json-schema": JSON.stringify(z.toJSONSchema(shape, { target: "draft-7" })),
+  };
+  const output = await new Promise<string>((resolve) => {
+    const { stdin } = execFile(
+      claude,
+      ["--print", "--safe-mode", "--no-session-persistence", ...Object.entries(given).flat()],
+      { cwd: homedir(), maxBuffer: Infinity, signal: stop, windowsHide: true },
+      (_, output, complaint) => resolve(output || complaint),
+    );
+    stdin?.on("error", () => undefined).end(question);
+  });
+  stop?.throwIfAborted();
+  return output;
+};
