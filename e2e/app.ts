@@ -27,7 +27,8 @@ export const test = base.extend<Fixtures>({
   app: async ({}, use, testInfo) => {
     const order = String(testInfo.line).padStart(4, "0");
     const app = await _electron.launch({
-      args: [".", "--force-device-scale-factor=2"],
+      executablePath: process.env.PACKAGED_APP,
+      args: [...(process.env.PACKAGED_APP ? [] : ["."]), "--force-device-scale-factor=2"],
       recordVideo: process.env.CI
         ? {
             dir: `evidence/video/${basename(testInfo.file)}-${order}`,
