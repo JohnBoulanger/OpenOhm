@@ -1,15 +1,7 @@
 import { expect, test } from "vitest";
 import { checkGadget } from "./check";
 import type { Gadget } from "./gadget";
-import { partSchema, type Part } from "./part";
-
-const files = import.meta.glob("../../parts/*.json", { eager: true, import: "default" });
-const library: Record<string, Part> = Object.fromEntries(
-  Object.entries(files).map(([file, part]) => [
-    file.replace(/^.*\/|\.json$/g, ""),
-    partSchema.parse(part),
-  ]),
-);
+import { library } from "./parts";
 
 const board = "adafruit-qt-py-rp2040";
 const computer = "usb-c-cable-from-computer";

@@ -3,6 +3,7 @@ import { app, BrowserWindow } from "electron";
 import icon from "../../resources/icon.png?asset";
 import windowsIcon from "../../resources/icon.ico?asset";
 import { offerAI } from "./ai/actions";
+import { offerGadgets } from "./gadgets/actions";
 
 function openWindow() {
   const window = new BrowserWindow({
@@ -39,8 +40,17 @@ app.on("activate", () => {
   if (BrowserWindow.getAllWindows().length === 0) void openWindow();
 });
 
-void app.whenReady().then(() => {
-  if (!app.isPackaged) app.dock?.setIcon(icon);
-  offerAI();
-  return openWindow();
+app.on("second-instance", () => {
+  const [window] = BrowserWindow.getAllWindows();
+  if (window?.isMinimized()) window.restore();
+  window?.focus();
 });
+
+if (app.requestSingleInstanceLock())
+  void app.whenReady().then(() => {
+    if (!app.isPackaged) app.dock?.setIcon(icon);
+    offerAI();
+    offerGadgets();
+    return openWindow();
+  });
+else app.quit();

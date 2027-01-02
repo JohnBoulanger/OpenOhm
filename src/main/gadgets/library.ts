@@ -1,5 +1,14 @@
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  statSync,
+} from "node:fs";
 import { basename, join } from "node:path";
+import { z } from "zod";
 import { move, writeFiles, type Files } from "./files";
 import { check, openSaved } from "./versions";
 
@@ -38,6 +47,31 @@ export function createGadget(library: string, files: Files) {
   const folder = freeFolder(library, folderName(name));
   move(started, folder);
   return folder;
+}
+
+function savedName(folder: string) {
+  try {
+    const text = readFileSync(join(folder, "gadget.json"), "utf8");
+    return z.object({ name: z.string().trim().min(1) }).parse(JSON.parse(text)).name;
+  } catch {
+    return basename(folder);
+  }
+}
+
+export type SavedGadget = { id: string; name: string };
+
+export function savedGadgets(library: string): SavedGadget[] {
+  if (!existsSync(library)) return [];
+  return readdirSync(library)
+    .filter((entry) => entry !== deletedFolder && !entry.startsWith(unfinished))
+    .flatMap((id) => {
+      const saved = statSync(join(library, id, "gadget.json"), { throwIfNoEntry: false });
+      return saved?.isFile()
+        ? [{ id, name: savedName(join(library, id)), changed: saved.mtimeMs }]
+        : [];
+    })
+    .sort((one, other) => other.changed - one.changed)
+    .map(({ id, name }) => ({ id, name }));
 }
 
 export function deleteGadget(library: string, folder: string) {
