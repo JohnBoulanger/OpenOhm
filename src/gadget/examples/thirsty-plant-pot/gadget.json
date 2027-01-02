@@ -1,0 +1,119 @@
+{
+  "format": 1,
+  "name": "Thirsty plant pot",
+  "about": "A plant pot with a face that smiles until it needs water.",
+  "parts": {
+    "brain": {
+      "library": "adafruit-qt-py-esp32-s3",
+      "name": "The brain",
+      "does": "Reads the soil and draws the face.",
+      "place": { "wall": "back", "right": 0, "up": 20, "turn": 0 }
+    },
+    "face": {
+      "library": "adafruit-rgb-matrix-13x9",
+      "name": "The face",
+      "does": "117 little lights that smile or frown.",
+      "place": { "wall": "front", "right": 0, "up": 15, "turn": 0 },
+      "shows": "pictures/smile.png"
+    },
+    "probe": {
+      "library": "adafruit-stemma-soil-sensor",
+      "name": "The soil probe",
+      "does": "Sits in the soil and feels how wet it is."
+    },
+    "face-cable": {
+      "library": "adafruit-stemma-qt-cable",
+      "name": "Short cable",
+      "does": "Joins the brain to the face. It only fits one way."
+    },
+    "probe-cable": {
+      "library": "adafruit-stemma-to-qt-cable",
+      "name": "Probe cable",
+      "does": "Joins the face to the soil probe. Each end fits only one of them."
+    },
+    "power": {
+      "library": "raspberry-pi-15w-usb-c-supply",
+      "name": "Power supply",
+      "does": "Plugs into the wall, like a phone charger."
+    }
+  },
+  "connections": {
+    "brain-to-face": {
+      "from": "brain.STEMMA QT",
+      "to": "face.STEMMA QT left",
+      "cable": "face-cable"
+    },
+    "face-to-probe": {
+      "from": "face.STEMMA QT right",
+      "to": "probe.STEMMA",
+      "cable": "probe-cable"
+    },
+    "power-to-brain": { "from": "power.USB-C", "to": "brain.USB-C" }
+  },
+  "case": {
+    "shape": "round",
+    "colour": "cream",
+    "millimetres": { "across": 130, "height": 120 }
+  },
+  "settings": {
+    "thirsty-below": {
+      "kind": "slider",
+      "name": "Thirsty below",
+      "value": 30,
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    "brightness": {
+      "kind": "slider",
+      "name": "Brightness",
+      "value": 40,
+      "min": 5,
+      "max": 100,
+      "unit": "%"
+    }
+  },
+  "code": [
+    {
+      "title": "Feels the soil",
+      "says": "Turns the probe's reading into a percentage.",
+      "file": "code/code.py",
+      "lines": [36, 38]
+    },
+    {
+      "title": "Picks a face",
+      "says": "A smile, or a frown when the soil is too dry.",
+      "file": "code/code.py",
+      "lines": [48, 49]
+    },
+    {
+      "title": "Waits a minute",
+      "says": "Soil dries slowly, so it looks once a minute.",
+      "file": "code/code.py",
+      "lines": [50, 50]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Plug the face into the brain",
+      "do": "Push one end of the short cable into the brain and the other into the left socket on the back of the face.",
+      "worked": "Both ends stay in when you tug the cable gently.",
+      "parts": ["brain", "face", "face-cable"],
+      "connections": ["brain-to-face"]
+    },
+    {
+      "title": "Plug in the soil probe",
+      "do": "Push the small end of the probe cable into the other socket on the face, and the big end into the probe.",
+      "worked": "Both ends stay in when you tug the cable gently.",
+      "parts": ["probe", "probe-cable"],
+      "connections": ["face-to-probe"]
+    },
+    {
+      "title": "Switch it on",
+      "do": "Put the probe in the soil and plug the power supply into the brain, then into the wall.",
+      "worked": "The face lights up.",
+      "parts": ["power"],
+      "connections": ["power-to-brain"]
+    }
+  ]
+}
