@@ -65,7 +65,7 @@ export const test = base.extend<Fixtures>({
       args: [
         ...(process.env.PACKAGED_APP ? [] : ["."]),
         "--force-device-scale-factor=2",
-        "--use-angle=swiftshader",
+        "--disable-gpu",
         "--enable-unsafe-swiftshader",
         `--user-data-dir=${join(computer.folder, "openohm")}`,
       ],
