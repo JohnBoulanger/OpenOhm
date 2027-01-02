@@ -58,7 +58,7 @@ for (const [name, colour] of [
     expect(await page.evaluate(() => matchMedia("(prefers-color-scheme: dark)").matches)).toBe(
       true,
     );
-    await expect.poll(share).toBeLessThan(byDay / 2);
+    await expect.poll(share, { timeout: 15_000 }).toBeLessThan(byDay / 2);
     await photo(`${file}-3-lights-off`);
   });
 

@@ -215,7 +215,6 @@ export function openStage(box: HTMLElement, labels: HTMLElement, reopen: () => v
   camera.up.set(0, 0, 1);
   const controls = new OrbitControls(camera, canvas);
   controls.enablePan = false;
-  controls.enableDamping = true;
   controls.minPolarAngle = 0.1;
   controls.maxPolarAngle = 1.62;
 
@@ -269,6 +268,7 @@ export function openStage(box: HTMLElement, labels: HTMLElement, reopen: () => v
     for (const { object, under, apart, onlyApart } of moving) {
       object.position.copy(apart).multiplyScalar(onlyApart ? 1 : amount);
       object.visible = under.visible = !onlyApart || amount > 0.5;
+      object.updateWorldMatrix(true, false);
       const { min, max } = boxOf(object);
       const height = min.z - ground;
       const spread = 26 + height * 0.9;
@@ -281,7 +281,6 @@ export function openStage(box: HTMLElement, labels: HTMLElement, reopen: () => v
   function around(amount: number) {
     const before = apartness;
     place(amount);
-    scene.updateMatrixWorld(true);
     const whole = new Box3();
     for (const { object } of moving) if (object.visible) whole.union(boxOf(object));
     place(before);
