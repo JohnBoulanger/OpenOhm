@@ -1,0 +1,52 @@
+{
+  "name": "STEMMA QT cable, 100 mm",
+  "maker": "Adafruit",
+  "makerNumber": "4210",
+  "does": "Joins two boards with a small plug at each end. It only fits one way.",
+  "picture": {
+    "missing": "Nobody has drawn this part yet."
+  },
+  "shops": {
+    "Adafruit": "https://www.adafruit.com/product/4210",
+    "DigiKey": "https://www.digikey.ca/en/products/detail/adafruit-industries-llc/4210/10230021"
+  },
+  "millimetres": {
+    "width": {
+      "value": 90,
+      "datasheet": "https://cdn-shop.adafruit.com/product-files/4210/4210_Kaweei_CBH-100-04-100_cross_part_for_C13334-001.pdf",
+      "says": "100±10"
+    },
+    "depth": {
+      "value": 0.8,
+      "datasheet": "https://cdn-shop.adafruit.com/product-files/4210/4210_Kaweei_CBH-100-04-100_cross_part_for_C13334-001.pdf",
+      "says": "UL1571 28AWG(7/0.127TS) WIRE OD:0.8mm"
+    },
+    "height": {
+      "value": 0.8,
+      "datasheet": "https://cdn-shop.adafruit.com/product-files/4210/4210_Kaweei_CBH-100-04-100_cross_part_for_C13334-001.pdf",
+      "says": "UL1571 28AWG(7/0.127TS) WIRE OD:0.8mm"
+    }
+  },
+  "inCase": "loose",
+  "pins": [
+    {
+      "names": ["ground wire", "power wire", "data wire", "clock wire"],
+      "does": "carries",
+      "maxAmps": {
+        "value": null,
+        "missing": "Adafruit's page doesn't say how much current the wires can carry."
+      }
+    }
+  ],
+  "loosePins": [],
+  "plugs": {
+    "one end": {
+      "fits": "JST SH 4-pin",
+      "pins": ["ground wire", "power wire", "data wire", "clock wire"]
+    },
+    "other end": {
+      "fits": "JST SH 4-pin",
+      "pins": ["ground wire", "power wire", "data wire", "clock wire"]
+    }
+  }
+}

@@ -3,7 +3,7 @@ import type { Part } from "./part";
 
 const list = (names: string[]) => names.map((name) => `"${name}"`).join(", ");
 
-function missingIn(value: unknown, path: string): string[] {
+export function missingIn(value: unknown, path: string): string[] {
   if (typeof value !== "object" || value === null) return [];
   if ("missing" in value) return [`${path} is missing. ${String(value.missing)}`];
   return Object.entries(value).flatMap(([key, inside]) => missingIn(inside, `${path}.${key}`));
@@ -46,9 +46,17 @@ export function checkParts(gadget: Gadget, library: Partial<Record<string, Part>
     for (const group of mattering)
       for (const reason of missingIn(group, list(group.names)))
         problems.add(`parts.${name}: ${reason}`);
-    if (place)
-      for (const reason of missingIn(part.millimetres, "millimetres"))
+    if (place) {
+      if (part.inCase === "loose")
+        problems.add(
+          `parts.${name}.place: The ${part.name} is loose, so it can't sit on a wall. Take out its place.`,
+        );
+      for (const reason of [
+        ...missingIn(part.millimetres, "millimetres"),
+        ...missingIn(part.inCase, "inCase"),
+      ])
         problems.add(`parts.${name}: ${reason}`);
+    }
   }
 
   return [...problems];

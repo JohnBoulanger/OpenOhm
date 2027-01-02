@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import { z } from "zod";
-import { partSchema, type Part } from "./part";
+import plugSizes from "../../parts/plugs/sizes.json";
+import { partSchema, plugSizesSchema, type Part } from "./part";
 
 const parts = import.meta.glob("../../parts/*.json", { eager: true, import: "default" });
 const pictures = import.meta.glob("../../parts/pictures/*.webp", { query: "?url" });
@@ -20,12 +21,22 @@ test("every number in parts/ has a link to the maker's datasheet", () => {
   expect(problems.join("\n\n")).toBe("");
 });
 
+test("every plug size has a link to where it comes from", () => {
+  const { error } = plugSizesSchema.safeParse(plugSizes);
+  expect(error ? z.prettifyError(error) : "").toBe("");
+});
+
 test("every picture a part names is in parts/pictures/", () => {
   const named = Object.values(parts as Record<string, Part>).flatMap(({ picture }) =>
     typeof picture === "string" ? [`../../parts/${picture}`] : [],
   );
   expect(named.filter((file) => !(file in pictures))).toEqual([]);
 });
+
+function held(part: Part) {
+  if (part.inCase === "loose") throw new Error("This part is loose.");
+  return part.inCase;
+}
 
 const howToWriteANumber =
   'Write this number as {"value": 5, "datasheet": "https://…", "says": "the datasheet\'s own words"}. If the datasheet doesn\'t say, write {"value": null, "missing": "what you couldn\'t find"}.';
@@ -73,6 +84,30 @@ test.each<[string, (part: Part) => void, string]>([
     "a pin nothing can reach",
     (part) => part.loosePins.splice(part.loosePins.indexOf("A3"), 1),
     '"A3" isn\'t a loose pin or in a plug, so nothing can reach it.',
+  ],
+  [
+    "a part that doesn't say how it sits in a case",
+    (part) => Reflect.deleteProperty(part, "inCase"),
+    'Say how this part sits in a case, as parts/README.md explains, or write "loose" if nothing holds it, like a cable.',
+  ],
+  [
+    "a socket with no position",
+    (part) => Reflect.deleteProperty(held(part).sockets, "USB-C"),
+    'Say where the "USB-C" socket sits.',
+  ],
+  [
+    "a position for a plug the part doesn't have",
+    (part) => (held(part).sockets.HDMI = held(part).sockets["USB-C"]!),
+    'There is no plug called "HDMI".',
+  ],
+  [
+    "an opening on a side that faces in",
+    (part) =>
+      held(part).openings.push({
+        at: held(part).sockets["STEMMA QT"]!,
+        across: part.millimetres.width,
+      }),
+    "Openings go on the side that faces out, which is the back.",
   ],
 ])("says what is wrong with %s", (_, change, reason) => {
   expect(problemsAfter(change)).toEqual([reason]);

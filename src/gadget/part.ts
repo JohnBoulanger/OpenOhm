@@ -23,7 +23,43 @@ const fact = z.union([known, unknown], {
     'Write this number as {"value": 5, "datasheet": "https://…", "says": "the datasheet\'s own words"}. If the datasheet doesn\'t say, write {"value": null, "missing": "what you couldn\'t find"}.',
 });
 
+export type Fact = z.infer<typeof fact>;
+
 const names = z.array(words).min(1);
+
+export const sides = ["front", "back", "left", "right", "top", "bottom"] as const;
+
+const spot = z.discriminatedUnion("side", [
+  z.strictObject({ side: z.enum(["front", "back"]), fromLeft: fact, fromBottom: fact }),
+  z.strictObject({ side: z.enum(["left", "right"]), fromFront: fact, fromBottom: fact }),
+  z.strictObject({ side: z.enum(["top", "bottom"]), fromLeft: fact, fromFront: fact }),
+]);
+
+export type Spot = z.infer<typeof spot>;
+
+const opening = z.union([
+  z.strictObject({ at: spot, across: fact }),
+  z.strictObject({ at: spot, width: fact, height: fact }),
+]);
+
+const inCase = z.union(
+  [
+    z.literal("loose"),
+    z.strictObject({
+      outward: z.enum(sides),
+      board: z.strictObject({ bottom: fact, top: fact }),
+      gap: fact.optional(),
+      thickestWall: fact.optional(),
+      screwHoles: z.array(z.strictObject({ fromLeft: fact, fromFront: fact, across: fact })),
+      openings: z.array(opening),
+      sockets: z.record(words, spot),
+    }),
+  ],
+  {
+    error: () =>
+      'Say how this part sits in a case, as parts/README.md explains, or write "loose" if nothing holds it, like a cable.',
+  },
+);
 
 const pins = z.discriminatedUnion("does", [
   z.strictObject({
@@ -71,6 +107,7 @@ export const partSchema = z
     picture,
     shops,
     millimetres: z.strictObject({ width: fact, depth: fact, height: fact }),
+    inCase,
     pins: z.array(pins),
     loosePins: z.array(words),
     plugs: z.record(words, z.strictObject({ fits: words, pins: names })),
@@ -93,6 +130,22 @@ export const partSchema = z
     for (const name of Object.keys(part.plugs))
       if (part.loosePins.includes(name))
         problem("plugs", `"${name}" is the name of a plug and a loose pin.`);
+
+    if (part.inCase === "loose") return;
+    const { outward, openings, sockets } = part.inCase;
+    for (const name of Object.keys(part.plugs))
+      if (!sockets[name]) problem("inCase", `Say where the "${name}" socket sits.`);
+    for (const name of Object.keys(sockets))
+      if (!part.plugs[name]) problem("inCase", `There is no plug called "${name}".`);
+    if (openings.some(({ at }) => at.side !== outward))
+      problem("inCase", `Openings go on the side that faces out, which is the ${outward}.`);
   });
+
+export const plugSizesSchema = z.record(
+  words,
+  z.strictObject({ width: fact, height: fact, length: fact.optional() }),
+);
+
+export type PlugSizes = z.infer<typeof plugSizesSchema>;
 
 export type Part = z.infer<typeof partSchema>;

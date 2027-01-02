@@ -1,0 +1,28 @@
+# The parts library
+
+Each part is one file, named after its `library` id in `gadget.json`. Every number has the maker's link and the words on that page. A number nobody could find is `null`, with what was missing.
+
+## Where things sit
+
+Look down on the part with its top facing you. Every position is measured from the part's own outer limits, plugs and components included:
+
+- `fromLeft` from its left edge
+- `fromFront` from the edge nearest you
+- `fromBottom` from its lowest point
+
+A cable's `width` is the shortest it can be, and its `depth` and `height` are the thickness of one wire.
+
+`inCase` uses those to say how the case holds the part. Write `"loose"` for a cable, or anything else the case doesn't hold.
+
+- `outward` is the side that goes against the wall. Everything on that side gets a hole.
+- `board` is where the underside and the top of the circuit board are, from the lowest point.
+- `screwHoles` gives the middle and the size of each hole. Leave the list empty if there are none, and the case grips the board's left and right edges.
+- `openings` are holes for lights, keys and knobs, all on the `outward` side. Give `across` for a round one, or `width` and `height`.
+- `sockets` gives the middle of each plug's socket, and the side it opens to.
+- `gap` is for a part that has to stay back from the wall, and `thickestWall` for one that only works with a thin wall.
+
+`plugs/sizes.json` has the biggest plug of each kind, because the plug needs a bigger hole than the socket. `length` is the whole plug, front to back. It is needed when a cable plugs in inside the case.
+
+## Where a gadget puts a part
+
+In `gadget.json`, `right` and `up` go from the middle of the wall to the middle of the part, seen from outside the case. `turn` is clockwise. On the top and bottom, `up` is towards the back.
