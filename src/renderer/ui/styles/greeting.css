@@ -1,0 +1,74 @@
+.oo-greeting {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 214px;
+  padding: 0 34px 0 4px;
+}
+.oo-greeting h1 {
+  padding-bottom: 40px;
+  font-size: 76px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  white-space: pre;
+  animation: oo-line 0.45s both;
+}
+.oo .oo-greeting button {
+  position: relative;
+  z-index: 1;
+  margin-bottom: -3px;
+  padding: 0;
+  transform-origin: 50% 100%;
+  transition: transform 0.18s;
+}
+.oo-greeting button:active {
+  transform: scale(1.05, 0.92);
+}
+.oo-greeting img {
+  height: 214px;
+  width: auto;
+}
+@keyframes oo-line {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.oo-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.oo-chips :is(a, button) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 60px;
+  padding: 0 22px 0 8px;
+  border-radius: var(--radius-round);
+  background: var(--tile);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.oo-chips a.more {
+  gap: 7px;
+  padding: 0 14px;
+  background: none;
+}
+.oo-chips img {
+  width: 52px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 22px;
+  background: var(--picture);
+}
+@media (prefers-reduced-motion: reduce) {
+  .oo-greeting h1 {
+    animation: none;
+  }
+  .oo .oo-greeting button {
+    transition: none;
+  }
+}

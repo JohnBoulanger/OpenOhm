@@ -1,0 +1,40 @@
+.home-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 44px;
+  padding: 20px 40px 24px;
+}
+.home-ask {
+  position: relative;
+  z-index: 1;
+  width: 860px;
+  max-width: 100%;
+}
+.home-wire {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(var(--shadow-wire));
+}
+.home-ask textarea {
+  height: 104px;
+}
+.home-ask .oo-prompt > div {
+  justify-content: flex-end;
+}
+.home-page .oo-chips {
+  width: 1010px;
+  max-width: 100%;
+}
+.home-page .oo-chips button:hover {
+  background: var(--deep);
+}
+.home-ask .oo-greeting img {
+  margin-bottom: -3px;
+}

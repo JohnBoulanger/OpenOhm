@@ -1,0 +1,192 @@
+.oo-group {
+  padding: 8px 18px 8px 28px;
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  box-shadow: var(--shadow-lift);
+}
+.oo-setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  min-height: 80px;
+  padding: 8px 0;
+  line-height: 1.4;
+}
+.oo-setting + .oo-setting {
+  border-top: 1px solid var(--rule);
+}
+.oo-setting b {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 19px;
+}
+.oo-setting > span > span {
+  color: var(--soft);
+}
+.oo-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 340px;
+  padding: 8px;
+  border-radius: 24px;
+  background: var(--paper);
+  box-shadow: var(--shadow-lift);
+}
+.oo .oo-menu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 14px;
+  border-radius: 17px;
+  text-align: left;
+  line-height: 1.35;
+}
+.oo .oo-menu button:hover,
+.oo .oo-menu button[aria-checked="true"] {
+  background: var(--tile);
+}
+.oo-menu b {
+  display: block;
+}
+.oo-menu span span {
+  color: var(--soft);
+  font-size: 15px;
+}
+.oo-menu button[aria-checked="true"] svg {
+  color: var(--done);
+}
+.oo .oo-menu button.delete {
+  color: var(--careful);
+  font-weight: 600;
+}
+.oo-scrim {
+  display: grid;
+  place-items: center;
+  background: var(--scrim);
+}
+.oo-dialog {
+  width: 520px;
+  max-width: 100%;
+  padding: 32px;
+  border-radius: 32px;
+  background: var(--paper);
+  box-shadow: var(--shadow-lift);
+}
+.oo-dialog h2 {
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+.oo-dialog p {
+  margin-top: 12px;
+  color: var(--body);
+  font-size: 18px;
+  text-wrap: pretty;
+}
+.oo-dialog > div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 28px;
+}
+.oo .oo-button.delete {
+  background: var(--careful);
+  color: var(--paper);
+}
+.oo .oo-button.delete:hover {
+  background: color-mix(in srgb, var(--careful) 88%, var(--ink));
+}
+.oo-problem {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border-radius: 22px;
+  background: var(--tile);
+}
+.oo-problem b {
+  display: block;
+  font-size: 19px;
+  line-height: 1.35;
+}
+.oo-problem p {
+  margin-top: 6px;
+  color: var(--body);
+  text-wrap: pretty;
+}
+.oo-problem > div + div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.oo .oo-problem .oo-button.quiet {
+  background: var(--paper);
+}
+.oo-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 36px;
+  background: var(--stage);
+  text-align: center;
+}
+.oo-empty h2 {
+  font-size: 42px;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+.oo-empty p {
+  margin-top: 12px;
+  color: var(--body);
+  font-size: 18px;
+}
+.oo-empty > div {
+  display: flex;
+  gap: 10px;
+  margin-top: 30px;
+}
+.oo .oo-empty .oo-button.quiet {
+  background: var(--paper);
+}
+.oo-photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 32px;
+}
+.oo-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.oo-photo .oo-label {
+  position: absolute;
+}
+.oo-ring {
+  position: absolute;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 5px var(--paper),
+    0 0 0 9px var(--careful);
+}
+.oo-loading {
+  height: 12px;
+  border-radius: 9px;
+  overflow: hidden;
+  background: var(--groove);
+}
+.oo-loading i {
+  display: block;
+  height: 100%;
+  border-radius: 9px;
+  background: var(--on);
+}

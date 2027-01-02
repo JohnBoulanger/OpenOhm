@@ -1,0 +1,76 @@
+.oo .oo-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--control);
+  padding: 0 20px;
+  border-radius: var(--radius-button);
+  background: var(--button);
+  color: var(--button-text);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.oo .oo-button.big {
+  min-height: var(--control-big);
+  padding: 0 24px;
+  font-size: 18px;
+}
+.oo .oo-button.hands {
+  min-height: var(--control-hands);
+  padding: 0 26px;
+  border-radius: 20px;
+  font-size: 18px;
+}
+.oo .oo-button.small {
+  min-height: var(--control-small);
+  padding: 0 14px;
+  border-radius: var(--radius-small);
+}
+.oo .oo-button.quiet {
+  background: var(--tile);
+  color: var(--ink);
+}
+.oo .oo-button.bare {
+  background: none;
+  color: var(--ink);
+}
+.oo .oo-button:hover {
+  background: color-mix(in srgb, var(--button) 86%, var(--button-text));
+}
+.oo .oo-button.quiet:hover {
+  background: var(--deep);
+}
+.oo .oo-button.bare:hover {
+  background: var(--tile);
+}
+.oo .oo-button:disabled {
+  background: var(--tile);
+  color: var(--soft);
+  cursor: default;
+}
+.oo .oo-icon-button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--control-small);
+  height: var(--control-small);
+  border-radius: var(--radius-tab);
+  color: var(--body);
+}
+.oo .oo-icon-button:hover {
+  background: var(--tile);
+}
+.oo .oo-icon-button.send {
+  border-radius: var(--radius-round);
+  background: var(--button);
+  color: var(--button-text);
+}
+.oo .oo-icon-button.round {
+  border-radius: var(--radius-round);
+}
+.oo .oo-icon-button.send:disabled {
+  background: var(--tile);
+  color: var(--soft);
+  cursor: default;
+}

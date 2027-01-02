@@ -1,0 +1,20 @@
+name: Flag loosened checks
+
+on:
+  pull_request_target:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  flag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: node .github/scripts/flag-loosened-checks.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

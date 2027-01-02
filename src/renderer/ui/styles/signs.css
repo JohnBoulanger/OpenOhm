@@ -1,0 +1,67 @@
+.oo-lamp {
+  flex: none;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--on);
+  box-shadow: 0 0 0 4px var(--on-halo);
+}
+.oo-lamp.off {
+  background: none;
+  box-shadow: inset 0 0 0 1.6px var(--soft-ground);
+}
+.oo-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+}
+.oo .oo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: var(--control-chip);
+  padding: 0 18px;
+  border-radius: var(--radius-small);
+  background: var(--tile);
+  font-size: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.oo .oo-chip svg {
+  display: none;
+}
+.oo .oo-chip[aria-pressed="true"] {
+  background: var(--done-tint);
+  color: var(--done);
+}
+.oo .oo-chip[aria-pressed="true"] svg {
+  display: block;
+}
+.oo-tick {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--done);
+  font-weight: 500;
+  font-size: 16px;
+  white-space: nowrap;
+}
+.oo-number {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--tile);
+  font-weight: 600;
+}
+.oo-number.at {
+  background: var(--on);
+  color: var(--on-mark);
+}
+.oo-number.done {
+  background: var(--done-tint);
+  color: var(--done);
+}

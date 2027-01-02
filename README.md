@@ -7,7 +7,7 @@
 
 OpenOhm will be a free, open source desktop app that takes beginners from an idea to a finished gadget, like a desk scoreboard that shows live football scores.
 
-**Status: in design.** There is nothing to download yet. For now this repo holds the website, [openohm.app](https://openohm.app), where you can see mockups of the app.
+**Status: just started.** The app opens, but it can't build anything yet and there is nothing to download. You can see mockups of it at [openohm.app](https://openohm.app).
 
 ## How it will work
 
@@ -26,6 +26,17 @@ OpenOhm will work with an AI subscription you already have. A model of its own, 
 ## What comes first
 
 The first version will do one gadget well: the desk scoreboard. It is ready when someone who has never used a microcontroller can build one with only the app. More gadgets follow after that.
+
+## Run it
+
+You need [Node.js](https://nodejs.org) 22.12 or newer.
+
+```sh
+npm install
+npm run dev
+```
+
+`npm run check` runs every check that a pull request has to pass.
 
 ## Questions and ideas
 

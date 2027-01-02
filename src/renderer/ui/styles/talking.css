@@ -1,0 +1,105 @@
+.oo-prompt {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-card-big);
+  background: var(--paper);
+  box-shadow: var(--shadow-lift);
+}
+.oo-prompt textarea {
+  display: block;
+  width: 100%;
+  height: 84px;
+  padding: 27px 30px 0;
+  border: 0;
+  border-radius: var(--radius-card-big);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 21px;
+  resize: none;
+}
+.oo textarea::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+.oo-prompt > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px;
+}
+.oo-prompt .oo-icon-button {
+  width: 56px;
+  height: 56px;
+}
+.oo-prompt-wire {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.oo-panel {
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  box-shadow: var(--shadow-lift);
+}
+.oo-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 0 8px;
+}
+.oo-you {
+  align-self: flex-end;
+  max-width: 88%;
+  padding: 14px 18px !important;
+  border-radius: 20px 20px 7px 20px;
+  background: var(--deep);
+}
+.oo-version {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px;
+  border-radius: var(--radius-button);
+  background: var(--tile);
+  line-height: 1.35;
+}
+.oo-version img {
+  width: 84px;
+  height: 70px;
+  border-radius: 12px;
+  background: var(--picture);
+}
+.oo-version b {
+  display: block;
+}
+.oo-message {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 7px;
+  border-radius: var(--radius-picture);
+  background: var(--tile);
+}
+.oo-message textarea {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 9px 4px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  resize: none;
+}
+
+.oo .oo-prompt textarea:focus-visible {
+  outline: none;
+}
+.oo-prompt:has(textarea:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
