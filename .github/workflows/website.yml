@@ -2,7 +2,6 @@ name: Website
 
 on:
   pull_request:
-    paths: [website/**, vercel.json, .github/workflows/website.yml, .github/scripts/check-website.mjs]
 
 permissions:
   contents: read
