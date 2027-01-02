@@ -1,0 +1,119 @@
+.gadget-page {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template: auto 1fr / 1fr calc(var(--chat-width) + 18px);
+}
+.gadget-page > .app-bar {
+  grid-column: 1 / -1;
+}
+.app-bar h1 {
+  font-size: 18px;
+  font-weight: 600;
+}
+.gadget-stage {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 18px;
+}
+.oo .gadget-parts {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 560px;
+  max-width: 100%;
+  max-height: 100%;
+  padding: 24px 28px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.gadget-parts b {
+  display: block;
+}
+.gadget-chat {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  margin: 18px 18px 18px 0;
+  padding: 16px;
+}
+.gadget-chat .oo-chat {
+  margin-top: auto;
+  overflow-y: auto;
+}
+.gadget-stage:has(.making-bar) {
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 18px;
+}
+.making-bar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 10px 10px 10px 28px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.making-steps {
+  display: flex;
+  gap: 26px;
+}
+.making-steps li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.making-steps svg {
+  color: var(--done);
+}
+.making-steps li > i {
+  width: 16px;
+  height: 16px;
+  border: 2.4px solid var(--groove);
+  border-radius: 50%;
+}
+.making-steps li[aria-current] > i {
+  border-top-color: var(--on);
+  border-right-color: var(--on);
+}
+@media (max-width: 1279px) {
+  .making-bar {
+    gap: 12px;
+    padding-left: 18px;
+  }
+  .making-steps {
+    gap: 16px;
+  }
+  .making-steps li {
+    gap: 8px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .making-steps li[aria-current] > i {
+    animation: making-turn 1s linear infinite;
+  }
+}
+@keyframes making-turn {
+  to {
+    rotate: 1turn;
+  }
+}
+.oo .making-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+.oo .making-choices .oo-button {
+  justify-content: flex-start;
+  width: 100%;
+  padding: 12px 20px;
+  text-align: left;
+  white-space: normal;
+}
+.app-bar .oo-steps {
+  position: absolute;
+  left: 50%;
+  translate: -50%;
+}

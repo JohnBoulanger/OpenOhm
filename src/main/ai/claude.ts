@@ -52,7 +52,7 @@ export async function lookForClaude(): Promise<Claude> {
   });
 }
 
-export const sendToClaude: Send = async ({ instructions, question, shape }, stop) => {
+export const sendToClaude: Send = async ({ instructions, background, question, shape }, stop) => {
   const claude = findClaude();
   if (!claude) return "Claude Code isn’t on this computer.";
   const given = {
@@ -68,7 +68,7 @@ export const sendToClaude: Send = async ({ instructions, question, shape }, stop
       { cwd: homedir(), maxBuffer: Infinity, signal: stop, windowsHide: true },
       (_, output, complaint) => resolve(output || complaint),
     );
-    stdin?.on("error", () => undefined).end(question);
+    stdin?.on("error", () => undefined).end(background ? `${background}\n\n${question}` : question);
   });
   stop?.throwIfAborted();
   return output;

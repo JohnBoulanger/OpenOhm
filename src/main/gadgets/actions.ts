@@ -1,8 +1,8 @@
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { app, ipcMain } from "electron";
 import type { Gadget } from "../../gadget/gadget";
 import type { Files } from "./files";
-import { clearOld, savedGadgets } from "./library";
+import { clearOld, createGadget, savedGadgets } from "./library";
 import { openSaved } from "./versions";
 
 type Opened = { gadget: Gadget; pictures: Files } | { problems: string[] };
@@ -15,6 +15,11 @@ export function folderOf(id: string) {
   if (!savedGadgets(libraryFolder()).some((saved) => saved.id === id))
     throw new Error(`There is no saved gadget called "${id}".`);
   return join(libraryFolder(), id);
+}
+
+export function saveNewGadget(gadget: Gadget) {
+  const text = Buffer.from(JSON.stringify(gadget, null, 2));
+  return basename(createGadget(libraryFolder(), { "gadget.json": text }));
 }
 
 export function offerGadgets() {

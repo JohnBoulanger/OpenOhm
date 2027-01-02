@@ -107,7 +107,7 @@ const step = z.strictObject({
   connections: z.array(id),
 });
 
-const gadgetSchema = z.strictObject({
+export const gadgetSchema = z.strictObject({
   format: z.literal(latestFormat),
   name: words,
   about: words,

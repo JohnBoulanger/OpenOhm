@@ -5,14 +5,15 @@ import { Logo } from "./ui/Logo";
 type Props = {
   isOn: boolean;
   saved: SavedGadget[];
-  openId: string | undefined;
-  isHome: boolean;
+  at: string;
+  isMaking: boolean;
   onHome: () => void;
+  onMaking: () => void;
   onOpen: (id: string) => void;
   onHide: () => void;
 };
 
-export function Sidebar({ isOn, saved, openId, isHome, onHome, onOpen, onHide }: Props) {
+export function Sidebar({ isOn, saved, at, isMaking, ...on }: Props) {
   return (
     <aside className="oo-sidebar" aria-label="Sidebar">
       <div className="sidebar-top">
@@ -20,7 +21,7 @@ export function Sidebar({ isOn, saved, openId, isHome, onHome, onOpen, onHide }:
           type="button"
           className="oo-icon-button"
           aria-label="Hide the sidebar"
-          onClick={onHide}
+          onClick={on.onHide}
         >
           <Icon name="sidebar" />
         </button>
@@ -32,8 +33,8 @@ export function Sidebar({ isOn, saved, openId, isHome, onHome, onOpen, onHide }:
         <button
           type="button"
           className="oo-nav"
-          aria-current={isHome ? "page" : undefined}
-          onClick={onHome}
+          aria-current={at === "home" ? "page" : undefined}
+          onClick={on.onHome}
         >
           <Icon name="plus" />
           New gadget
@@ -41,15 +42,30 @@ export function Sidebar({ isOn, saved, openId, isHome, onHome, onOpen, onHide }:
       </nav>
       <section className="sidebar-bench" aria-labelledby="bench">
         <h2 id="bench">On the bench</h2>
-        {saved.length === 0 && <p>Your gadgets will wait here.</p>}
+        {saved.length === 0 && !isMaking && <p>Your gadgets will wait here.</p>}
         <ul>
+          {isMaking && (
+            <li>
+              <button
+                type="button"
+                className="oo-bench"
+                aria-current={at === "making" ? "page" : undefined}
+                onClick={on.onMaking}
+              >
+                <span>
+                  <b>Your new gadget</b>
+                  <span>Being designed</span>
+                </span>
+              </button>
+            </li>
+          )}
           {saved.map(({ id, name }) => (
             <li key={id}>
               <button
                 type="button"
                 className="oo-bench"
-                aria-current={id === openId ? "page" : undefined}
-                onClick={() => onOpen(id)}
+                aria-current={id === at ? "page" : undefined}
+                onClick={() => on.onOpen(id)}
               >
                 <b>{name}</b>
               </button>

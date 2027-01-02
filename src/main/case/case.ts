@@ -32,7 +32,7 @@ export type Case = { opens: Side; shell: Piece; lid: Piece };
 
 const smallest = 20;
 const corner = 4;
-const skin = 0.8;
+export const skin = 0.8;
 const lip = { thick: 1.5, tall: 3 };
 // A flat top wider than 10 mm sags while it prints: https://ultimaker.com/learn/design-for-fff-3d-printing-maximize-your-success/
 const flatTop = 9;
@@ -42,7 +42,15 @@ const headerPitch = 2.54;
 export const apart = 1;
 
 // The head is at most 5 mm across and 2.12 mm tall: https://cdn.sparkfun.com/assets/8/c/f/c/d/metric-screws-machine-pan_PRT-28764.pdf
-const closing = { across: 2.5, head: 5.6, headDeep: 2.2, pad: 2, deep: 9, fromEdge: 5, post: 3.5 };
+export const closing = {
+  across: 2.5,
+  head: 5.6,
+  headDeep: 2.2,
+  pad: 2,
+  deep: 9,
+  fromEdge: 5,
+  post: 3.5,
+};
 
 // A plastic screw wants a hole 0.8 times its size: https://www.bossard.com/es-es/-/media/bossard-group/website/documents/brochures/brochures-es/delta-pt-en.pdf
 const holeFor = (screw: number) => 0.4 * screw;

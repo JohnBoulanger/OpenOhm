@@ -157,6 +157,7 @@ export const partSchema = z
     job: words.optional(),
     millimetres: z.strictObject({ width: fact, depth: fact, height: fact }),
     model,
+    screw: z.strictObject({ across: fact, long: fact, inPack: fact.optional() }).optional(),
     inCase,
     pins: z.array(pins),
     loosePins: z.array(words),

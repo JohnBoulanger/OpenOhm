@@ -15,6 +15,7 @@ type Fixtures = {
   gadgets: string[];
   computer: { installClaudeCode: () => void; signIn: () => void; folder: string };
   app: ElectronApplication;
+  claude: { answers: (answer: unknown) => Promise<void>; isAsked: () => Promise<boolean> };
   page: Page;
   photo: (name: string) => Promise<void>;
 };
@@ -87,6 +88,43 @@ export const test = base.extend<Fixtures>({
     });
     await use(app);
     await app.close();
+  },
+  claude: async ({ app }, use) => {
+    await app.evaluate(() => {
+      const children = process.getBuiltinModule("node:child_process");
+      type Answer = (error: Error | null, output: string, complaint: string) => void;
+      const waiting: Answer[] = [];
+      Object.assign(globalThis, { waiting });
+      const execFile = (
+        _: string,
+        __: string[],
+        options: { signal: AbortSignal },
+        done: Answer,
+      ) => {
+        waiting.push(done);
+        options.signal.addEventListener("abort", () => {
+          waiting.splice(waiting.indexOf(done), 1);
+          done(new Error("Stopped"), "", "");
+        });
+        return {};
+      };
+      Object.assign(children, { execFile });
+      process.getBuiltinModule("node:module").syncBuiltinESMExports();
+    });
+    const isAsked = () =>
+      app.evaluate(() => (globalThis as unknown as { waiting: unknown[] }).waiting.length > 0);
+    await use({
+      isAsked,
+      async answers(answer) {
+        await expect.poll(isAsked).toBe(true);
+        await app.evaluate((_, output) => {
+          const { waiting } = globalThis as unknown as {
+            waiting: ((error: null, output: string, complaint: string) => void)[];
+          };
+          waiting.shift()?.(null, output, "");
+        }, JSON.stringify(answer));
+      },
+    });
   },
   page: async ({ app }, use) => {
     const problems: string[] = [];

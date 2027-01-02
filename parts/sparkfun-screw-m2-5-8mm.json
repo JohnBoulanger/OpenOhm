@@ -42,6 +42,18 @@
       "round": "z"
     }
   ],
+  "screw": {
+    "across": {
+      "value": 2.5,
+      "datasheet": "https://www.sparkfun.com/m2-5-0-45x8mm-machine-screw-phillips-head.html",
+      "says": "Size: M2.5-0.45"
+    },
+    "long": {
+      "value": 8,
+      "datasheet": "https://www.sparkfun.com/m2-5-0-45x8mm-machine-screw-phillips-head.html",
+      "says": "Length: 8mm"
+    }
+  },
   "inCase": "loose",
   "pins": [],
   "loosePins": [],

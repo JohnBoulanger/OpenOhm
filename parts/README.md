@@ -46,6 +46,8 @@ A cable's `width` is the shortest it can be, and its `depth` and `height` are th
 
 A wire that goes on loose pins says what is on its ends in `wireEnds`: a name from `plugs/sizes.json`, or `"bare"` for a wire you solder.
 
+A screw has `screw`: how wide its thread is, how long it is below the head, and how many come in a pack. OpenOhm uses it to work out which screws a gadget needs.
+
 ## Where a gadget puts a part
 
 In `gadget.json`, `right` and `up` go from the middle of the wall to the middle of the part, seen from outside the case. `turn` is clockwise. On the top and bottom, `up` is towards the back.

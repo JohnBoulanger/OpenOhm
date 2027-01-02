@@ -115,7 +115,7 @@ export function opensAt(gadget: Gadget, placed: Placed[]): Side {
   return biggest ? facing[biggest.place.wall].opposite : "bottom";
 }
 
-function turned({ wall, turn }: Placed["place"]) {
+export function turned({ wall, turn }: Placed["place"]) {
   const { right, up, out } = facing[wall];
   const cos = Math.round(Math.cos((turn * Math.PI) / 180));
   const sin = Math.round(Math.sin((turn * Math.PI) / 180));

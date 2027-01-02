@@ -28,6 +28,23 @@
   "model": {
     "missing": "Pololu's page gives the thread and the length, 5 mm, but not the size of the head."
   },
+  "screw": {
+    "across": {
+      "value": 3,
+      "datasheet": "https://www.pololu.com/product/1075",
+      "says": "This M3, pan-head screw is 5 mm long."
+    },
+    "long": {
+      "value": 5,
+      "datasheet": "https://www.pololu.com/product/1075",
+      "says": "This M3, pan-head screw is 5 mm long."
+    },
+    "inPack": {
+      "value": 25,
+      "datasheet": "https://www.pololu.com/product/1075",
+      "says": "comes in packs of 25"
+    }
+  },
   "inCase": "loose",
   "pins": [],
   "loosePins": [],
