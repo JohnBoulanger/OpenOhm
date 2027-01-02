@@ -25,7 +25,9 @@ OpenOhm will work with an AI subscription you already have. A model of its own, 
 
 ## What comes first
 
-The first version will do one gadget well: the desk scoreboard. It is ready when someone who has never used a microcontroller can build one with only the app. More gadgets follow after that.
+The whole app comes first, every step from typing an idea to plugging in the finished gadget. Then comes the real test: making the desk scoreboard from start to finish with only the app. Anything that goes wrong there gets fixed in the app.
+
+The [task board](https://github.com/JohnBoulanger/OpenOhm/milestones?direction=asc&sort=title&state=open) has all the work, in order.
 
 ## Run it
 
