@@ -37,7 +37,8 @@
     "height": {
       "value": 4.5,
       "datasheet": "https://cdn.sparkfun.com/assets/0/e/f/7/2/ePH.pdf",
-      "says": "8.0mm in height after mounting and 4.5mm in width"
+      "says": "8.0mm in height after mounting and 4.5mm in width",
+      "insteadOf": "This is the plug and its socket together, so the plug alone is no thicker."
     },
     "length": {
       "value": 8,
@@ -55,7 +56,8 @@
     "height": {
       "value": 4.5,
       "datasheet": "https://cdn.sparkfun.com/assets/0/e/f/7/2/ePH.pdf",
-      "says": "8.0mm in height after mounting and 4.5mm in width"
+      "says": "8.0mm in height after mounting and 4.5mm in width",
+      "insteadOf": "This is the plug and its socket together, so the plug alone is no thicker."
     },
     "length": {
       "value": 8,

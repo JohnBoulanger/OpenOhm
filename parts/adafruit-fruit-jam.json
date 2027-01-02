@@ -2,7 +2,7 @@
   "name": "Fruit Jam",
   "maker": "Adafruit",
   "makerNumber": "6200",
-  "does": "A small computer with Wi-Fi, sound, three buttons and five lights of its own. Its screen and keyboard sockets are not listed here yet.",
+  "does": "A small computer with Wi-Fi, sound, three buttons and five lights of its own. Its sockets for a screen, keyboards, headphones and a memory card are not listed here yet.",
   "picture": {
     "missing": "Nobody has drawn this part yet."
   },
@@ -630,7 +630,7 @@
         "value": 0.9,
         "datasheet": "https://www.diodes.com/part/view/AP2112?BackID=9304",
         "says": "the regulator delivers a guaranteed 600mA (min.) continuous load current",
-        "insteadOf": "Adafruit's pages don't give the most the board draws. Its circuit file shows two regulators, this one and the 300 mA AP2127, so this is their sum. Anything in its USB-A sockets or on its speaker plug comes on top."
+        "insteadOf": "Adafruit's pages don't give the most the board draws. Its circuit file shows two regulators, this one and the 300 mA AP2127, so this is their sum. Anything its USB-A and screen sockets or its 5V pins power comes on top."
       }
     },
     {
@@ -644,7 +644,7 @@
       "maxAmps": {
         "value": 0.5,
         "datasheet": "https://learn.adafruit.com/adafruit-fruit-jam/pinout.md",
-        "says": "These 5V pins come from the 5V regulator and can supply up to around 500mA peak"
+        "says": "These pins are the output from the 5V regulator. It can supply up to around 500mA peak."
       },
       "partUses": "nothing"
     },
@@ -654,12 +654,12 @@
       "volts": {
         "value": 3.3,
         "datasheet": "https://learn.adafruit.com/adafruit-fruit-jam/pinout.md",
-        "says": "These 3V pins come from the 3.3V regulator and can supply 500mA peak"
+        "says": "These pins are the output from the 3.3V regulator, they can supply 500mA peak."
       },
       "maxAmps": {
         "value": 0.5,
         "datasheet": "https://learn.adafruit.com/adafruit-fruit-jam/pinout.md",
-        "says": "These 3V pins come from the 3.3V regulator and can supply 500mA peak"
+        "says": "These pins are the output from the 3.3V regulator, they can supply 500mA peak."
       },
       "partUses": {
         "value": 0.5,
@@ -678,25 +678,25 @@
       "sends": {
         "min": {
           "value": 2.62,
-          "datasheet": "https://pip-assets.raspberrypi.com/categories/1214-rp2350",
-          "says": "Output Voltage High, IOVDD=3.3V, VOH 2.62 to IOVDD (datasheet page 1341)"
+          "datasheet": "https://pip-assets.raspberrypi.com/categories/1214-rp2350/documents/RP-008373-DS-4-rp2350-datasheet.pdf",
+          "says": "Output Voltage High, IOVDD=3.3V, VOH 2.62 to IOVDD (page 1341 of the July 2025 edition)"
         },
         "max": {
           "value": 3.3,
           "datasheet": "https://learn.adafruit.com/adafruit-fruit-jam/pinout.md",
-          "says": "These 3V pins come from the 3.3V regulator and can supply 500mA peak"
+          "says": "These pins are the output from the 3.3V regulator, they can supply 500mA peak."
         }
       },
       "reads": {
         "onFrom": {
           "value": 2,
-          "datasheet": "https://pip-assets.raspberrypi.com/categories/1214-rp2350",
-          "says": "Input Voltage High (Standard IO), IOVDD=3.3V, VIH 2 to IOVDD + 0.3 (datasheet page 1340)"
+          "datasheet": "https://pip-assets.raspberrypi.com/categories/1214-rp2350/documents/RP-008373-DS-4-rp2350-datasheet.pdf",
+          "says": "Input Voltage High (Standard IO), IOVDD=3.3V, VIH 2 to IOVDD + 0.3 (page 1340 of the July 2025 edition)"
         },
         "max": {
           "value": 3.6,
-          "datasheet": "https://pip-assets.raspberrypi.com/categories/1214-rp2350",
-          "says": "Input Voltage High (Standard IO), IOVDD=3.3V, VIH 2 to IOVDD + 0.3 (datasheet page 1340)"
+          "datasheet": "https://pip-assets.raspberrypi.com/categories/1214-rp2350/documents/RP-008373-DS-4-rp2350-datasheet.pdf",
+          "says": "Input Voltage High (Standard IO), IOVDD=3.3V, VIH 2 to IOVDD + 0.3 (page 1340 of the July 2025 edition)"
         }
       }
     }

@@ -2,7 +2,7 @@
   "name": "LED panel, 64 x 32",
   "maker": "Adafruit",
   "makerNumber": "5036",
-  "does": "A panel of 2,048 lights that can each be any colour, for scores and moving words.",
+  "does": "A panel of 2,048 lights that can each be any colour, for scores and moving words. Its green and blue are swapped, and the code has to swap them back.",
   "picture": {
     "missing": "Nobody has drawn this part yet."
   },
@@ -24,41 +24,146 @@
     "height": {
       "value": 17.5,
       "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5036%20RGB%20Matrix%202.5mm/5036%20RGB%20Matrix.stl",
-      "says": "Measured in the 3D model, which lies lights down: z 0.00 to 17.50, with the sockets on the back"
+      "says": "Measured in the 3D model, which lies lights down: z 0.00 to 17.50, with two small pegs on the back",
+      "insteadOf": "Adafruit's page says 14.7 mm, which leaves out the two pegs."
     }
   },
   "model": [
     {
-      "from": [0, 0, 14.5],
+      "from": [0, 0, 15],
       "to": [160, 80, 17.5],
       "colour": "#17181b"
     },
     {
-      "from": [0, 0, 5.5],
-      "to": [160, 80, 14.5],
+      "from": [0.75, 0.75, 3],
+      "to": [159.25, 79.25, 15],
       "colour": "#2c2e33"
     },
     {
-      "from": [6.35, 24.25, 0],
-      "to": [153.65, 55.75, 5.5],
-      "colour": "#2c2e33"
+      "from": [151.67, 23.77, 0],
+      "to": [154.13, 26.23, 3],
+      "colour": "#2c2e33",
+      "round": "z"
+    },
+    {
+      "from": [5.87, 53.77, 0],
+      "to": [8.33, 56.23, 3],
+      "colour": "#2c2e33",
+      "round": "z"
     }
   ],
   "inCase": {
     "outward": "top",
     "board": {
       "bottom": {
-        "value": 5.5,
+        "value": 15,
         "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5036%20RGB%20Matrix%202.5mm/5036%20RGB%20Matrix.stl",
-        "says": "Measured in the 3D model, which lies lights down: highest point z 17.50, back of the frame z 12.00"
+        "says": "Measured in the 3D model, which lies lights down: highest point z 17.50, back of the circuit board z 2.50"
       },
       "top": {
-        "value": 17.5,
+        "value": 16.5,
         "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5036%20RGB%20Matrix%202.5mm/5036%20RGB%20Matrix.stl",
-        "says": "Measured in the 3D model, which lies lights down: highest point z 17.50, face of the lights z 0.00"
+        "says": "Measured in the 3D model, which lies lights down: highest point z 17.50, light side of the circuit board z 1.00"
       }
     },
-    "screwHoles": [],
+    "screwHoles": [
+      {
+        "fromLeft": {
+          "value": 143.29,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5036%20RGB%20Matrix%202.5mm/5036%20RGB%20Matrix.stl",
+          "says": "Measured in the 3D model, which lies lights down: threaded post x 16.71, and the panel is 160.00 wide"
+        },
+        "fromFront": {
+          "value": 7.675,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5036%20RGB%20Matrix%202.5mm/5036%20RGB%20Matrix.stl",
+          "says": "Measured in the 3D model, which lies lights down: threaded post y 7.675"
+        },
+        "across": {
+          "value": null,
+          "missing": "The panel has threads for M3 screws instead of plain holes, and the case maker only knows plain holes."
+        }
+      },
+      {
+        "fromLeft": {
+          "value": 93.29,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5036%20RGB%20Matrix%202.5mm/5036%20RGB%20Matrix.stl",
+          "says": "Measured in the 3D model, which lies lights down: threaded post x 66.71, and the panel is 160.00 wide"
+        },
+        "fromFront": {
+          "value": 7.675,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5036%20RGB%20Matrix%202.5mm/5036%20RGB%20Matrix.stl",
+          "says": "Measured in the 3D model, which lies lights down: threaded post y 7.675"
+        },
+        "across": {
+          "value": null,
+          "missing": "The panel has threads for M3 screws instead of plain holes, and the case maker only knows plain holes."
+        }
+      },
+      {
+        "fromLeft": {
+          "value": 16.69,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5036%20RGB%20Matrix%202.5mm/5036%20RGB%20Matrix.stl",
+          "says": "Measured in the 3D model, which lies lights down: threaded post x 143.31, and the panel is 160.00 wide"
+        },
+        "fromFront": {
+          "value": 7.675,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5036%20RGB%20Matrix%202.5mm/5036%20RGB%20Matrix.stl",
+          "says": "Measured in the 3D model, which lies lights down: threaded post y 7.675"
+        },
+        "across": {
+          "value": null,
+          "missing": "The panel has threads for M3 screws instead of plain holes, and the case maker only knows plain holes."
+        }
+      },
+      {
+        "fromLeft": {
+          "value": 143.29,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5036%20RGB%20Matrix%202.5mm/5036%20RGB%20Matrix.stl",
+          "says": "Measured in the 3D model, which lies lights down: threaded post x 16.71, and the panel is 160.00 wide"
+        },
+        "fromFront": {
+          "value": 72.675,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5036%20RGB%20Matrix%202.5mm/5036%20RGB%20Matrix.stl",
+          "says": "Measured in the 3D model, which lies lights down: threaded post y 72.675"
+        },
+        "across": {
+          "value": null,
+          "missing": "The panel has threads for M3 screws instead of plain holes, and the case maker only knows plain holes."
+        }
+      },
+      {
+        "fromLeft": {
+          "value": 66.69,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5036%20RGB%20Matrix%202.5mm/5036%20RGB%20Matrix.stl",
+          "says": "Measured in the 3D model, which lies lights down: threaded post x 93.31, and the panel is 160.00 wide"
+        },
+        "fromFront": {
+          "value": 72.675,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5036%20RGB%20Matrix%202.5mm/5036%20RGB%20Matrix.stl",
+          "says": "Measured in the 3D model, which lies lights down: threaded post y 72.675"
+        },
+        "across": {
+          "value": null,
+          "missing": "The panel has threads for M3 screws instead of plain holes, and the case maker only knows plain holes."
+        }
+      },
+      {
+        "fromLeft": {
+          "value": 16.69,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5036%20RGB%20Matrix%202.5mm/5036%20RGB%20Matrix.stl",
+          "says": "Measured in the 3D model, which lies lights down: threaded post x 143.31, and the panel is 160.00 wide"
+        },
+        "fromFront": {
+          "value": 72.675,
+          "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5036%20RGB%20Matrix%202.5mm/5036%20RGB%20Matrix.stl",
+          "says": "Measured in the 3D model, which lies lights down: threaded post y 72.675"
+        },
+        "across": {
+          "value": null,
+          "missing": "The panel has threads for M3 screws instead of plain holes, and the case maker only knows plain holes."
+        }
+      }
+    ],
     "openings": [
       {
         "at": {
@@ -85,7 +190,7 @@
       }
     ],
     "sockets": {
-      "HUB75": {
+      "HUB75 in": {
         "side": "bottom",
         "fromLeft": {
           "value": null,
@@ -94,6 +199,17 @@
         "fromFront": {
           "value": null,
           "missing": "Adafruit's page doesn't give where its signal socket sits, and it has no circuit file for this panel."
+        }
+      },
+      "HUB75 out": {
+        "side": "bottom",
+        "fromLeft": {
+          "value": null,
+          "missing": "Adafruit's page doesn't give where the socket for a second panel sits, and it has no circuit file for this panel."
+        },
+        "fromFront": {
+          "value": null,
+          "missing": "Adafruit's page doesn't give where the socket for a second panel sits, and it has no circuit file for this panel."
         }
       },
       "power": {
@@ -127,7 +243,7 @@
       "maxAmps": {
         "value": 4,
         "datasheet": "https://www.adafruit.com/product/5036",
-        "says": "~4A (with all LEDs on)"
+        "says": "5V regulated power input @ ~4A (with all LEDs on)"
       }
     },
     {
@@ -135,7 +251,7 @@
       "does": "ground"
     },
     {
-      "names": ["R1", "G1", "B1", "R2", "G2", "B2", "E", "A", "B", "C", "D", "CLK", "LAT", "OE"],
+      "names": ["R1", "B1", "G1", "R2", "B2", "G2", "A", "B", "C", "D", "CLK", "LAT", "OE"],
       "does": "signal",
       "reads": {
         "onFrom": {
@@ -147,22 +263,57 @@
           "missing": "Adafruit's page doesn't give the signal voltage it takes, and it has no circuit file for this panel."
         }
       }
+    },
+    {
+      "names": ["pin 8"],
+      "does": "signal",
+      "reads": {
+        "onFrom": {
+          "value": null,
+          "missing": "Adafruit's page doesn't give what this pin is for, and it has no circuit file for this panel."
+        },
+        "max": {
+          "value": null,
+          "missing": "Adafruit's page doesn't give what this pin is for, and it has no circuit file for this panel."
+        }
+      }
     }
   ],
   "loosePins": [],
   "plugs": {
-    "HUB75": {
+    "HUB75 in": {
       "fits": "HUB75 16-pin",
       "is": "plug",
       "pins": [
         "R1",
-        "G1",
         "B1",
+        "G1",
         "GND",
         "R2",
-        "G2",
         "B2",
-        "E",
+        "G2",
+        "pin 8",
+        "A",
+        "B",
+        "C",
+        "D",
+        "CLK",
+        "LAT",
+        "OE"
+      ]
+    },
+    "HUB75 out": {
+      "fits": "HUB75 16-pin",
+      "is": "plug",
+      "pins": [
+        "R1",
+        "B1",
+        "G1",
+        "GND",
+        "R2",
+        "B2",
+        "G2",
+        "pin 8",
         "A",
         "B",
         "C",

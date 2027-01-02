@@ -25,7 +25,7 @@
       "value": 3.17,
       "datasheet": "https://cdn-shop.adafruit.com/product-files/3094/Datasheet.pdf",
       "says": "Description 5.0x4.8x1.6 mm. That is on top of the 1.57 mm board.",
-      "insteadOf": "Adafruit's 3D model shows an earlier version of the ring, with lights 1.4 mm tall. This is from the datasheet for the lights it fits now."
+      "insteadOf": "Adafruit's 3D model shows an earlier version of the ring, with lights 1.4 mm tall. This is from the datasheet for the lights it fits now. Adafruit's page says 6.7 mm thick, which fits neither."
     }
   },
   "model": [
@@ -150,7 +150,8 @@
         "across": {
           "value": 3.5,
           "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/1463%2016x%20NeoPixel%20Ring/Adafruit%20NeoPixel%20Ring%2016%20B.stl",
-          "says": "Measured in the 3D model: the clear window on each light is 3.50 across"
+          "says": "Measured in the 3D model: the clear window on each light is 3.50 across",
+          "insteadOf": "The 3D model shows an earlier version of the ring. The datasheet for the lights it fits now gives no window size."
         }
       },
       {
@@ -170,7 +171,8 @@
         "across": {
           "value": 3.5,
           "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/1463%2016x%20NeoPixel%20Ring/Adafruit%20NeoPixel%20Ring%2016%20B.stl",
-          "says": "Measured in the 3D model: the clear window on each light is 3.50 across"
+          "says": "Measured in the 3D model: the clear window on each light is 3.50 across",
+          "insteadOf": "The 3D model shows an earlier version of the ring. The datasheet for the lights it fits now gives no window size."
         }
       },
       {
@@ -190,7 +192,8 @@
         "across": {
           "value": 3.5,
           "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/1463%2016x%20NeoPixel%20Ring/Adafruit%20NeoPixel%20Ring%2016%20B.stl",
-          "says": "Measured in the 3D model: the clear window on each light is 3.50 across"
+          "says": "Measured in the 3D model: the clear window on each light is 3.50 across",
+          "insteadOf": "The 3D model shows an earlier version of the ring. The datasheet for the lights it fits now gives no window size."
         }
       },
       {
@@ -210,7 +213,8 @@
         "across": {
           "value": 3.5,
           "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/1463%2016x%20NeoPixel%20Ring/Adafruit%20NeoPixel%20Ring%2016%20B.stl",
-          "says": "Measured in the 3D model: the clear window on each light is 3.50 across"
+          "says": "Measured in the 3D model: the clear window on each light is 3.50 across",
+          "insteadOf": "The 3D model shows an earlier version of the ring. The datasheet for the lights it fits now gives no window size."
         }
       },
       {
@@ -230,7 +234,8 @@
         "across": {
           "value": 3.5,
           "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/1463%2016x%20NeoPixel%20Ring/Adafruit%20NeoPixel%20Ring%2016%20B.stl",
-          "says": "Measured in the 3D model: the clear window on each light is 3.50 across"
+          "says": "Measured in the 3D model: the clear window on each light is 3.50 across",
+          "insteadOf": "The 3D model shows an earlier version of the ring. The datasheet for the lights it fits now gives no window size."
         }
       },
       {
@@ -250,7 +255,8 @@
         "across": {
           "value": 3.5,
           "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/1463%2016x%20NeoPixel%20Ring/Adafruit%20NeoPixel%20Ring%2016%20B.stl",
-          "says": "Measured in the 3D model: the clear window on each light is 3.50 across"
+          "says": "Measured in the 3D model: the clear window on each light is 3.50 across",
+          "insteadOf": "The 3D model shows an earlier version of the ring. The datasheet for the lights it fits now gives no window size."
         }
       },
       {
@@ -270,7 +276,8 @@
         "across": {
           "value": 3.5,
           "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/1463%2016x%20NeoPixel%20Ring/Adafruit%20NeoPixel%20Ring%2016%20B.stl",
-          "says": "Measured in the 3D model: the clear window on each light is 3.50 across"
+          "says": "Measured in the 3D model: the clear window on each light is 3.50 across",
+          "insteadOf": "The 3D model shows an earlier version of the ring. The datasheet for the lights it fits now gives no window size."
         }
       },
       {
@@ -290,7 +297,8 @@
         "across": {
           "value": 3.5,
           "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/1463%2016x%20NeoPixel%20Ring/Adafruit%20NeoPixel%20Ring%2016%20B.stl",
-          "says": "Measured in the 3D model: the clear window on each light is 3.50 across"
+          "says": "Measured in the 3D model: the clear window on each light is 3.50 across",
+          "insteadOf": "The 3D model shows an earlier version of the ring. The datasheet for the lights it fits now gives no window size."
         }
       },
       {
@@ -310,7 +318,8 @@
         "across": {
           "value": 3.5,
           "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/1463%2016x%20NeoPixel%20Ring/Adafruit%20NeoPixel%20Ring%2016%20B.stl",
-          "says": "Measured in the 3D model: the clear window on each light is 3.50 across"
+          "says": "Measured in the 3D model: the clear window on each light is 3.50 across",
+          "insteadOf": "The 3D model shows an earlier version of the ring. The datasheet for the lights it fits now gives no window size."
         }
       },
       {
@@ -330,7 +339,8 @@
         "across": {
           "value": 3.5,
           "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/1463%2016x%20NeoPixel%20Ring/Adafruit%20NeoPixel%20Ring%2016%20B.stl",
-          "says": "Measured in the 3D model: the clear window on each light is 3.50 across"
+          "says": "Measured in the 3D model: the clear window on each light is 3.50 across",
+          "insteadOf": "The 3D model shows an earlier version of the ring. The datasheet for the lights it fits now gives no window size."
         }
       },
       {
@@ -350,7 +360,8 @@
         "across": {
           "value": 3.5,
           "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/1463%2016x%20NeoPixel%20Ring/Adafruit%20NeoPixel%20Ring%2016%20B.stl",
-          "says": "Measured in the 3D model: the clear window on each light is 3.50 across"
+          "says": "Measured in the 3D model: the clear window on each light is 3.50 across",
+          "insteadOf": "The 3D model shows an earlier version of the ring. The datasheet for the lights it fits now gives no window size."
         }
       },
       {
@@ -370,7 +381,8 @@
         "across": {
           "value": 3.5,
           "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/1463%2016x%20NeoPixel%20Ring/Adafruit%20NeoPixel%20Ring%2016%20B.stl",
-          "says": "Measured in the 3D model: the clear window on each light is 3.50 across"
+          "says": "Measured in the 3D model: the clear window on each light is 3.50 across",
+          "insteadOf": "The 3D model shows an earlier version of the ring. The datasheet for the lights it fits now gives no window size."
         }
       },
       {
@@ -390,7 +402,8 @@
         "across": {
           "value": 3.5,
           "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/1463%2016x%20NeoPixel%20Ring/Adafruit%20NeoPixel%20Ring%2016%20B.stl",
-          "says": "Measured in the 3D model: the clear window on each light is 3.50 across"
+          "says": "Measured in the 3D model: the clear window on each light is 3.50 across",
+          "insteadOf": "The 3D model shows an earlier version of the ring. The datasheet for the lights it fits now gives no window size."
         }
       },
       {
@@ -410,7 +423,8 @@
         "across": {
           "value": 3.5,
           "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/1463%2016x%20NeoPixel%20Ring/Adafruit%20NeoPixel%20Ring%2016%20B.stl",
-          "says": "Measured in the 3D model: the clear window on each light is 3.50 across"
+          "says": "Measured in the 3D model: the clear window on each light is 3.50 across",
+          "insteadOf": "The 3D model shows an earlier version of the ring. The datasheet for the lights it fits now gives no window size."
         }
       },
       {
@@ -430,7 +444,8 @@
         "across": {
           "value": 3.5,
           "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/1463%2016x%20NeoPixel%20Ring/Adafruit%20NeoPixel%20Ring%2016%20B.stl",
-          "says": "Measured in the 3D model: the clear window on each light is 3.50 across"
+          "says": "Measured in the 3D model: the clear window on each light is 3.50 across",
+          "insteadOf": "The 3D model shows an earlier version of the ring. The datasheet for the lights it fits now gives no window size."
         }
       },
       {
@@ -450,7 +465,8 @@
         "across": {
           "value": 3.5,
           "datasheet": "https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/1463%2016x%20NeoPixel%20Ring/Adafruit%20NeoPixel%20Ring%2016%20B.stl",
-          "says": "Measured in the 3D model: the clear window on each light is 3.50 across"
+          "says": "Measured in the 3D model: the clear window on each light is 3.50 across",
+          "insteadOf": "The 3D model shows an earlier version of the ring. The datasheet for the lights it fits now gives no window size."
         }
       }
     ],

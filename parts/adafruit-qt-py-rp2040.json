@@ -343,9 +343,9 @@
       },
       "maxAmps": {
         "value": 0.1,
-        "datasheet": "https://pip-assets.raspberrypi.com/categories/814-rp2040/documents/RP-008371-DS-3-rp2040-datasheet.pdf#page=620",
-        "says": "Maximum Total IOVDD current 50 mA; Max. Average DVDD current 16.6 mA",
-        "insteadOf": "The sum is rounded up. Adafruit's pages don't give the most the board draws, and its circuit file shows that everything on it runs from the 3.3 V regulator. The chip's maker gives 50 mA for all the chip's pins, which also feed the light, and 16.6 mA for its core. The rest covers the memory chip."
+        "datasheet": "https://pip-assets.raspberrypi.com/categories/814-rp2040/documents/RP-008371-DS-3-rp2040-datasheet.pdf#page=619",
+        "says": "Maximum Total IOVDD current IIOVDD_MAX 50 mA (PDF page 619); Popcorn, Max. Average DVDD current 16.6 mA (PDF page 623)",
+        "insteadOf": "This is an estimate. Adafruit's pages don't give the most the board draws, and its circuit file shows that everything on it runs from the 3.3 V regulator. The chip's maker allows 50 mA for all the chip's pins, which also feed the light. It measured at most 16.6 mA for the core while playing video at 48 MHz. The other 33 mA covers a faster clock and the memory chip."
       }
     },
     {
@@ -363,9 +363,9 @@
       },
       "partUses": {
         "value": 0.1,
-        "datasheet": "https://pip-assets.raspberrypi.com/categories/814-rp2040/documents/RP-008371-DS-3-rp2040-datasheet.pdf#page=620",
-        "says": "Maximum Total IOVDD current 50 mA; Max. Average DVDD current 16.6 mA",
-        "insteadOf": "The sum is rounded up. Adafruit's pages don't give the most the board draws, and its circuit file shows that everything on it runs from the 3.3 V regulator. The chip's maker gives 50 mA for all the chip's pins, which also feed the light, and 16.6 mA for its core. The rest covers the memory chip."
+        "datasheet": "https://pip-assets.raspberrypi.com/categories/814-rp2040/documents/RP-008371-DS-3-rp2040-datasheet.pdf#page=619",
+        "says": "Maximum Total IOVDD current IIOVDD_MAX 50 mA (PDF page 619); Popcorn, Max. Average DVDD current 16.6 mA (PDF page 623)",
+        "insteadOf": "This is an estimate. Adafruit's pages don't give the most the board draws, and its circuit file shows that everything on it runs from the 3.3 V regulator. The chip's maker allows 50 mA for all the chip's pins, which also feed the light. It measured at most 16.6 mA for the core while playing video at 48 MHz. The other 33 mA covers a faster clock and the memory chip."
       }
     },
     {
@@ -383,9 +383,9 @@
       },
       "partUses": {
         "value": 0.1,
-        "datasheet": "https://pip-assets.raspberrypi.com/categories/814-rp2040/documents/RP-008371-DS-3-rp2040-datasheet.pdf#page=620",
-        "says": "Maximum Total IOVDD current 50 mA; Max. Average DVDD current 16.6 mA",
-        "insteadOf": "The sum is rounded up. Adafruit's pages don't give the most the board draws, and its circuit file shows that everything on it runs from the 3.3 V regulator. The chip's maker gives 50 mA for all the chip's pins, which also feed the light, and 16.6 mA for its core. The rest covers the memory chip."
+        "datasheet": "https://pip-assets.raspberrypi.com/categories/814-rp2040/documents/RP-008371-DS-3-rp2040-datasheet.pdf#page=619",
+        "says": "Maximum Total IOVDD current IIOVDD_MAX 50 mA (PDF page 619); Popcorn, Max. Average DVDD current 16.6 mA (PDF page 623)",
+        "insteadOf": "This is an estimate. Adafruit's pages don't give the most the board draws, and its circuit file shows that everything on it runs from the 3.3 V regulator. The chip's maker allows 50 mA for all the chip's pins, which also feed the light. It measured at most 16.6 mA for the core while playing video at 48 MHz. The other 33 mA covers a faster clock and the memory chip."
       }
     },
     {

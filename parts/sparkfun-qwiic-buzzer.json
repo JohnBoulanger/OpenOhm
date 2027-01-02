@@ -153,7 +153,8 @@
         "across": {
           "value": 9,
           "datasheet": "https://github.com/sparkfun/SparkFun_Qwiic_Buzzer/blob/c6be60f1dea6db2bfb4b55cf7b543160fb68c8b6/docs/assets/component_documentation/cbt-09427-smt-tr.pdf",
-          "says": "dimensions Ø9.0 x 2.5 mm"
+          "says": "dimensions Ø9.0 x 2.5 mm, side sound port",
+          "insteadOf": "The sound leaves the buzzer at its side. This hole is as wide as the buzzer, so the sound can get out of the case."
         }
       }
     ],

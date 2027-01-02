@@ -50,7 +50,7 @@
         "value": 0.5,
         "datasheet": "https://www.usb.org/sites/default/files/D1T1-2%20-%20USB%20Type-C%20System%20Overview.pdf#page=17",
         "says": "Lowest USB 2.0 5 V 500 mA",
-        "insteadOf": "The power comes from the computer, not the cable. This is the least the USB standard lets an ordinary port give once the gadget is connected."
+        "insteadOf": "The power comes from the computer, not the cable. This is the least the USB standard lets an ordinary port give once the computer has accepted the gadget."
       },
       "partUses": "nothing"
     },

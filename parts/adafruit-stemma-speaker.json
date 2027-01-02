@@ -106,9 +106,9 @@
           "says": "element name=\"U$12\" x=\"2.54\" y=\"2.54\"; the board's front edge is at y=\"0\""
         },
         "across": {
-          "value": 2,
+          "value": 2.2,
           "datasheet": "https://github.com/adafruit/Adafruit-STEMMA-Speaker-PCB/blob/2f4a20b1411e8ead3160e6e89889f20311b248a1/Adafruit%20STEMMA%20Speaker.brd",
-          "says": "package name=\"MOUNTINGHOLE_2.0_PLATED\": pad drill=\"2\""
+          "says": "package name=\"MOUNTINGHOLE_2.0_PLATED\": pad drill=\"2.2\""
         }
       },
       {
@@ -123,9 +123,9 @@
           "says": "element name=\"U$9\" x=\"27.94\" y=\"2.54\"; the board's front edge is at y=\"0\""
         },
         "across": {
-          "value": 2,
+          "value": 2.2,
           "datasheet": "https://github.com/adafruit/Adafruit-STEMMA-Speaker-PCB/blob/2f4a20b1411e8ead3160e6e89889f20311b248a1/Adafruit%20STEMMA%20Speaker.brd",
-          "says": "package name=\"MOUNTINGHOLE_2.0_PLATED\": pad drill=\"2\""
+          "says": "package name=\"MOUNTINGHOLE_2.0_PLATED\": pad drill=\"2.2\""
         }
       },
       {
@@ -140,9 +140,9 @@
           "says": "element name=\"U$11\" x=\"2.54\" y=\"34.29\"; the board's front edge is at y=\"0\""
         },
         "across": {
-          "value": 2,
+          "value": 2.2,
           "datasheet": "https://github.com/adafruit/Adafruit-STEMMA-Speaker-PCB/blob/2f4a20b1411e8ead3160e6e89889f20311b248a1/Adafruit%20STEMMA%20Speaker.brd",
-          "says": "package name=\"MOUNTINGHOLE_2.0_PLATED\": pad drill=\"2\""
+          "says": "package name=\"MOUNTINGHOLE_2.0_PLATED\": pad drill=\"2.2\""
         }
       },
       {
@@ -157,9 +157,9 @@
           "says": "element name=\"U$10\" x=\"27.94\" y=\"34.29\"; the board's front edge is at y=\"0\""
         },
         "across": {
-          "value": 2,
+          "value": 2.2,
           "datasheet": "https://github.com/adafruit/Adafruit-STEMMA-Speaker-PCB/blob/2f4a20b1411e8ead3160e6e89889f20311b248a1/Adafruit%20STEMMA%20Speaker.brd",
-          "says": "package name=\"MOUNTINGHOLE_2.0_PLATED\": pad drill=\"2\""
+          "says": "package name=\"MOUNTINGHOLE_2.0_PLATED\": pad drill=\"2.2\""
         }
       }
     ],
@@ -227,8 +227,8 @@
       "maxAmps": {
         "value": 0.36,
         "datasheet": "https://shop.robotclass.ru/image/data/datasheets/pam8302.pdf#page=3",
-        "says": "PO at THD+N=10%, VDD=5V, RL=8Ω: 1.50 W; Peak Efficiency 85%",
-        "insteadOf": "Adafruit's page doesn't say. This is the most sound power its amplifier gives this speaker at 5 V, divided by its efficiency and by 5 V, plus the 4 mA it uses itself. The link is a copy of the amplifier maker's datasheet."
+        "says": "PO at THD+N=10%, VDD=5V, RL=8Ω: 1.50 W typical; Peak Efficiency 85% typical",
+        "insteadOf": "Adafruit's page doesn't say. This is the loudest its amplifier typically plays through this speaker at 5 V, divided by its efficiency and by 5 V, plus the 4 mA it uses itself. The link is a copy of the amplifier maker's datasheet."
       }
     },
     {
